@@ -50,7 +50,8 @@
       "stats": [
         {
           "value": "6 idiomas",
-          "label": "Atención internacional"
+          "label": "Atención internacional",
+          "popover": "languages"
         }
       ],
       "visual": {
@@ -202,7 +203,8 @@
       "stats": [
         {
           "value": "6 languages",
-          "label": "International service"
+          "label": "International service",
+          "popover": "languages"
         }
       ],
       "visual": {
@@ -354,7 +356,8 @@
       "stats": [
         {
           "value": "6 langues",
-          "label": "Service international"
+          "label": "Service international",
+          "popover": "languages"
         }
       ],
       "visual": {
@@ -506,7 +509,8 @@
       "stats": [
         {
           "value": "6 Sprachen",
-          "label": "Internationaler Service"
+          "label": "Internationaler Service",
+          "popover": "languages"
         }
       ],
       "visual": {
@@ -658,7 +662,8 @@
       "stats": [
         {
           "value": "6 языков",
-          "label": "Международный сервис"
+          "label": "Международный сервис",
+          "popover": "languages"
         }
       ],
       "visual": {
@@ -810,7 +815,8 @@
       "stats": [
         {
           "value": "6 idiomes",
-          "label": "Atenció internacional"
+          "label": "Atenció internacional",
+          "popover": "languages"
         }
       ],
       "visual": {

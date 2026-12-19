@@ -157,6 +157,7 @@ async function render(browser, origin, esRoute, lang) {
     const url = route.request().url();
     return url.startsWith(origin) ? route.continue() : route.abort();
   });
+  await context.addInitScript(() => { window.__LCH_PRERENDER__ = true; });
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));

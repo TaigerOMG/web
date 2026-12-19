@@ -4,7 +4,7 @@
   const SCROLL_RESTORE_KEY = "lacostahaus_restore_scroll";
   const scriptUrl = document.currentScript ? document.currentScript.src : window.location.href;
   const baseUrl = new URL(".", scriptUrl);
-  const DATA_VERSION = "20261219-mixto";
+  const DATA_VERSION = "20261219-mixto2";
   const page = document.body.dataset.page || "home";
 
   function repairTextValue(value) {
@@ -1378,12 +1378,60 @@
   function renderStats() {
     const container = document.querySelector("[data-home-stats]");
     if (!container) return;
-    container.innerHTML = currentText.stats.map((stat) => `
+    container.innerHTML = currentText.stats.map((stat) => stat.popover === "languages" ? `
+      <div class="stat-languages" data-stat-languages>
+        <button type="button" class="stat-card-home stat-card-home--languages" aria-expanded="false" aria-controls="statLanguagesPopover">
+          <strong>${stat.value}</strong>
+          <span>${stat.label}</span>
+        </button>
+        <div class="stat-popover" id="statLanguagesPopover" data-stat-languages-popover></div>
+      </div>
+    ` : `
       <div class="stat-card-home">
         <strong>${stat.value}</strong>
         <span>${stat.label}</span>
       </div>
     `).join("");
+  }
+
+  async function enhanceLanguageStat() {
+    const wrap = document.querySelector("[data-stat-languages]");
+    if (!wrap) return;
+    const popover = wrap.querySelector("[data-stat-languages-popover]");
+    const button = wrap.querySelector("button");
+    const { data: agentData } = await loadAgentData();
+    const spoken = String(site.contact?.spokenLanguages || "").split(/\s*-\s*/).filter(Boolean);
+    const languages = (agentData.languages || []).slice().sort((a, b) => {
+      const ia = spoken.indexOf(a.label);
+      const ib = spoken.indexOf(b.label);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    });
+    popover.innerHTML = `
+      <p class="stat-popover__title">${mixtoLabels("contact").languages}</p>
+      <ul>${languages.map((language) => `<li lang="${language.flag === "cat" ? "ca" : language.flag}"><span class="agent-language-flag agent-language-flag--${language.flag}" aria-hidden="true"></span>${language.label}</li>`).join("")}</ul>
+    `;
+    if (wrap.dataset.bound) return;
+    wrap.dataset.bound = "true";
+    const setOpen = (open) => {
+      wrap.classList.toggle("is-open", open);
+      button.setAttribute("aria-expanded", String(open));
+    };
+    button.addEventListener("click", () => setOpen(!wrap.classList.contains("is-open")));
+    button.addEventListener("focus", () => {
+      if (button.matches(":focus-visible")) setOpen(true);
+    });
+    button.addEventListener("blur", () => setOpen(false));
+    wrap.addEventListener("mouseenter", () => button.setAttribute("aria-expanded", "true"));
+    wrap.addEventListener("mouseleave", () => setOpen(false));
+    document.addEventListener("click", (event) => {
+      if (!wrap.contains(event.target)) setOpen(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        if (wrap.contains(document.activeElement)) button.blur();
+      }
+    });
   }
 
   function renderServices() {
@@ -3069,7 +3117,8 @@
       const link = event.target.closest("a, button");
       if (!link) return;
       const href = link.getAttribute("href") || "";
-      const absoluteHref = link.href || href;
+      // En los enlaces SVG (mapa) link.href no es texto
+      const absoluteHref = String(typeof link.href === "string" ? link.href : (link.href?.baseVal || href || ""));
       const label = eventLabel(link);
 
       if (absoluteHref.includes("api.whatsapp.com") || absoluteHref.includes("wa.me")) {
@@ -3335,12 +3384,12 @@
       }
     },
     map: {
-      es: { kicker: "Zonas", title: "Dónde están nuestros inmuebles", intro: "Cada línea marca el límite de un municipio. Los resaltados tienen inmuebles publicados: pulsa uno para ver solo los de esa zona.", sea: "Mar Mediterráneo", one: "inmueble", many: "inmuebles", all: "Ver todos los inmuebles", source: "Límites municipales: Instituto Geográfico Nacional (IGN)" },
-      ca: { kicker: "Zones", title: "On són els nostres immobles", intro: "Cada línia marca el límit d'un municipi. Els destacats tenen immobles publicats: prem-ne un per veure només els d'aquella zona.", sea: "Mar Mediterrània", one: "immoble", many: "immobles", all: "Veure tots els immobles", source: "Límits municipals: Institut Geogràfic Nacional (IGN)" },
-      en: { kicker: "Areas", title: "Where our properties are", intro: "Each line marks a municipal boundary. Highlighted municipalities have listings: tap one to see only the properties there.", sea: "Mediterranean Sea", one: "property", many: "properties", all: "View all properties", source: "Municipal boundaries: Spanish National Geographic Institute (IGN)" },
-      fr: { kicker: "Zones", title: "Où se trouvent nos biens", intro: "Chaque ligne marque la limite d'une commune. Les communes en surbrillance ont des biens en vente : touchez-en une pour ne voir que ceux de cette zone.", sea: "Mer Méditerranée", one: "bien", many: "biens", all: "Voir tous les biens", source: "Limites communales : Institut géographique national d'Espagne (IGN)" },
-      de: { kicker: "Gebiete", title: "Wo unsere Immobilien liegen", intro: "Jede Linie markiert eine Gemeindegrenze. Hervorgehobene Gemeinden haben Angebote: Tippen Sie darauf, um nur die Immobilien dort zu sehen.", sea: "Mittelmeer", one: "Immobilie", many: "Immobilien", all: "Alle Immobilien ansehen", source: "Gemeindegrenzen: Spanisches Nationales Geographisches Institut (IGN)" },
-      ru: { kicker: "Районы", title: "Где находятся наши объекты", intro: "Линии обозначают границы муниципалитетов. В выделенных есть объекты в продаже: нажмите на любой, чтобы увидеть только их.", sea: "Средиземное море", one: "объект", few: "объекта", many: "объектов", all: "Все объекты", source: "Границы муниципалитетов: Национальный географический институт Испании (IGN)" }
+      es: { kicker: "Zonas", title: "Dónde están nuestros inmuebles", intro: "Cada línea marca el límite de un municipio. Los resaltados tienen inmuebles publicados: pulsa uno para ver solo los de esa zona.", sea: "Mar Mediterráneo", one: "inmueble", many: "inmuebles", all: "Ver todos los inmuebles", source: "Límites: Instituto Geográfico Nacional (IGN) y Natural Earth" },
+      ca: { kicker: "Zones", title: "On són els nostres immobles", intro: "Cada línia marca el límit d'un municipi. Els destacats tenen immobles publicats: prem-ne un per veure només els d'aquella zona.", sea: "Mar Mediterrània", one: "immoble", many: "immobles", all: "Veure tots els immobles", source: "Límits: Institut Geogràfic Nacional (IGN) i Natural Earth" },
+      en: { kicker: "Areas", title: "Where our properties are", intro: "Each line marks a municipal boundary. Highlighted municipalities have listings: tap one to see only the properties there.", sea: "Mediterranean Sea", one: "property", many: "properties", all: "View all properties", source: "Boundaries: Spanish National Geographic Institute (IGN) and Natural Earth" },
+      fr: { kicker: "Zones", title: "Où se trouvent nos biens", intro: "Chaque ligne marque la limite d'une commune. Les communes en surbrillance ont des biens en vente : touchez-en une pour ne voir que ceux de cette zone.", sea: "Mer Méditerranée", one: "bien", many: "biens", all: "Voir tous les biens", source: "Limites : Institut géographique national d'Espagne (IGN) et Natural Earth" },
+      de: { kicker: "Gebiete", title: "Wo unsere Immobilien liegen", intro: "Jede Linie markiert eine Gemeindegrenze. Hervorgehobene Gemeinden haben Angebote: Tippen Sie darauf, um nur die Immobilien dort zu sehen.", sea: "Mittelmeer", one: "Immobilie", many: "Immobilien", all: "Alle Immobilien ansehen", source: "Grenzen: Spanisches Nationales Geographisches Institut (IGN) und Natural Earth" },
+      ru: { kicker: "Районы", title: "Где находятся наши объекты", intro: "Линии обозначают границы муниципалитетов. В выделенных есть объекты в продаже: нажмите на любой, чтобы увидеть только их.", sea: "Средиземное море", one: "объект", few: "объекта", many: "объектов", all: "Все объекты", source: "Границы: Национальный географический институт Испании (IGN) и Natural Earth" }
     }
   };
 
@@ -3414,7 +3463,6 @@
     setText("[data-map-kicker]", labels.kicker);
     setText("[data-map-title]", labels.title);
     setText("[data-map-intro]", labels.intro);
-    setText("[data-map-sea]", labels.sea);
     setText("[data-map-source]", labels.source);
     const allLink = section.querySelector("[data-map-all]");
     if (allLink) {
@@ -3433,9 +3481,8 @@
       return `${count} ${count === 1 ? labels.one : labels.many}`;
     };
 
-    const listed = orderedProperties(propertiesData.catalog);
     const counts = new Map();
-    listed.forEach((property) => {
+    orderedProperties(propertiesData.catalog).forEach((property) => {
       const es = (property.translations && property.translations.es) || {};
       const haystack = normalizeSearch([es.location, es.title, property.id].join(" ")).replace(/ /g, "");
       const municipality = config.municipalities.find((entry) => (entry.match || []).some((term) => haystack.includes(normalizeSearch(term).replace(/ /g, ""))));
@@ -3448,66 +3495,553 @@
       return target.href;
     };
 
-    const svg = section.querySelector("[data-map-svg]");
-    const badges = section.querySelector("[data-map-badges]");
-    if (badges) badges.innerHTML = "";
+    const rows = config.municipalities
+      .filter((entry) => counts.get(entry.code))
+      .map((entry) => ({ entry, count: counts.get(entry.code) }))
+      .sort((a, b) => b.count - a.count || a.entry.name.localeCompare(b.entry.name));
     const list = section.querySelector("[data-map-list]");
-    const rows = [];
-    config.municipalities.forEach((entry) => {
-      const count = counts.get(entry.code) || 0;
-      const shape = svg?.querySelector(`[data-code="${entry.code}"]`);
-      if (!shape) return;
-      shape.classList.toggle("has-listings", count > 0);
-      if (!count) return;
-      const link = shape.closest("a") || shape;
-      if (link.tagName.toLowerCase() === "a") {
-        link.setAttribute("href", catalogUrl(entry.name));
-        link.setAttribute("aria-label", `${entry.name}: ${countLabel(count)}`);
-      }
-      if (badges) {
-        const [x, y] = entry.label || [Number(shape.dataset.lx), Number(shape.dataset.ly)];
-        const anchor = entry.anchor || "start";
-        const badgeX = anchor === "end" ? x - 14 : x + 14;
-        badges.insertAdjacentHTML("beforeend", `
-          <g class="map-badge" transform="translate(${x} ${y})">
-            <circle r="11"></circle><text class="map-badge__count" dy="4">${count}</text>
-            <text class="map-badge__name" x="${anchor === "end" ? -18 : 18}" dy="4" text-anchor="${anchor}">${entry.name}</text>
-          </g>`);
-      }
-      rows.push({ entry, count });
-    });
     if (list) {
       list.innerHTML = rows
-        .sort((a, b) => b.count - a.count || a.entry.name.localeCompare(b.entry.name))
         .map(({ entry, count }) => `<li><a href="${catalogUrl(entry.name)}" data-map-code="${entry.code}"><span>${entry.name}</span><small>${countLabel(count)}</small></a></li>`)
         .join("");
-      list.querySelectorAll("[data-map-code]").forEach((item) => {
-        const shape = svg?.querySelector(`[data-code="${item.dataset.mapCode}"]`);
+    }
+    section.__mapState = { config, counts, rows, labels, countLabel, catalogUrl };
+    if (window.__LCH_PRERENDER__) return;
+    initInteractiveMap(section);
+  }
+
+  // ---- Mapa interactivo: de Europa a los municipios -------------------------
+  const mapUiText = {
+    es: { zoomIn: "Acercar", zoomOut: "Alejar", europe: "Ver Europa", costa: "Volver a la Costa Brava", expand: "Ampliar mapa", collapse: "Reducir mapa", hintWheel: "Usa Ctrl + rueda para hacer zoom", hintWheelMac: "Usa ⌘ + rueda para hacer zoom", hintTouch: "Usa dos dedos para mover el mapa", mapLabel: "Mapa interactivo. Arrastra para moverte; usa los botones o las teclas + y − para acercar o alejar." },
+    ca: { zoomIn: "Apropar", zoomOut: "Allunyar", europe: "Veure Europa", costa: "Tornar a la Costa Brava", expand: "Ampliar el mapa", collapse: "Reduir el mapa", hintWheel: "Fes servir Ctrl + roda per fer zoom", hintWheelMac: "Fes servir ⌘ + roda per fer zoom", hintTouch: "Fes servir dos dits per moure el mapa", mapLabel: "Mapa interactiu. Arrossega per moure't; fes servir els botons o les tecles + i − per apropar o allunyar." },
+    en: { zoomIn: "Zoom in", zoomOut: "Zoom out", europe: "View Europe", costa: "Back to the Costa Brava", expand: "Enlarge map", collapse: "Shrink map", hintWheel: "Use Ctrl + scroll to zoom", hintWheelMac: "Use ⌘ + scroll to zoom", hintTouch: "Use two fingers to move the map", mapLabel: "Interactive map. Drag to move; use the buttons or the + and − keys to zoom." },
+    fr: { zoomIn: "Zoom avant", zoomOut: "Zoom arrière", europe: "Voir l'Europe", costa: "Revenir à la Costa Brava", expand: "Agrandir la carte", collapse: "Réduire la carte", hintWheel: "Utilisez Ctrl + molette pour zoomer", hintWheelMac: "Utilisez ⌘ + molette pour zoomer", hintTouch: "Utilisez deux doigts pour déplacer la carte", mapLabel: "Carte interactive. Faites glisser pour vous déplacer ; utilisez les boutons ou les touches + et − pour zoomer." },
+    de: { zoomIn: "Hineinzoomen", zoomOut: "Herauszoomen", europe: "Europa anzeigen", costa: "Zurück zur Costa Brava", expand: "Karte vergrößern", collapse: "Karte verkleinern", hintWheel: "Strg + Mausrad zum Zoomen", hintWheelMac: "⌘ + Mausrad zum Zoomen", hintTouch: "Mit zwei Fingern die Karte bewegen", mapLabel: "Interaktive Karte. Zum Bewegen ziehen; mit den Schaltflächen oder den Tasten + und − zoomen." },
+    ru: { zoomIn: "Приблизить", zoomOut: "Отдалить", europe: "Показать Европу", costa: "Вернуться к Коста-Браве", expand: "Увеличить карту", collapse: "Уменьшить карту", hintWheel: "Используйте Ctrl + колесо мыши для масштаба", hintWheelMac: "Используйте ⌘ + колесо мыши для масштаба", hintTouch: "Перемещайте карту двумя пальцами", mapLabel: "Интерактивная карта. Перетаскивайте, чтобы двигаться; для масштаба используйте кнопки или клавиши + и −." }
+  };
+
+  const mapPlaceNames = {
+    costa: { default: "Costa Brava", ru: "Коста-Брава" },
+    barcelona: { default: "Barcelona", ru: "Барселона" },
+    madrid: { default: "Madrid", ru: "Мадрид" },
+    paris: { default: "Paris", es: "París", ca: "París", ru: "Париж" },
+    london: { default: "London", es: "Londres", ca: "Londres", fr: "Londres", ru: "Лондон" },
+    berlin: { default: "Berlin", es: "Berlín", ca: "Berlín", ru: "Берлин" },
+    amsterdam: { default: "Amsterdam", es: "Ámsterdam", ru: "Амстердам" },
+    brussels: { default: "Brussels", es: "Bruselas", ca: "Brussel·les", fr: "Bruxelles", de: "Brüssel", ru: "Брюссель" },
+    bucharest: { default: "Bucharest", es: "Bucarest", ca: "Bucarest", fr: "Bucarest", de: "Bukarest", ru: "Бухарест" },
+    moscow: { default: "Moscow", es: "Moscú", ca: "Moscou", fr: "Moscou", de: "Moskau", ru: "Москва" },
+    girona: { default: "Girona", ru: "Жирона" },
+    figueres: { default: "Figueres", ru: "Фигерас" }
+  };
+
+  const mapIcons = {
+    plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>',
+    minus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 11h14v2H5z"/></svg>',
+    globe: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8ZM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4ZM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3Zm.8 2h3a15.7 15.7 0 0 0 1.4 3.6A8 8 0 0 1 5.1 16Zm3-8h-3a8 8 0 0 1 4.4-3.6A15.7 15.7 0 0 0 8.1 8ZM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4Zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4Zm.2 5.6a15.7 15.7 0 0 0 1.4-3.6h3a8 8 0 0 1-4.4 3.6Zm1.8-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4h-3.4Z"/></svg>',
+    target: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm9 3h-2.1A7 7 0 0 0 13 5.1V3h-2v2.1A7 7 0 0 0 5.1 11H3v2h2.1a7 7 0 0 0 5.9 5.9V21h2v-2.1a7 7 0 0 0 5.9-5.9H21v-2Zm-9 6a5 5 0 1 1 0-10 5 5 0 0 1 0 10Z"/></svg>',
+    expand: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4V4Zm10 0h6v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14V4ZM9.3 13.3l1.4 1.4L7.4 18H10v2H4v-6h2v2.6l3.3-3.3Zm5.4 0 3.3 3.3V14h2v6h-6v-2h2.6l-3.3-3.3 1.4-1.4Z"/></svg>',
+    collapse: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 4v6H4V8h2.6L3.3 4.7l1.4-1.4L8 6.6V4h2Zm4 0h2v2.6l3.3-3.3 1.4 1.4L17.4 8H20v2h-6V4ZM4 14h6v6H8v-2.6l-3.3 3.3-1.4-1.4L6.6 16H4v-2Zm10 0h6v2h-2.6l3.3 3.3-1.4 1.4-3.3-3.3V20h-2v-6Z"/></svg>'
+  };
+
+  function mapPlaceName(key) {
+    const entry = mapPlaceNames[key] || {};
+    return entry[currentLanguage] || entry.default || key;
+  }
+
+  // Interpolación de zoom suave (van Wijk y Nuij), la misma que usan los mapas web.
+  function interpolateMapView(p0, p1) {
+    const rho = Math.SQRT2;
+    const [ux0, uy0, w0] = p0;
+    const [ux1, uy1, w1] = p1;
+    const dx = ux1 - ux0;
+    const dy = uy1 - uy0;
+    const d2 = dx * dx + dy * dy;
+    let S;
+    let interpolate;
+    if (d2 < 1e-12) {
+      S = Math.log(w1 / w0) / rho;
+      interpolate = (t) => [ux0 + t * dx, uy0 + t * dy, w0 * Math.exp(rho * t * S)];
+    } else {
+      const d1 = Math.sqrt(d2);
+      const b0 = (w1 * w1 - w0 * w0 + 4 * d2) / (2 * w0 * 2 * d1);
+      const b1 = (w1 * w1 - w0 * w0 - 4 * d2) / (2 * w1 * 2 * d1);
+      const r0 = Math.log(Math.sqrt(b0 * b0 + 1) - b0);
+      const r1 = Math.log(Math.sqrt(b1 * b1 + 1) - b1);
+      S = (r1 - r0) / rho;
+      interpolate = (t) => {
+        const s = t * S;
+        const coshr0 = Math.cosh(r0);
+        const u = w0 / (2 * d1) * (coshr0 * Math.tanh(rho * s + r0) - Math.sinh(r0));
+        return [ux0 + u * dx, uy0 + u * dy, w0 * coshr0 / Math.cosh(rho * s + r0)];
+      };
+    }
+    interpolate.duration = Math.abs(S) * 1000;
+    return interpolate;
+  }
+
+  function initInteractiveMap(section) {
+    if (section.dataset.mapInit) return;
+    section.dataset.mapInit = "true";
+    const state = section.__mapState;
+    const viewport = section.querySelector("[data-map-viewport]");
+    const svg = section.querySelector("[data-map-svg]");
+    if (!viewport || !svg || !state) return;
+    const ui = mapUiText[currentLanguage] || mapUiText.es;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let started = false;
+    const loadAndBuild = async () => {
+      if (started) return;
+      started = true;
+      try {
+        const response = await fetch(new URL("data/mapa-europa.json?v=" + DATA_VERSION, baseUrl));
+        if (!response.ok) throw new Error("mapa " + response.status);
+        build(await response.json());
+      } catch (error) {
+        console.warn("No se pudo cargar el mapa.", error);
+      }
+    };
+
+    if ("IntersectionObserver" in window) {
+      const nearObserver = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          nearObserver.disconnect();
+          loadAndBuild();
+        }
+      }, { rootMargin: "500px 0px" });
+      nearObserver.observe(section);
+    } else {
+      loadAndBuild();
+    }
+
+    function build(data) {
+      const { counts, config, countLabel, catalogUrl } = state;
+      const listed = new Set(config.municipalities.filter((entry) => counts.get(entry.code)).map((entry) => entry.code));
+      const muniMarkup = data.munis.map((muni) => {
+        const has = listed.has(muni.code);
+        const shape = `<path class="map-muni${has ? " has-listings" : ""}" data-code="${muni.code}" data-name="${escapeAttribute(muni.name)}" d="${muni.d}"/>`;
+        if (!has) return shape;
+        const entry = config.municipalities.find((item) => item.code === muni.code);
+        return `<a href="${escapeAttribute(catalogUrl(entry.name))}" aria-label="${escapeAttribute(`${entry.name}: ${countLabel(counts.get(muni.code))}`)}">${shape}</a>`;
+      }).join("");
+      const cities = ["barcelona", "madrid", "paris", "london", "berlin", "bucharest", "moscow"];
+      svg.innerHTML = `
+        <rect class="map-sea" x="0" y="0" width="100%" height="100%"></rect>
+        <g class="map-world" data-map-world>
+          <path class="map-land" d="${data.land}"></path>
+          <path class="map-land map-land--es" d="${data.spain}"></path>
+          <path class="map-line map-line--province" d="${data.provinceBorders}"></path>
+          <path class="map-line map-line--region" d="${data.regions}"></path>
+          <g class="map-munis">${muniMarkup}</g>
+          <path class="map-line map-line--muni" d="${data.muniBorders}"></path>
+          <path class="map-line map-line--country" d="${data.countryBorders}"></path>
+          <path class="map-line map-line--coast" d="${data.gironaCoast}"></path>
+        </g>
+        <g class="map-overlay">
+          <g class="map-cities">${cities.map((key) => `<g class="map-city${key === "barcelona" ? " map-city--near" : ""}" data-place="${key}"><circle r="3"></circle><text x="7" y="4">${mapPlaceName(key)}</text></g>`).join("")}</g>
+          <g class="map-ref">
+            <g data-place="girona"><circle r="3"></circle><text x="7" y="4">${mapPlaceName("girona")}</text></g>
+            <g data-place="figueres"><circle r="3"></circle><text x="-7" y="4" text-anchor="end">${mapPlaceName("figueres")}</text></g>
+          </g>
+          <text class="map-sea-label" data-place="sea" text-anchor="middle">${state.labels.sea}</text>
+          <g class="map-badges" data-map-badges></g>
+          <g class="map-marker" data-map-marker role="button" tabindex="-1" aria-label="${escapeAttribute(ui.costa)}">
+            <circle class="map-marker__pulse" r="20"></circle>
+            <circle class="map-marker__dot" r="7"></circle>
+            <text class="map-marker__label" x="15" y="5">${mapPlaceName("costa")}</text>
+          </g>
+        </g>`;
+      svg.setAttribute("aria-label", ui.mapLabel);
+      viewport.setAttribute("tabindex", "0");
+      viewport.setAttribute("aria-label", ui.mapLabel);
+
+      const world = svg.querySelector("[data-map-world]");
+      const marker = svg.querySelector("[data-map-marker]");
+      const placeNodes = Array.from(svg.querySelectorAll("[data-place]"));
+      const badges = svg.querySelector("[data-map-badges]");
+      const badgeNodes = [];
+      state.rows.forEach(({ entry, count }) => {
+        const muni = data.munis.find((item) => item.code === entry.code);
+        if (!muni) return;
+        const anchor = entry.anchor || "start";
+        const node = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        node.setAttribute("class", "map-badge");
+        node.innerHTML = `<circle r="11"></circle><text class="map-badge__count" dy="4">${count}</text><text class="map-badge__name" x="${anchor === "end" ? -18 : 18}" dy="4" text-anchor="${anchor}">${entry.name}</text>`;
+        badges.appendChild(node);
+        const nameNode = node.querySelector(".map-badge__name");
+        let width = 0;
+        try { width = nameNode.getComputedTextLength(); } catch (error) { width = entry.name.length * 8; }
+        badgeNodes.push({ node, at: muni.c, nameNode, width, preferred: anchor, anchor });
+      });
+
+      // Controles
+      const controls = document.createElement("div");
+      controls.className = "coast-map__controls";
+      const button = (key, label, icon) => `<button type="button" data-map-action="${key}" aria-label="${escapeAttribute(label)}" title="${escapeAttribute(label)}">${mapIcons[icon]}</button>`;
+      controls.innerHTML = `
+        <div class="coast-map__control-group">${button("in", ui.zoomIn, "plus")}${button("out", ui.zoomOut, "minus")}</div>
+        <div class="coast-map__control-group">${button("europe", ui.europe, "globe")}${button("costa", ui.costa, "target")}</div>
+        <div class="coast-map__control-group coast-map__control-group--expand">${button("expand", ui.expand, "expand")}</div>`;
+      viewport.appendChild(controls);
+      const hint = document.createElement("div");
+      hint.className = "coast-map__hint";
+      hint.setAttribute("aria-hidden", "true");
+      viewport.appendChild(hint);
+      const tip = document.createElement("div");
+      tip.className = "coast-map__tip";
+      tip.hidden = true;
+      viewport.appendChild(tip);
+
+      // Estado de la vista: pantalla = mundo * k + t
+      let W = viewport.clientWidth || 500;
+      let H = viewport.clientHeight || 700;
+      let k = 1;
+      let tx = 0;
+      let ty = 0;
+      let animation = 0;
+      let active = false;
+      let userMoved = false;
+      const limits = data.views.limits;
+      const fit = (box, pad = 16) => {
+        const [x0, y0, x1, y1] = box;
+        const scale = Math.min((W - pad * 2) / (x1 - x0), (H - pad * 2) / (y1 - y0));
+        return { k: scale, tx: W / 2 - (x0 + x1) / 2 * scale, ty: H / 2 - (y0 + y1) / 2 * scale };
+      };
+      const kCosta = () => fit(data.views.costa, 10).k;
+      const kMin = () => fit(limits, 0).k * 0.9;
+      const kMax = () => kCosta() * 8;
+      const clampView = (view) => {
+        const scale = Math.min(Math.max(view.k, kMin()), kMax());
+        let x = view.tx;
+        let y = view.ty;
+        x = Math.min(Math.max(x, W / 2 - limits[2] * scale), W / 2 - limits[0] * scale);
+        y = Math.min(Math.max(y, H / 2 - limits[3] * scale), H / 2 - limits[1] * scale);
+        return { k: scale, tx: x, ty: y };
+      };
+      const toScreen = ([x, y]) => [x * k + tx, y * k + ty];
+
+      function render() {
+        world.setAttribute("transform", `translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${k.toFixed(5)})`);
+        const z = k / kCosta();
+        svg.dataset.level = z < 0.09 ? "europe" : (z < 0.45 ? "region" : "local");
+        svg.dataset.labels = z >= 0.58 ? "on" : "off";
+        if (svg.dataset.level !== "local") tip.hidden = true;
+        const [mx, my] = toScreen(data.marker);
+        marker.setAttribute("transform", `translate(${mx.toFixed(1)} ${my.toFixed(1)})`);
+        placeNodes.forEach((node) => {
+          const at = data.places[node.dataset.place];
+          if (!at) return;
+          const [x, y] = toScreen(at);
+          node.setAttribute("transform", node.dataset.place === "sea"
+            ? `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(-52)`
+            : `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+        });
+        badgeNodes.forEach((badge) => {
+          const [x, y] = toScreen(badge.at);
+          badge.node.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+          // Si el nombre no cabe en el lado preferido, se coloca al otro lado del círculo
+          let anchor = badge.preferred;
+          if (anchor === "start" && x + 18 + badge.width > W - 8) anchor = "end";
+          else if (anchor === "end" && x - 18 - badge.width < 8) anchor = "start";
+          if (anchor !== badge.anchor) {
+            badge.anchor = anchor;
+            badge.nameNode.setAttribute("x", anchor === "end" ? -18 : 18);
+            badge.nameNode.setAttribute("text-anchor", anchor);
+          }
+        });
+      }
+
+      function setView(view) {
+        const next = clampView(view);
+        k = next.k;
+        tx = next.tx;
+        ty = next.ty;
+        render();
+      }
+
+      function stopAnimation() {
+        if (animation) cancelAnimationFrame(animation);
+        animation = 0;
+      }
+
+      let pendingFit = null;
+      function flyToBox(box, pad, options = {}) {
+        flyTo(fit(box, pad), options);
+        pendingFit = { box, pad, options };
+      }
+
+      function flyTo(target, options = {}) {
+        stopAnimation();
+        pendingFit = null;
+        const goal = clampView(target);
+        if (reduceMotion || options.instant) {
+          setView(goal);
+          return;
+        }
+        const from = [(W / 2 - tx) / k, (H / 2 - ty) / k, W / k];
+        const to = [(W / 2 - goal.tx) / goal.k, (H / 2 - goal.ty) / goal.k, W / goal.k];
+        const interpolate = interpolateMapView(from, to);
+        const duration = Math.min(Math.max(interpolate.duration * (options.speed || 1), 450), options.max || 2200);
+        const start = performance.now();
+        const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+        const step = (now) => {
+          const t = Math.min(1, (now - start) / duration);
+          const [ux, uy, w] = interpolate(ease(t));
+          k = W / w;
+          tx = W / 2 - ux * k;
+          ty = H / 2 - uy * k;
+          render();
+          animation = t < 1 ? requestAnimationFrame(step) : 0;
+          if (!animation) {
+            pendingFit = null;
+            setView({ k, tx, ty });
+          }
+        };
+        animation = requestAnimationFrame(step);
+      }
+
+      function zoomAround(factor, px = W / 2, py = H / 2, animate = false) {
+        const nextK = Math.min(Math.max(k * factor, kMin()), kMax());
+        const ratio = nextK / k;
+        const target = { k: nextK, tx: px - (px - tx) * ratio, ty: py - (py - ty) * ratio };
+        if (animate) flyTo(target, { max: 500, speed: 0.6 });
+        else setView(target);
+      }
+
+      let hintTimer = 0;
+      function showHint(text) {
+        hint.textContent = text;
+        hint.classList.add("is-visible");
+        clearTimeout(hintTimer);
+        hintTimer = setTimeout(() => hint.classList.remove("is-visible"), 1600);
+      }
+
+      const isExpanded = () => section.classList.contains("is-map-expanded");
+      function toggleExpand() {
+        const expanded = !isExpanded();
+        section.classList.toggle("is-map-expanded", expanded);
+        const expandButton = controls.querySelector('[data-map-action="expand"]');
+        const label = expanded ? ui.collapse : ui.expand;
+        expandButton.setAttribute("aria-label", label);
+        expandButton.setAttribute("title", label);
+        expandButton.setAttribute("aria-pressed", String(expanded));
+        expandButton.innerHTML = mapIcons[expanded ? "collapse" : "expand"];
+        active = expanded;
+      }
+
+      controls.addEventListener("click", (event) => {
+        const action = event.target.closest("[data-map-action]")?.dataset.mapAction;
+        if (!action) return;
+        userMoved = true;
+        if (action === "in") zoomAround(2, W / 2, H / 2, true);
+        if (action === "out") zoomAround(0.5, W / 2, H / 2, true);
+        if (action === "europe") flyToBox(data.views.europe, 20, { max: 1800 });
+        if (action === "costa") flyToBox(data.views.costa, 10, { max: 1800 });
+        if (action === "expand") toggleExpand();
+      });
+      marker.addEventListener("click", () => {
+        userMoved = true;
+        flyToBox(data.views.costa, 10, { max: 1800 });
+      });
+
+      // Rueda: zoom con Ctrl/⌘, o directamente si el mapa ya está en uso o ampliado
+      const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+      viewport.addEventListener("wheel", (event) => {
+        if (!(event.ctrlKey || event.metaKey || active)) {
+          showHint(isMac ? ui.hintWheelMac : ui.hintWheel);
+          return;
+        }
+        event.preventDefault();
+        stopAnimation();
+        userMoved = true;
+        const box = viewport.getBoundingClientRect();
+        const delta = event.deltaMode === 1 ? event.deltaY * 16 : event.deltaY;
+        zoomAround(Math.exp(-delta * (event.ctrlKey ? 0.01 : 0.0022)), event.clientX - box.left, event.clientY - box.top);
+      }, { passive: false });
+
+      // Arrastrar (ratón) y pellizcar (dos dedos)
+      const pointers = new Map();
+      let drag = null;
+      let pinch = null;
+      let suppressClick = false;
+      let touchHintShown = false;
+      const point = (event) => {
+        const box = viewport.getBoundingClientRect();
+        return { x: event.clientX - box.left, y: event.clientY - box.top };
+      };
+      viewport.addEventListener("pointerdown", (event) => {
+        if (event.target.closest(".coast-map__controls")) return;
+        stopAnimation();
+        pointers.set(event.pointerId, { ...point(event), type: event.pointerType });
+        if (event.pointerType !== "touch") active = true;
+        if (pointers.size === 1) {
+          const p = point(event);
+          drag = { x: p.x, y: p.y, tx, ty, moved: 0, id: event.pointerId, type: event.pointerType };
+          suppressClick = false;
+        } else if (pointers.size === 2) {
+          const [a, b] = Array.from(pointers.values());
+          pinch = { dist: Math.hypot(a.x - b.x, a.y - b.y), cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2, k, tx, ty };
+          drag = null;
+          Array.from(pointers.keys()).forEach((id) => {
+            try { viewport.setPointerCapture(id); } catch (error) { /* puntero ya liberado */ }
+          });
+        }
+      });
+      viewport.addEventListener("pointermove", (event) => {
+        if (pointers.has(event.pointerId)) pointers.set(event.pointerId, { ...point(event), type: event.pointerType });
+        if (pinch && pointers.size >= 2) {
+          const [a, b] = Array.from(pointers.values());
+          const dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+          const cx = (a.x + b.x) / 2;
+          const cy = (a.y + b.y) / 2;
+          const nextK = Math.min(Math.max(pinch.k * dist / pinch.dist, kMin()), kMax());
+          const ratio = nextK / pinch.k;
+          setView({ k: nextK, tx: cx - (pinch.cx - pinch.tx) * ratio, ty: cy - (pinch.cy - pinch.ty) * ratio });
+          suppressClick = true;
+          userMoved = true;
+          event.preventDefault();
+          return;
+        }
+        if (!drag || drag.id !== event.pointerId) return;
+        const p = point(event);
+        const dx = p.x - drag.x;
+        const dy = p.y - drag.y;
+        if (drag.type === "touch") {
+          if (!touchHintShown && Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy)) {
+            touchHintShown = true;
+            showHint(ui.hintTouch);
+          }
+          return;
+        }
+        if (!drag.moved && Math.hypot(dx, dy) < 4) return;
+        if (!drag.moved) {
+          try { viewport.setPointerCapture(event.pointerId); } catch (error) { /* sin captura */ }
+          viewport.classList.add("is-dragging");
+        }
+        drag.moved = Math.hypot(dx, dy);
+        suppressClick = true;
+        userMoved = true;
+        tip.hidden = true;
+        setView({ k, tx: drag.tx + dx, ty: drag.ty + dy });
+      });
+      const release = (event) => {
+        pointers.delete(event.pointerId);
+        if (pointers.size < 2) pinch = null;
+        if (drag && drag.id === event.pointerId) drag = null;
+        viewport.classList.remove("is-dragging");
+      };
+      viewport.addEventListener("pointerup", release);
+      viewport.addEventListener("pointercancel", release);
+      viewport.addEventListener("click", (event) => {
+        if (suppressClick) {
+          event.preventDefault();
+          event.stopPropagation();
+          suppressClick = false;
+        }
+      }, true);
+      viewport.addEventListener("dblclick", (event) => {
+        if (event.target.closest(".coast-map__controls")) return;
+        event.preventDefault();
+        userMoved = true;
+        const p = point(event);
+        zoomAround(event.shiftKey ? 0.5 : 2, p.x, p.y, true);
+      });
+      viewport.addEventListener("pointerleave", () => {
+        tip.hidden = true;
+        if (!isExpanded()) active = false;
+      });
+
+      // Teclado
+      viewport.addEventListener("keydown", (event) => {
+        if (event.target !== viewport) return;
+        const panStep = 80;
+        const actions = {
+          "+": () => zoomAround(2, W / 2, H / 2, true),
+          "=": () => zoomAround(2, W / 2, H / 2, true),
+          "-": () => zoomAround(0.5, W / 2, H / 2, true),
+          "_": () => zoomAround(0.5, W / 2, H / 2, true),
+          ArrowLeft: () => setView({ k, tx: tx + panStep, ty }),
+          ArrowRight: () => setView({ k, tx: tx - panStep, ty }),
+          ArrowUp: () => setView({ k, tx, ty: ty + panStep }),
+          ArrowDown: () => setView({ k, tx, ty: ty - panStep }),
+          "0": () => flyTo(fit(data.views.costa, 10)),
+          Home: () => flyTo(fit(data.views.costa, 10))
+        };
+        const action = actions[event.key];
+        if (!action) return;
+        event.preventDefault();
+        userMoved = true;
+        stopAnimation();
+        action();
+      });
+
+      // Nombre del municipio al pasar el cursor (vista cercana)
+      svg.addEventListener("pointermove", (event) => {
+        if (drag?.moved || pinch) return;
+        const shape = event.target.closest("[data-code]");
+        if (!shape || svg.dataset.level !== "local") {
+          tip.hidden = true;
+          return;
+        }
+        const p = point(event);
+        const count = counts.get(shape.dataset.code) || 0;
+        tip.textContent = shape.dataset.name + (count ? ` · ${countLabel(count)}` : "");
+        tip.style.left = `${p.x}px`;
+        tip.style.top = `${p.y}px`;
+        tip.hidden = false;
+      });
+
+      // Lista ↔ mapa
+      section.querySelectorAll("[data-map-code]").forEach((item) => {
+        const shape = svg.querySelector(`[data-code="${item.dataset.mapCode}"]`);
         if (!shape) return;
         item.addEventListener("mouseenter", () => shape.classList.add("is-hover"));
         item.addEventListener("mouseleave", () => shape.classList.remove("is-hover"));
         item.addEventListener("focus", () => shape.classList.add("is-hover"));
         item.addEventListener("blur", () => shape.classList.remove("is-hover"));
       });
-    }
-    const tip = section.querySelector("[data-map-tip]");
-    if (svg && tip && !svg.dataset.tipBound) {
-      svg.dataset.tipBound = "true";
-      svg.addEventListener("pointermove", (event) => {
-        const shape = event.target.closest("[data-code]");
-        if (!shape) {
-          tip.hidden = true;
-          return;
-        }
-        const box = svg.getBoundingClientRect();
-        tip.textContent = shape.dataset.name + (shape.classList.contains("has-listings") ? ` · ${countLabel(counts.get(shape.dataset.code) || 0)}` : "");
-        tip.style.left = `${event.clientX - box.left}px`;
-        tip.style.top = `${event.clientY - box.top}px`;
-        tip.hidden = false;
-      });
-      svg.addEventListener("pointerleave", () => {
-        tip.hidden = true;
-      });
+
+      // Tamaño: al ampliar o cambiar la ventana se conserva el punto central
+      const resize = () => {
+        const nextW = viewport.clientWidth;
+        const nextH = viewport.clientHeight;
+        if (!nextW || !nextH || (nextW === W && nextH === H)) return;
+        const resume = animation ? pendingFit : null;
+        stopAnimation();
+        const cx = (W / 2 - tx) / k;
+        const cy = (H / 2 - ty) / k;
+        W = nextW;
+        H = nextH;
+        svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+        setView({ k, tx: W / 2 - cx * k, ty: H / 2 - cy * k });
+        if (resume) flyToBox(resume.box, resume.pad, resume.options);
+      };
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      if ("ResizeObserver" in window) new ResizeObserver(resize).observe(viewport);
+      else window.addEventListener("resize", resize);
+
+      // Vista inicial: Europa y, cuando el mapa se ve, vuelo hasta la Costa Brava
+      const costaView = fit(data.views.costa, 10);
+      if (reduceMotion) {
+        setView(costaView);
+        return;
+      }
+      setView(fit(data.views.europe, 20));
+      const flyIn = () => {
+        if (!userMoved) flyToBox(data.views.costa, 10, { max: 2600, speed: 1.2 });
+      };
+      if ("IntersectionObserver" in window) {
+        const seen = new IntersectionObserver((entries) => {
+          if (entries.some((entry) => entry.intersectionRatio >= 0.45)) {
+            seen.disconnect();
+            setTimeout(flyIn, 350);
+          }
+        }, { threshold: [0.45] });
+        seen.observe(viewport);
+      } else {
+        setView(costaView);
+      }
     }
   }
 
@@ -3539,6 +4073,7 @@
         renderFeaturedCoverflow();
         renderProcess();
         await renderHomeAgentSection();
+        await enhanceLanguageStat();
         initCoverflow();
       }
 

@@ -57,6 +57,13 @@ en cada cambio de `data/`. No está activo: habría que copiarlo a
 
 ## Mapa
 
-`data/mapa-municipios.json` dice qué municipios se enlazan y qué palabras se buscan
-en la ubicación de cada inmueble. Si se publica un inmueble en Begur, Palamós,
-Roses, etc., se resalta solo.
+Mapa interactivo de la portada: empieza en Europa, vuela hasta la Costa Brava y
+se puede mover, acercar/alejar (botones, Ctrl + rueda, doble clic, dos dedos en
+el móvil) y ampliar. Lejos solo se ven las zonas coloreadas; de cerca, los
+nombres y el número de inmuebles.
+
+- `data/mapa-municipios.json`: qué municipios se enlazan y qué palabras se buscan
+  en la ubicación de cada inmueble. Si se publica un inmueble en Begur, Palamós,
+  Roses, etc., se resalta solo.
+- `data/mapa-europa.json`: geografía (IGN y Natural Earth), generada con
+  `_build/mapa/gen-europe.mjs`. No hace falta tocarla.
