@@ -4,7 +4,7 @@
       "id": "inmobiliaria-costa-brava",
       "route": "inmobiliaria-costa-brava/",
       "area": "Costa Brava",
-      "hero_image": "assets/hero-principal.png",
+      "hero_image": "assets/hero-principal.webp",
       "translations": {
         "es": {
           "seo_title": "Inmobiliaria en Costa Brava | Comprar y vender vivienda premium",
@@ -198,7 +198,7 @@
       "id": "inmobiliaria-platja-daro-sagaro",
       "route": "inmobiliaria-platja-daro-sagaro/",
       "area": "Platja d\u0027Aro y S\u0027Agar\u00F3",
-      "hero_image": "assets/servicio-venta-internacional.png",
+      "hero_image": "assets/servicio-venta-internacional.webp",
       "translations": {
         "es": {
           "seo_title": "Inmobiliaria en Platja d\u0027Aro y S\u0027Agar\u00F3 | Viviendas premium",
@@ -392,7 +392,7 @@
       "id": "inmobiliaria-calonge-torre-valentina",
       "route": "inmobiliaria-calonge-torre-valentina/",
       "area": "Calonge y Torre Valentina",
-      "hero_image": "assets/articulo-compra-zona-costa-brava.png",
+      "hero_image": "assets/articulo-compra-zona-costa-brava.webp",
       "translations": {
         "es": {
           "seo_title": "Inmobiliaria en Calonge y Torre Valentina | Casas y villas",

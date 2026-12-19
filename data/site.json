@@ -3,24 +3,26 @@
   "siteUrl": "https://lacostahaus.com",
   "gtmId": "GTM-5GS9NM3P",
   "brand": "LacostaHaus",
-  "logo": "assets/logo-lacostahaus-small.png",
+  "logo": "assets/logo-lacostahaus-small.webp",
   "contact": {
-    "phone": "\u002B34 722 279 795",
+    "phone": "+34 722 279 795",
     "email": "lacostahaus@gmail.com",
-    "spokenLanguages": "Espa\u00F1ol - Catal\u00E0 - Rom\u00E2n\u0103 - Fran\u00E7ais - Deutsch - \u0420\u0443\u0441\u0441\u043A\u0438\u0439",
-    "image": "assets/contacto-asesor.png"
+    "spokenLanguages": "Español - Català - Română - Français - Deutsch - Русский",
+    "image": "assets/contacto-asesor.webp",
+    "whatsapp": "34722279795",
+    "telegram": "https://t.me/sergiu_LacostaHaus"
   },
-    "telegram": "https://t.me/sergiu_LacostaHaus",
+  "telegram": "https://t.me/sergiu_LacostaHaus",
   "formEndpoint": "/api/telegram",
   "languages": [
     {
       "code": "es",
-      "label": "Espa\u00F1ol",
+      "label": "Español",
       "htmlLang": "es"
     },
     {
       "code": "ca",
-      "label": "Catal\u00E0",
+      "label": "Català",
       "htmlLang": "ca"
     },
     {
@@ -30,7 +32,7 @@
     },
     {
       "code": "fr",
-      "label": "Fran\u00E7ais",
+      "label": "Français",
       "htmlLang": "fr"
     },
     {
@@ -40,7 +42,7 @@
     },
     {
       "code": "ru",
-      "label": "\u0420\u0443\u0441\u0441\u043A\u0438\u0439",
+      "label": "Русский",
       "htmlLang": "ru"
     }
   ],

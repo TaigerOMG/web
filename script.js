@@ -4,7 +4,7 @@
   const SCROLL_RESTORE_KEY = "lacostahaus_restore_scroll";
   const scriptUrl = document.currentScript ? document.currentScript.src : window.location.href;
   const baseUrl = new URL(".", scriptUrl);
-  const DATA_VERSION = "20260918-content-seo";
+  const DATA_VERSION = "20261219-mixto";
   const page = document.body.dataset.page || "home";
 
   function repairTextValue(value) {
@@ -367,64 +367,64 @@
   };
 
   const serviceHeroImages = {
-    "personal-shopper": "assets/servicio-personal-shopper.png",
-    "tasacion-estrategica": "assets/servicio-tasacion-estrategica.png",
-    "venta-internacional": "assets/venta-internacional-hero.png"
+    "personal-shopper": "assets/servicio-personal-shopper.webp",
+    "tasacion-estrategica": "assets/servicio-tasacion-estrategica.webp",
+    "venta-internacional": "assets/venta-internacional-hero.webp"
   };
 
   const articleHeroImages = {
-    "comprar-casa-costa-brava": "assets/articulo-compra-costa-brava-hero.png",
-    "vender-inmueble-clientes-internacionales": "assets/articulo-venta-internacional-hero.png",
-    "tasacion-vivienda-costa-brava": "assets/articulo-tasacion-costa-brava-hero.png",
-    "vender-casa-lujo-costa-brava": "assets/articulo-vender-casa-lujo-hero.png",
-    "casa-sobrevalorada-antes-vender": "assets/articulo-casa-sobrevalorada-hero-v2.png",
-    "casa-meses-en-venta-sin-ofertas": "assets/articulo-casa-meses-venta-hero-v2.png",
-    "documentacion-vender-casa-costa-brava": "assets/articulo-documentacion-vender-casa-hero.png",
-    "cuanto-tarda-vender-casa-lujo-costa-brava": "assets/articulo-tiempo-vender-casa-lujo-hero.png",
-    "vender-con-inmobiliaria-o-particular": "assets/articulo-inmobiliaria-o-particular-hero.png",
-    "preparar-villa-antes-vender-costa-brava": "assets/articulo-preparar-villa-hero.png"
+    "comprar-casa-costa-brava": "assets/articulo-compra-costa-brava-hero.webp",
+    "vender-inmueble-clientes-internacionales": "assets/articulo-venta-internacional-hero.webp",
+    "tasacion-vivienda-costa-brava": "assets/articulo-tasacion-costa-brava-hero.webp",
+    "vender-casa-lujo-costa-brava": "assets/articulo-vender-casa-lujo-hero.webp",
+    "casa-sobrevalorada-antes-vender": "assets/articulo-casa-sobrevalorada-hero-v2.webp",
+    "casa-meses-en-venta-sin-ofertas": "assets/articulo-casa-meses-venta-hero-v2.webp",
+    "documentacion-vender-casa-costa-brava": "assets/articulo-documentacion-vender-casa-hero.webp",
+    "cuanto-tarda-vender-casa-lujo-costa-brava": "assets/articulo-tiempo-vender-casa-lujo-hero.webp",
+    "vender-con-inmobiliaria-o-particular": "assets/articulo-inmobiliaria-o-particular-hero.webp",
+    "preparar-villa-antes-vender-costa-brava": "assets/articulo-preparar-villa-hero.webp"
   };
 
   const serviceSectionImages = {
     "personal-shopper": [
       {
-        src: "assets/personal-shopper-busqueda-criterio.png",
+        src: "assets/personal-shopper-busqueda-criterio.webp",
         alt: "Selección de propiedades en Costa Brava con mapa y criterios de búsqueda"
       },
       {
-        src: "assets/personal-shopper-para-quien.png",
+        src: "assets/personal-shopper-para-quien.webp",
         alt: "Comparativa de zonas y propiedades para compradores internacionales e inversores"
       },
       {
-        src: "assets/personal-shopper-como-trabajamos.png",
+        src: "assets/personal-shopper-como-trabajamos.webp",
         alt: "Dossier de inmuebles preseleccionados, agenda de visitas y análisis de compra"
       }
     ],
     "tasacion-estrategica": [
       {
-        src: "assets/tasacion-mas-que-precio.png",
+        src: "assets/tasacion-mas-que-precio.webp",
         alt: "Dossier de valoración inmobiliaria con fotos, planos y datos de mercado"
       },
       {
-        src: "assets/tasacion-que-analizamos.png",
+        src: "assets/tasacion-que-analizamos.webp",
         alt: "Análisis de precio, planos y factores clave para valorar una vivienda"
       },
       {
-        src: "assets/tasacion-para-propietarios.png",
+        src: "assets/tasacion-para-propietarios.webp",
         alt: "Estrategia de valoración para propietarios con fotos y datos de mercado"
       }
     ],
     "venta-internacional": [
       {
-        src: "assets/venta-internacional-presentacion.png",
+        src: "assets/venta-internacional-presentacion.webp",
         alt: "Dossier premium y presentación visual para comprador internacional"
       },
       {
-        src: "assets/venta-internacional-multilingue.png",
+        src: "assets/venta-internacional-multilingue.webp",
         alt: "Asesoría inmobiliaria multilingüe para clientes internacionales"
       },
       {
-        src: "assets/venta-internacional-canales.png",
+        src: "assets/venta-internacional-canales.webp",
         alt: "Estrategia digital y análisis de canales inmobiliarios internacionales"
       }
     ]
@@ -433,145 +433,145 @@
   const articleSectionImages = {
     "comprar-casa-costa-brava": [
       {
-        src: "assets/articulo-compra-zona-costa-brava.png",
+        src: "assets/articulo-compra-zona-costa-brava.webp",
         alt: "Mapa de la Costa Brava con zonas, privacidad y acceso al mar"
       },
       {
-        src: "assets/articulo-compra-revisar-antes-visitar.png",
+        src: "assets/articulo-compra-revisar-antes-visitar.webp",
         alt: "Checklist y dossier para filtrar inmuebles antes de visitar"
       },
       {
-        src: "assets/articulo-compra-encaje-uso.png",
+        src: "assets/articulo-compra-encaje-uso.webp",
         alt: "Comparativa visual de inmuebles según uso, costes y potencial"
       }
     ],
     "vender-inmueble-clientes-internacionales": [
       {
-        src: "assets/articulo-claridad-comprador-internacional.png",
+        src: "assets/articulo-claridad-comprador-internacional.webp",
         alt: "Ficha inmobiliaria clara con planos, fotos y documentación"
       },
       {
-        src: "assets/articulo-idiomas-confianza.png",
+        src: "assets/articulo-idiomas-confianza.webp",
         alt: "Comunicación multilingüe y confianza con compradores internacionales"
       },
       {
-        src: "assets/articulo-medicion-contactos.png",
+        src: "assets/articulo-medicion-contactos.webp",
         alt: "Medición de contactos y canales de marketing inmobiliario"
       }
     ],
     "tasacion-vivienda-costa-brava": [
       {
-        src: "assets/articulo-tasacion-precio-no-aislado.png",
+        src: "assets/articulo-tasacion-precio-no-aislado.webp",
         alt: "Valoración de vivienda premium con datos de mercado y Costa Brava al fondo"
       },
       {
-        src: "assets/articulo-tasacion-valoracion-estrategica.png",
+        src: "assets/articulo-tasacion-valoracion-estrategica.webp",
         alt: "Presentación de estrategia de venta con análisis, precio y negociación"
       },
       {
-        src: "assets/articulo-tasacion-datos-preparar.png",
+        src: "assets/articulo-tasacion-datos-preparar.webp",
         alt: "Documentación, planos, llaves y fotografías para preparar una tasación"
       }
     ],
     "vender-casa-lujo-costa-brava": [
       {
-        src: "assets/articulo-vender-casa-lujo-precio.png",
+        src: "assets/articulo-vender-casa-lujo-precio.webp",
         alt: "Análisis de precio y posicionamiento para vender una vivienda de lujo"
       },
       {
-        src: "assets/articulo-vender-casa-lujo-estrategia.png",
+        src: "assets/articulo-vender-casa-lujo-estrategia.webp",
         alt: "Estrategia comercial y valoración para evitar quemar una propiedad premium"
       },
       {
-        src: "assets/articulo-vender-casa-lujo-presentacion.png",
+        src: "assets/articulo-vender-casa-lujo-presentacion.webp",
         alt: "Dossier premium para presentar una villa o masía antes de vender"
       },
       {
-        src: "assets/articulo-vender-casa-lujo-inmobiliaria.png",
+        src: "assets/articulo-vender-casa-lujo-inmobiliaria.webp",
         alt: "Estrategia inmobiliaria para compradores cualificados en Costa Brava"
       }
     ],
     "casa-sobrevalorada-antes-vender": [
       {
-        src: "assets/articulo-casa-sobrevalorada-senales-v2.png",
+        src: "assets/articulo-casa-sobrevalorada-senales-v2.webp",
         alt: "Señales de sobrevaloración en el precio de una vivienda premium"
       },
       {
-        src: "assets/articulo-casa-sobrevalorada-estrategia-v2.png",
+        src: "assets/articulo-casa-sobrevalorada-estrategia-v2.webp",
         alt: "Valoración estratégica para ajustar el precio antes de publicar"
       },
       {
-        src: "assets/articulo-casa-sobrevalorada-presentacion-v2.png",
+        src: "assets/articulo-casa-sobrevalorada-presentacion-v2.webp",
         alt: "Presentación premium para defender el valor real de una propiedad"
       }
     ],
     "casa-meses-en-venta-sin-ofertas": [
       {
-        src: "assets/articulo-casa-meses-venta-diagnostico-v2.png",
+        src: "assets/articulo-casa-meses-venta-diagnostico-v2.webp",
         alt: "Diagnostico comercial de una vivienda premium que lleva meses en venta"
       },
       {
-        src: "assets/articulo-casa-meses-venta-precio-v2.png",
+        src: "assets/articulo-casa-meses-venta-precio-v2.webp",
         alt: "Revision de precio, demanda y posicionamiento antes de relanzar una propiedad"
       },
       {
-        src: "assets/articulo-casa-meses-venta-relanzar-v2.png",
+        src: "assets/articulo-casa-meses-venta-relanzar-v2.webp",
         alt: "Relanzamiento profesional de una propiedad premium hacia compradores cualificados"
       }
     ],
     "documentacion-vender-casa-costa-brava": [
       {
-        src: "assets/articulo-documentacion-tambien-vende.png",
+        src: "assets/articulo-documentacion-tambien-vende.webp",
         alt: "Dossier inmobiliario con fotos, planos y checklist para vender con confianza"
       },
       {
-        src: "assets/articulo-documentacion-preparar.png",
+        src: "assets/articulo-documentacion-preparar.webp",
         alt: "Documentos, certificado energetico, planos y llaves preparados para vender una casa"
       },
       {
-        src: "assets/articulo-documentacion-vender-mejor.png",
+        src: "assets/articulo-documentacion-vender-mejor.webp",
         alt: "Dossier LacostaHaus, tablet con galeria y llaves para una venta inmobiliaria ordenada"
       }
     ],
     "cuanto-tarda-vender-casa-lujo-costa-brava": [
       {
-        src: "assets/articulo-tiempo-no-solo-mercado.png",
+        src: "assets/articulo-tiempo-no-solo-mercado.webp",
         alt: "Reloj, calendario y datos de mercado para analizar el tiempo de venta de una casa de lujo"
       },
       {
-        src: "assets/articulo-tiempo-factores.png",
+        src: "assets/articulo-tiempo-factores.webp",
         alt: "Factores de precio, ubicacion, presentacion y demanda que aceleran o frenan una venta premium"
       },
       {
-        src: "assets/articulo-tiempo-revisar-estrategia.png",
+        src: "assets/articulo-tiempo-revisar-estrategia.webp",
         alt: "Revision de estrategia inmobiliaria con calendario, analitica y dossier LacostaHaus"
       }
     ],
     "vender-con-inmobiliaria-o-particular": [
       {
-        src: "assets/articulo-inmobiliaria-comision.png",
+        src: "assets/articulo-inmobiliaria-comision.webp",
         alt: "Analisis de comision, valor y estrategia para vender una vivienda premium"
       },
       {
-        src: "assets/articulo-inmobiliaria-especializada.png",
+        src: "assets/articulo-inmobiliaria-especializada.webp",
         alt: "Dossier boutique, mapa internacional y seguimiento de compradores cualificados"
       },
       {
-        src: "assets/articulo-inmobiliaria-vender-solo-caro.png",
+        src: "assets/articulo-inmobiliaria-vender-solo-caro.webp",
         alt: "Comparativa entre gestion desordenada y venta inmobiliaria profesional"
       }
     ],
     "preparar-villa-antes-vender-costa-brava": [
       {
-        src: "assets/articulo-preparar-no-reformar-todo.png",
+        src: "assets/articulo-preparar-no-reformar-todo.webp",
         alt: "Preparacion selectiva de una villa premium sin necesidad de reformarlo todo"
       },
       {
-        src: "assets/articulo-preparar-sesion-fotos.png",
+        src: "assets/articulo-preparar-sesion-fotos.webp",
         alt: "Villa mediterranea preparada para una sesion de fotografia inmobiliaria"
       },
       {
-        src: "assets/articulo-preparar-comercial-documental.png",
+        src: "assets/articulo-preparar-comercial-documental.webp",
         alt: "Dossier comercial, fotos y analisis para preparar la venta de una villa"
       }
     ]
@@ -776,7 +776,7 @@
     try {
       const response = await fetch(url.href, {
         headers: backendHeaders(config),
-        signal: AbortSignal.timeout(8000),
+        signal: AbortSignal.timeout(3500),
         cache: "no-store"
       });
       if (!response.ok) throw new Error("Supabase properties " + response.status);
@@ -799,25 +799,36 @@
     return translations[lang] || translations.es || Object.values(translations)[0] || {};
   }
 
+  const LANG_PREFIX_RE = /^(ca|en|fr|de|ru)(\/|$)/;
+
+  function pathLanguage() {
+    const basePath = new URL(".", baseUrl).pathname;
+    const relative = window.location.pathname.replace(basePath, "").replace(/^\/+/, "");
+    const match = relative.match(LANG_PREFIX_RE);
+    return match ? match[1] : "";
+  }
+
+  // El idioma sale de la URL (/en/, /fr/...). Sin prefijo = español.
+  // ?lang= se mantiene solo como respaldo para enlaces antiguos y borradores.
   function detectLanguage() {
-    const params = new URLSearchParams(window.location.search);
-    const queryLang = params.get("lang");
     const supported = new Set(site.languages.map((lang) => lang.code));
+    const fromPath = pathLanguage();
+    if (fromPath && supported.has(fromPath)) return fromPath;
+    const queryLang = new URLSearchParams(window.location.search).get("lang");
     if (queryLang && supported.has(queryLang)) return queryLang;
-
-    const saved = localStorage.getItem(LANG_KEY);
-    if (saved && supported.has(saved)) return saved;
-
-    const browserLang = (navigator.language || "").slice(0, 2).toLowerCase();
-    if (supported.has(browserLang)) return browserLang;
-
     return site.defaultLanguage || "es";
   }
 
+  function cleanRoutePath(route) {
+    return String(route || "").replace(/^\/+/, "").replace(/(^|\/)index\.html$/, "$1");
+  }
+
+  function languagePrefix(lang) {
+    return lang && lang !== (site.defaultLanguage || "es") ? lang + "/" : "";
+  }
+
   function urlForPath(route, lang = currentLanguage) {
-    const target = new URL(route, baseUrl);
-    target.searchParams.set("lang", lang);
-    return target.href;
+    return new URL(languagePrefix(lang) + cleanRoutePath(route), baseUrl).href;
   }
 
   function absoluteRoute(routeName, lang = currentLanguage) {
@@ -873,21 +884,19 @@
 
   function currentPathRoute() {
     const basePath = new URL(".", baseUrl).pathname;
-    return window.location.pathname.replace(basePath, "").replace(/^\/+/, "") || site.routes.home;
+    const relative = window.location.pathname.replace(basePath, "").replace(/^\/+/, "").replace(LANG_PREFIX_RE, "");
+    return relative || site.routes.home;
   }
 
   function currentPageUrl(lang = currentLanguage) {
     if (page === "catalog") {
-      const target = new URL(site.routes.properties || "inmuebles/", baseUrl);
-      target.search = "";
-      target.searchParams.set("lang", lang);
-      return target.href;
+      return urlForPath(site.routes.properties || "inmuebles/", lang);
     }
     if (page === "property") {
       const property = propertyById(currentPropertyId());
       return propertyUrl(property, lang);
     }
-    if (page === "service" || page === "article" || page === "articles" || page === "local-landing" || page === "ideas") {
+    if (page === "service" || page === "article" || page === "articles" || page === "local-landing" || page === "ideas" || page === "legal") {
       return urlForPath(currentPathRoute(), lang);
     }
     if (page === "contact") {
@@ -901,10 +910,7 @@
 
   function productionUrlForPath(route, lang = currentLanguage) {
     const origin = (site.siteUrl || window.location.origin).replace(/\/+$/, "");
-    const cleanRoute = (route || site.routes.home).replace(/^\/+/, "").replace(/index\.html$/, "");
-    const target = new URL(cleanRoute, origin + "/");
-    if (lang !== site.defaultLanguage) target.searchParams.set("lang", lang);
-    return target.href;
+    return new URL(languagePrefix(lang) + cleanRoutePath(route || site.routes.home), origin + "/").href;
   }
 
   function productionAssetUrl(assetPath) {
@@ -933,20 +939,41 @@
     });
   }
 
-  function setSeo(title, description, imagePath = "assets/hero-principal.png") {
+  function availablePageLanguages() {
+    const meta = document.querySelector('meta[name="lch-langs"]');
+    if (!meta) return null;
+    return meta.getAttribute("content").split(",").map((code) => code.trim()).filter(Boolean);
+  }
+
+  function setSeo(title, description, imagePath = "assets/og-lacostahaus.jpg") {
     if (title) document.title = title;
     const meta = document.querySelector('meta[name="description"]');
     if (meta && description) meta.setAttribute("content", description);
 
     const route = page === "property"
       ? ((propertyById(currentPropertyId()) || {}).route || site.routes.properties)
-      : (page === "service" || page === "article" || page === "articles" || page === "local-landing" || page === "ideas" ? currentPathRoute() : site.routes[routeForCurrentPage()]);
+      : (page === "service" || page === "article" || page === "articles" || page === "local-landing" || page === "ideas" || page === "legal" ? currentPathRoute() : site.routes[routeForCurrentPage()]);
     const canonical = productionUrlForPath(route, currentLanguage);
     ensureLink("canonical", null, canonical);
+    const builtLanguages = availablePageLanguages();
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((link) => {
+      const code = link.getAttribute("hreflang");
+      if (code !== "x-default" && builtLanguages && !builtLanguages.includes(code)) link.remove();
+    });
     (site.languages || []).forEach((language) => {
+      if (builtLanguages && !builtLanguages.includes(language.code)) return;
       ensureLink("alternate", language.htmlLang || language.code, productionUrlForPath(route, language.code));
     });
     ensureLink("alternate", "x-default", productionUrlForPath(route, site.defaultLanguage || "es"));
+    let robots = document.querySelector('meta[name="robots"]');
+    if (builtLanguages && !builtLanguages.includes(currentLanguage)) {
+      if (!robots) {
+        robots = document.createElement("meta");
+        robots.name = "robots";
+        document.head.appendChild(robots);
+      }
+      robots.setAttribute("content", "noindex, follow");
+    }
     ensureMeta('meta[property="og:title"]', () => {
       const tag = document.createElement("meta");
       tag.setAttribute("property", "og:title");
@@ -967,6 +994,16 @@
       tag.setAttribute("property", "og:type");
       return tag;
     }, (tag) => tag.setAttribute("content", page === "article" ? "article" : "website"));
+    ensureMeta('meta[name="twitter:title"]', () => {
+      const tag = document.createElement("meta");
+      tag.name = "twitter:title";
+      return tag;
+    }, (tag) => tag.setAttribute("content", title || document.title));
+    ensureMeta('meta[name="twitter:description"]', () => {
+      const tag = document.createElement("meta");
+      tag.name = "twitter:description";
+      return tag;
+    }, (tag) => tag.setAttribute("content", description || ""));
     ensureMeta('meta[name="twitter:card"]', () => {
       const tag = document.createElement("meta");
       tag.name = "twitter:card";
@@ -1162,15 +1199,20 @@
       menu.innerHTML = "";
       site.languages.forEach((language) => {
         const item = document.createElement("li");
-        const button = document.createElement("button");
-        button.type = "button";
+        const button = document.createElement("a");
+        const href = currentPageUrl(language.code);
         button.className = "language-option";
+        button.href = href;
+        button.hreflang = language.htmlLang || language.code;
+        button.lang = language.htmlLang || language.code;
         button.textContent = language.label;
         button.dataset.lang = language.code;
-        if (language.code === currentLanguage) button.classList.add("is-active");
+        if (language.code === currentLanguage) {
+          button.classList.add("is-active");
+          button.setAttribute("aria-current", "true");
+        }
         button.addEventListener("click", () => {
           sessionStorage.setItem(SCROLL_RESTORE_KEY, String(window.scrollY));
-          window.location.href = currentPageUrl(language.code);
         });
         item.appendChild(button);
         menu.appendChild(item);
@@ -1255,6 +1297,7 @@
 
     const contact = site.contact;
     const footerLabels = footerUtilityLabels[currentLanguage] || footerUtilityLabels.es;
+    const legalBarLabels = mixtoLabels("legalBar");
     const socialLinks = [
       {
         label: "Facebook",
@@ -1309,21 +1352,24 @@
           </ul>
         </div>
         <div>
-          <h3>${currentText.footer.legalTitle}</h3>
-          <ul>
-            <li><a href="${absoluteRoute("privacy")}">${currentText.footer.privacy}</a></li>
-            <li><a href="${absoluteRoute("cookies")}">${currentText.footer.cookies}</a></li>
-          </ul>
-        </div>
-        <div>
           <h3>${currentText.footer.socialTitle}</h3>
           <div class="footer-social-home">
             ${socialLinks.filter((item) => item.href).map((item) => `<a href="${item.href}" aria-label="${item.label}" title="${item.label}">${item.svg}</a>`).join("")}
           </div>
           <a class="footer-agent-qr" href="${absoluteRoute("agent")}" aria-label="Agente inmobiliario Sergiu Crudu">
-            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&margin=10&data=${encodeURIComponent("https://lacostahaus.com/agente-inmobiliario/")}" alt="QR agente inmobiliario Sergiu Crudu">
+            <img src="${resolveAsset("assets/qr-agente-inmobiliario.svg")}" width="150" height="150" alt="QR agente inmobiliario Sergiu Crudu" loading="lazy">
             <span>Sergiu Crudu</span>
           </a>
+        </div>
+      </div>
+      <div class="footer-legal-bar">
+        <div class="container-custom footer-legal-bar__inner">
+          <span>© ${new Date().getFullYear()} LacostaHaus</span>
+          <nav aria-label="${legalBarLabels.aria}">
+            <a href="${urlForPath("aviso-legal/")}">${legalBarLabels.notice}</a>
+            <a href="${absoluteRoute("privacy")}">${legalBarLabels.privacy}</a>
+            <a href="${absoluteRoute("cookies")}">${legalBarLabels.cookies}</a>
+          </nav>
         </div>
       </div>
     `;
@@ -1814,7 +1860,7 @@
         index,
         price: catalogPriceAmount(text.price),
         locations,
-        haystack: [text.title, text.location, text.tag, text.excerpt].filter(Boolean).join(" ").toLowerCase()
+        haystack: normalizeSearch([text.title, text.location, text.tag, text.excerpt].filter(Boolean).join(" "))
       };
     });
 
@@ -1871,6 +1917,9 @@
     const updateCatalogUrl = (minCurrent, maxCurrent) => {
       if (!controls?.min || !controls?.max) return;
       const params = new URLSearchParams(window.location.search);
+      const searchValue = (controls?.search?.value || "").trim();
+      if (searchValue) params.set("q", searchValue);
+      else params.delete("q");
       if (minCurrent <= minLimit && maxCurrent >= maxLimit) {
         params.delete("price_from");
         params.delete("price_to");
@@ -1885,7 +1934,7 @@
 
     const applyFilters = () => {
       const labels = catalogFilterText();
-      const query = (controls?.search?.value || "").trim().toLowerCase();
+      const query = normalizeSearch(controls?.search?.value || "");
       const selectedLocation = controls?.location?.value || "";
       const minValue = Number.parseFloat(controls?.min?.value || "");
       const maxValue = Number.parseFloat(controls?.max?.value || "");
@@ -1895,7 +1944,7 @@
       updateCatalogUrl(Number.parseFloat(controls?.min?.value || String(minLimit)), Number.parseFloat(controls?.max?.value || String(maxLimit)));
 
       let results = enriched.filter((item) => {
-        const matchesQuery = !query || item.haystack.includes(query);
+        const matchesQuery = !query || item.haystack.includes(query) || item.haystack.replace(/ /g, "").includes(query.replace(/ /g, ""));
         const matchesLocation = !selectedLocation || item.locations.some((location) => catalogLocationKey(location) === selectedLocation);
         const matchesPrice = item.price === null || (item.price >= min && item.price <= max);
         return matchesQuery && matchesLocation && matchesPrice;
@@ -1918,6 +1967,8 @@
     };
 
     syncPriceFromUrl();
+    const urlQuery = new URLSearchParams(window.location.search).get("q");
+    if (urlQuery && controls?.search) controls.search.value = urlQuery;
     controls?.minField?.addEventListener("input", () => {
       if (!controls?.min) return;
       controls.min.value = String(clampPriceValue(parsePriceField(controls.minField.value, minLimit)));
@@ -2204,7 +2255,12 @@
       thumbs.forEach((item) => item.classList.remove("active"));
       thumb.classList.add("active");
       pendingThumb = thumb;
-      thumb.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+      // Solo desplaza la tira de miniaturas, nunca la página entera.
+      if (thumbStrip) {
+        const stripBox = thumbStrip.getBoundingClientRect();
+        const thumbBox = thumb.getBoundingClientRect();
+        thumbStrip.scrollBy({ left: thumbBox.left - stripBox.left - (stripBox.width - thumbBox.width) / 2, behavior: "smooth" });
+      }
       if (!updateMainMedia) return;
       const galleryIndex = thumb.dataset.galleryIndex || "";
       setMainMedia(thumb.dataset.full || thumb.src, thumb.dataset.poster || "", thumb.alt);
@@ -2300,7 +2356,7 @@
       mainContainer.classList.toggle("is-other-agency", Boolean(media.other_agency));
     }
 
-    setSeo(propertyText.seo_title, propertyText.seo_description, media.poster || registryProperty?.image || "assets/hero-principal.png");
+    setSeo(propertyText.seo_title, propertyText.seo_description, media.poster || registryProperty?.image || "assets/hero-principal.webp");
     setPropertyStructuredData(registryProperty, propertyData, propertyText, media);
     trackEvent("view_item", {
       item_id: registryProperty.id,
@@ -2364,10 +2420,23 @@
 
     const contactLink = document.querySelector("[data-property-contact-link]");
     if (contactLink) {
-      const target = new URL(absoluteRoute("contact"));
-      target.searchParams.set("property", registryProperty?.id || currentPropertyId());
-      contactLink.href = target.href;
-      contactLink.textContent = propertyContactLabels[currentLanguage] || propertyContactLabels.es;
+      const labels = mixtoLabels("contact");
+      const propertyPage = productionUrlForPath(registryProperty?.route || currentPathRoute(), currentLanguage);
+      contactLink.href = whatsappUrl(`${labels.waHello} ${labels.waAbout}: ${propertyText.title} (${propertyPage})`);
+      contactLink.target = "_blank";
+      contactLink.rel = "noopener";
+      contactLink.dataset.contactChannel = "whatsapp";
+      contactLink.innerHTML = `${contactIcons.whatsapp}<span>${labels.askWhatsapp}</span>`;
+      contactLink.classList.add("property-contact-whatsapp");
+      const panel = contactLink.parentElement;
+      panel?.querySelector("[data-property-contact-more]")?.remove();
+      const more = document.createElement("p");
+      more.className = "property-contact-more";
+      more.dataset.propertyContactMore = "";
+      const otherWays = new URL(absoluteRoute("contact"));
+      otherWays.searchParams.set("property", registryProperty?.id || currentPropertyId());
+      more.innerHTML = `<a href="tel:${site.contact.phone.replace(/\s/g, "")}" data-contact-channel="phone">${labels.call} ${site.contact.phone}</a><a href="${otherWays.href}">${labels.otherWays}</a>`;
+      contactLink.insertAdjacentElement("afterend", more);
     }
 
     const thumbs = document.querySelector("[data-property-thumbs]");
@@ -2399,58 +2468,53 @@
     if (page !== "contact") return;
     const contactData = await loadJson("contact.json");
     const contactText = pickTranslation(contactData.translations, currentLanguage);
+    const labels = mixtoLabels("contact");
     const contact = site.contact;
+    const phoneHref = "tel:" + contact.phone.replace(/\s/g, "");
 
-    setSeo(contactText.seo_title, contactText.seo_description);
-    document.querySelector("[data-contact-title]").textContent = contactText.title;
-    document.querySelector("[data-contact-subtitle]").textContent = contactText.subtitle;
-    document.querySelector("[data-contact-name-label]").textContent = contactText.name_label;
-    document.querySelector("[data-contact-email-label]").textContent = contactText.email_label;
-    document.querySelector("[data-contact-phone-label]").textContent = contactText.phone_label;
-    document.querySelector("[data-contact-message-label]").textContent = contactText.message_label;
-    document.querySelector("[data-contact-submit]").textContent = contactText.submit;
-    document.querySelector("[data-contact-back]").textContent = contactText.back_home;
+    setSeo(labels.seoTitle, labels.seoDescription);
+    const setText = (selector, value) => {
+      const element = document.querySelector(selector);
+      if (element && value) element.textContent = value;
+    };
+    setText("[data-contact-title]", contactText.title);
+    setText("[data-contact-subtitle]", labels.subtitle);
+    setText("[data-contact-lead]", labels.lead);
+    setText("[data-contact-back]", contactText.back_home);
+    setText("[data-contact-languages-label]", labels.languages);
 
-    document.getElementById("name").placeholder = contactText.name_placeholder;
-    document.getElementById("email").placeholder = contactText.email_placeholder;
-    document.getElementById("phone").placeholder = contactText.phone_placeholder;
-    document.getElementById("message").placeholder = contactText.message_placeholder;
-
-    const selectedPropertyId = new URLSearchParams(window.location.search).get("property");
-    const selectedProperty = propertyById(selectedPropertyId);
+    let message = labels.waHello;
+    const selectedProperty = propertyById(new URLSearchParams(window.location.search).get("property"));
+    const topic = document.querySelector("[data-contact-topic]");
     if (selectedProperty) {
       const selectedText = propertyTranslation(selectedProperty);
-      const label = contactPropertyLabels[currentLanguage] || contactPropertyLabels.es;
       const title = selectedText.title || selectedProperty.id;
-      document.querySelector("[data-contact-subtitle]").textContent = `${label}: ${title}`;
-
-      const subject = document.querySelector('input[name="_subject"]');
-      if (subject) subject.value = `Nueva consulta sobre ${title} desde LacostaHaus`;
-
-      const form = document.querySelector(".contact-form-v2");
-      let hiddenProperty = document.querySelector('input[name="property"]');
-      if (!hiddenProperty && form) {
-        hiddenProperty = document.createElement("input");
-        hiddenProperty.type = "hidden";
-        hiddenProperty.name = "property";
-        form.appendChild(hiddenProperty);
+      const label = contactPropertyLabels[currentLanguage] || contactPropertyLabels.es;
+      message = `${labels.waHello} ${labels.waAbout}: ${title} (${productionUrlForPath(selectedProperty.route, currentLanguage)})`;
+      if (topic) {
+        topic.hidden = false;
+        topic.innerHTML = `<span>${label}</span><a href="${propertyUrl(selectedProperty)}">${title}</a>`;
       }
-      if (hiddenProperty) hiddenProperty.value = title;
-
-      const message = document.getElementById("message");
-      if (message) message.placeholder = `${contactText.message_placeholder} (${title})`;
+    } else if (topic) {
+      topic.hidden = true;
     }
 
-    const phone = document.querySelector("[data-contact-phone]");
-    const email = document.querySelector("[data-contact-email]");
-    if (phone) {
-      phone.textContent = contact.phone;
-      phone.href = "tel:" + contact.phone.replace(/\s/g, "");
+    const channels = document.querySelector("[data-contact-channels]");
+    if (channels) {
+      const items = [
+        { key: "whatsapp", href: whatsappUrl(message), title: "WhatsApp", detail: labels.whatsappDetail, external: true },
+        { key: "phone", href: phoneHref, title: labels.call, detail: contact.phone },
+        { key: "email", href: `mailto:${contact.email}?subject=${encodeURIComponent(labels.emailSubject)}&body=${encodeURIComponent(message)}`, title: labels.email, detail: contact.email },
+        { key: "telegram", href: site.telegram || contact.telegram || "", title: "Telegram", detail: labels.telegramDetail, external: true }
+      ].filter((item) => item.href);
+      channels.innerHTML = items.map((item) => `
+        <a class="contact-channel contact-channel--${item.key}" href="${escapeAttribute(item.href)}" data-contact-channel="${item.key}"${item.external ? ' target="_blank" rel="noopener"' : ""}>
+          <span class="contact-channel__icon">${contactIcons[item.key]}</span>
+          <span class="contact-channel__text"><strong>${item.title}</strong><small>${item.detail}</small></span>
+        </a>`).join("");
     }
-    if (email) {
-      email.textContent = contact.email;
-      email.href = "mailto:" + contact.email;
-    }
+    const spoken = document.querySelector("[data-contact-languages]");
+    if (spoken && contact.spokenLanguages) spoken.textContent = contact.spokenLanguages.split(/\s*-\s*/).join(" · ");
   }
 
   function renderParagraphs(items) {
@@ -2565,7 +2629,7 @@
     const { data: agentData, text: agentText } = await loadAgentData();
     const contact = agentData.contact || {};
 
-    setSeo(agentText.seo_title, agentText.seo_description, "assets/contacto-asesor.png");
+    setSeo(agentText.seo_title, agentText.seo_description, "assets/contacto-asesor.webp");
     document.querySelector("[data-agent-kicker]").textContent = agentText.kicker;
     document.querySelector("[data-agent-title]").textContent = agentText.title;
     document.querySelector("[data-agent-role]").textContent = agentText.role;
@@ -2585,7 +2649,7 @@
     if (!service) return;
     const text = service.translations?.[currentLanguage] || serviceFallbackText(service);
 
-    setSeo(text.seo_title, text.seo_description, serviceHeroImages[service.id] || "assets/hero-principal.png");
+    setSeo(text.seo_title, text.seo_description, serviceHeroImages[service.id] || "assets/hero-principal.webp");
     document.querySelector("[data-service-kicker]").textContent = text.kicker;
     document.querySelector("[data-service-title]").textContent = text.title;
     document.querySelector("[data-service-intro]").textContent = text.intro;
@@ -2617,7 +2681,7 @@
     const landing = (data.landings || []).find((item) => item.id === document.body.dataset.landingId);
     if (!landing) return;
     const text = pickTranslation(landing.translations || {}, currentLanguage);
-    const heroImage = landing.hero_image || "assets/hero-principal.png";
+    const heroImage = landing.hero_image || "assets/hero-principal.webp";
 
     setSeo(text.seo_title, text.seo_description, heroImage);
 
@@ -2736,14 +2800,14 @@
     const text = pickTranslation(data.translations || {}, currentLanguage);
     const list = document.querySelector("[data-article-list]");
 
-    setSeo(text.seo_title, text.seo_description, "assets/articulos-guias-costa-brava-hero.png");
+    setSeo(text.seo_title, text.seo_description, "assets/articulos-guias-costa-brava-hero.webp");
     document.querySelector("[data-articles-title]").textContent = text.title;
     document.querySelector("[data-articles-intro]").textContent = text.intro;
 
     if (list) {
       list.innerHTML = (data.articles || []).map((article) => {
         const item = articleText(article);
-        const cardImage = articleHeroImages[article.id] || "assets/articulos-guias-costa-brava-hero.png";
+        const cardImage = articleHeroImages[article.id] || "assets/articulos-guias-costa-brava-hero.webp";
         return `
           <a class="article-card" href="${urlForPath(article.route)}">
             <figure class="article-card__media">
@@ -2842,7 +2906,7 @@
     const stage = document.querySelector("[data-idea-pool-stage]");
     const state = loadIdeaPoolState();
 
-    setSeo(labels.seo_title, labels.seo_description, "assets/hero-principal.png");
+    setSeo(labels.seo_title, labels.seo_description, "assets/hero-principal.webp");
     const title = document.querySelector("[data-idea-title]");
     const kicker = document.querySelector("[data-idea-kicker]");
     const intro = document.querySelector("[data-idea-intro]");
@@ -2867,7 +2931,7 @@
     if (!article) return;
     const text = articleText(article);
 
-    const heroImage = articleHeroImages[article.id] || (articleSectionImages[article.id] || [])[0]?.src || "assets/articulos-guias-costa-brava-hero.png";
+    const heroImage = articleHeroImages[article.id] || (articleSectionImages[article.id] || [])[0]?.src || "assets/articulos-guias-costa-brava-hero.webp";
     setSeo(text.seo_title, text.seo_description, heroImage);
     document.title = text.seo_title || `${text.title} | LacostaHaus`;
     const categoryEl = document.querySelector("[data-article-category]");
@@ -2900,7 +2964,7 @@
       publisher: {
         "@type": "Organization",
         name: site.brand || "LacostaHaus",
-        logo: { "@type": "ImageObject", url: productionAssetUrl(site.logo || "assets/logo-lacostahaus.png") }
+        logo: { "@type": "ImageObject", url: productionAssetUrl(site.logo || "assets/logo-lacostahaus.webp") }
       },
       mainEntityOfPage: productionUrlForPath(article.route, currentLanguage),
       dateModified: "2026-06-18",
@@ -3192,6 +3256,261 @@
     }
   }
 
+  // ---- Mixto: textos y utilidades añadidas -------------------------------
+  const mixtoText = {
+    legalBar: {
+      es: { aria: "Información legal", notice: "Aviso legal", privacy: "Privacidad", cookies: "Cookies" },
+      ca: { aria: "Informació legal", notice: "Avís legal", privacy: "Privacitat", cookies: "Cookies" },
+      en: { aria: "Legal information", notice: "Legal notice", privacy: "Privacy", cookies: "Cookies" },
+      fr: { aria: "Informations légales", notice: "Mentions légales", privacy: "Confidentialité", cookies: "Cookies" },
+      de: { aria: "Rechtliches", notice: "Impressum", privacy: "Datenschutz", cookies: "Cookies" },
+      ru: { aria: "Правовая информация", notice: "Правовая информация", privacy: "Конфиденциальность", cookies: "Файлы cookie" }
+    },
+    contact: {
+      es: {
+        seoTitle: "Contacto | Agente inmobiliario en la Costa Brava | LacostaHaus",
+        seoDescription: "Habla directamente con Sergiu Crudu por WhatsApp, teléfono, email o Telegram para comprar, vender o valorar una propiedad en la Costa Brava.",
+        subtitle: "Para comprar, vender o valorar una propiedad en la Costa Brava.",
+        lead: "Elige cómo prefieres contactar. Todos los canales llegan directamente a Sergiu Crudu.",
+        languages: "Idiomas de atención",
+        call: "Llamar", email: "Email", whatsappDetail: "Mensaje directo", telegramDetail: "@sergiu_LacostaHaus",
+        emailSubject: "Consulta desde lacostahaus.com",
+        waHello: "Hola Sergiu, te escribo desde lacostahaus.com.", waAbout: "Me interesa este inmueble",
+        askWhatsapp: "Preguntar por WhatsApp", otherWays: "Más formas de contacto"
+      },
+      ca: {
+        seoTitle: "Contacte | Agent immobiliari a la Costa Brava | LacostaHaus",
+        seoDescription: "Parla directament amb Sergiu Crudu per WhatsApp, telèfon, correu o Telegram per comprar, vendre o valorar una propietat a la Costa Brava.",
+        subtitle: "Per comprar, vendre o valorar una propietat a la Costa Brava.",
+        lead: "Tria com prefereixes contactar. Tots els canals arriben directament a Sergiu Crudu.",
+        languages: "Idiomes d'atenció",
+        call: "Trucar", email: "Correu", whatsappDetail: "Missatge directe", telegramDetail: "@sergiu_LacostaHaus",
+        emailSubject: "Consulta des de lacostahaus.com",
+        waHello: "Hola Sergiu, t'escric des de lacostahaus.com.", waAbout: "M'interessa aquest immoble",
+        askWhatsapp: "Preguntar per WhatsApp", otherWays: "Més formes de contacte"
+      },
+      en: {
+        seoTitle: "Contact | Real estate agent on the Costa Brava | LacostaHaus",
+        seoDescription: "Talk directly to Sergiu Crudu on WhatsApp, by phone, email or Telegram to buy, sell or value a property on the Costa Brava.",
+        subtitle: "To buy, sell or value a property on the Costa Brava.",
+        lead: "Choose how you prefer to get in touch. Every channel goes straight to Sergiu Crudu.",
+        languages: "Languages spoken",
+        call: "Call", email: "Email", whatsappDetail: "Direct message", telegramDetail: "@sergiu_LacostaHaus",
+        emailSubject: "Enquiry from lacostahaus.com",
+        waHello: "Hello Sergiu, I'm writing from lacostahaus.com.", waAbout: "I'm interested in this property",
+        askWhatsapp: "Ask on WhatsApp", otherWays: "Other ways to get in touch"
+      },
+      fr: {
+        seoTitle: "Contact | Agent immobilier sur la Costa Brava | LacostaHaus",
+        seoDescription: "Parlez directement avec Sergiu Crudu par WhatsApp, téléphone, e-mail ou Telegram pour acheter, vendre ou estimer un bien sur la Costa Brava.",
+        subtitle: "Pour acheter, vendre ou estimer un bien sur la Costa Brava.",
+        lead: "Choisissez votre moyen de contact. Tous les canaux arrivent directement à Sergiu Crudu.",
+        languages: "Langues parlées",
+        call: "Appeler", email: "E-mail", whatsappDetail: "Message direct", telegramDetail: "@sergiu_LacostaHaus",
+        emailSubject: "Demande depuis lacostahaus.com",
+        waHello: "Bonjour Sergiu, je vous écris depuis lacostahaus.com.", waAbout: "Ce bien m'intéresse",
+        askWhatsapp: "Demander sur WhatsApp", otherWays: "Autres moyens de contact"
+      },
+      de: {
+        seoTitle: "Kontakt | Immobilienmakler an der Costa Brava | LacostaHaus",
+        seoDescription: "Sprechen Sie direkt mit Sergiu Crudu per WhatsApp, Telefon, E-Mail oder Telegram, um eine Immobilie an der Costa Brava zu kaufen, zu verkaufen oder bewerten zu lassen.",
+        subtitle: "Für Kauf, Verkauf oder Bewertung einer Immobilie an der Costa Brava.",
+        lead: "Wählen Sie Ihren Kontaktweg. Alle Kanäle gehen direkt an Sergiu Crudu.",
+        languages: "Sprachen",
+        call: "Anrufen", email: "E-Mail", whatsappDetail: "Direktnachricht", telegramDetail: "@sergiu_LacostaHaus",
+        emailSubject: "Anfrage über lacostahaus.com",
+        waHello: "Hallo Sergiu, ich schreibe Ihnen über lacostahaus.com.", waAbout: "Ich interessiere mich für diese Immobilie",
+        askWhatsapp: "Per WhatsApp anfragen", otherWays: "Weitere Kontaktwege"
+      },
+      ru: {
+        seoTitle: "Контакты | Агент по недвижимости на Коста-Браве | LacostaHaus",
+        seoDescription: "Свяжитесь напрямую с Серджиу Круду через WhatsApp, по телефону, email или в Telegram, чтобы купить, продать или оценить недвижимость на Коста-Браве.",
+        subtitle: "Покупка, продажа и оценка недвижимости на Коста-Браве.",
+        lead: "Выберите удобный способ связи. Все каналы ведут напрямую к Серджиу Круду.",
+        languages: "Языки общения",
+        call: "Позвонить", email: "Email", whatsappDetail: "Личное сообщение", telegramDetail: "@sergiu_LacostaHaus",
+        emailSubject: "Запрос с сайта lacostahaus.com",
+        waHello: "Здравствуйте, Серджиу! Пишу с сайта lacostahaus.com.", waAbout: "Меня интересует этот объект",
+        askWhatsapp: "Спросить в WhatsApp", otherWays: "Другие способы связи"
+      }
+    },
+    map: {
+      es: { kicker: "Zonas", title: "Dónde están nuestros inmuebles", intro: "Cada línea marca el límite de un municipio. Los resaltados tienen inmuebles publicados: pulsa uno para ver solo los de esa zona.", sea: "Mar Mediterráneo", one: "inmueble", many: "inmuebles", all: "Ver todos los inmuebles", source: "Límites municipales: Instituto Geográfico Nacional (IGN)" },
+      ca: { kicker: "Zones", title: "On són els nostres immobles", intro: "Cada línia marca el límit d'un municipi. Els destacats tenen immobles publicats: prem-ne un per veure només els d'aquella zona.", sea: "Mar Mediterrània", one: "immoble", many: "immobles", all: "Veure tots els immobles", source: "Límits municipals: Institut Geogràfic Nacional (IGN)" },
+      en: { kicker: "Areas", title: "Where our properties are", intro: "Each line marks a municipal boundary. Highlighted municipalities have listings: tap one to see only the properties there.", sea: "Mediterranean Sea", one: "property", many: "properties", all: "View all properties", source: "Municipal boundaries: Spanish National Geographic Institute (IGN)" },
+      fr: { kicker: "Zones", title: "Où se trouvent nos biens", intro: "Chaque ligne marque la limite d'une commune. Les communes en surbrillance ont des biens en vente : touchez-en une pour ne voir que ceux de cette zone.", sea: "Mer Méditerranée", one: "bien", many: "biens", all: "Voir tous les biens", source: "Limites communales : Institut géographique national d'Espagne (IGN)" },
+      de: { kicker: "Gebiete", title: "Wo unsere Immobilien liegen", intro: "Jede Linie markiert eine Gemeindegrenze. Hervorgehobene Gemeinden haben Angebote: Tippen Sie darauf, um nur die Immobilien dort zu sehen.", sea: "Mittelmeer", one: "Immobilie", many: "Immobilien", all: "Alle Immobilien ansehen", source: "Gemeindegrenzen: Spanisches Nationales Geographisches Institut (IGN)" },
+      ru: { kicker: "Районы", title: "Где находятся наши объекты", intro: "Линии обозначают границы муниципалитетов. В выделенных есть объекты в продаже: нажмите на любой, чтобы увидеть только их.", sea: "Средиземное море", one: "объект", few: "объекта", many: "объектов", all: "Все объекты", source: "Границы муниципалитетов: Национальный географический институт Испании (IGN)" }
+    }
+  };
+
+  function mixtoLabels(section) {
+    const table = mixtoText[section] || {};
+    return table[currentLanguage] || table.es || {};
+  }
+
+  function normalizeSearch(value) {
+    return String(value || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9\u0400-\u04ff]+/g, " ")
+      .trim();
+  }
+
+  function whatsappUrl(text) {
+    const number = String(site.contact?.whatsapp || site.contact?.phone || "").replace(/[^\d]/g, "");
+    const target = new URL("https://wa.me/" + number);
+    if (text) target.searchParams.set("text", text);
+    return target.href;
+  }
+
+  const contactIcons = {
+    whatsapp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.24-1.37A9.9 9.9 0 1 0 12.04 2Zm0 18.1c-1.5 0-2.97-.4-4.25-1.17l-.3-.18-3.1.82.83-3.03-.2-.31a8.2 8.2 0 1 1 7.02 3.87Zm4.5-6.15c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.13-.16.24-.63.8-.78.96-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.24-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3c-.22.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.17 1.73 2.64 4.2 3.7.58.26 1.04.41 1.4.52.59.19 1.12.16 1.55.1.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.15-1.17-.06-.1-.22-.17-.47-.29Z"/></svg>',
+    phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>',
+    email: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm0 2v.5l8 5 8-5V7H4Zm16 2.85-7.47 4.67a1 1 0 0 1-1.06 0L4 9.85V17h16V9.85Z"/></svg>',
+    telegram: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.93 4.18 18.6 19.86c-.25 1.11-.9 1.38-1.82.86l-5.03-3.71-2.43 2.34c-.27.27-.5.5-1.02.5l.36-5.12 9.32-8.42c.4-.36-.09-.56-.63-.2L5.83 13.36.87 11.81c-1.08-.34-1.1-1.08.23-1.6L20.5 2.72c.9-.34 1.69.2 1.43 1.46Z"/></svg>'
+  };
+
+  async function renderLegalNoticePage() {
+    if (page !== "legal") return;
+    const legalData = await loadJson("legal-notice.json");
+    const text = pickTranslation(legalData.translations, currentLanguage);
+    const owner = legalData.owner || {};
+    setSeo(text.seo_title, text.seo_description);
+    const title = document.querySelector("[data-legal-title]");
+    if (title) title.textContent = text.title;
+    const updated = document.querySelector("[data-legal-updated]");
+    if (updated) updated.textContent = text.updated;
+    const back = document.querySelector("[data-legal-back]");
+    if (back) back.textContent = text.back_home;
+    const identity = (text.identity_fields || [])
+      .filter((field) => owner[field.key])
+      .map((field) => `<li><strong>${field.label}:</strong> ${owner[field.key]}</li>`)
+      .join("");
+    const content = document.querySelector("[data-legal-content]");
+    if (content) {
+      content.innerHTML = `
+        <h2>${text.identity_title}</h2>
+        <ul class="legal-identity">${identity}</ul>
+        ${(text.sections || []).map((section) => `<h2>${section.title}</h2>${renderParagraphs(section.paragraphs)}`).join("")}
+      `;
+    }
+  }
+
+  async function renderHomeMap() {
+    const section = document.querySelector("[data-home-map]");
+    if (!section) return;
+    const labels = mixtoLabels("map");
+    const config = await loadOptionalJson("mapa-municipios.json");
+    if (!config || !Array.isArray(config.municipalities)) {
+      section.hidden = true;
+      return;
+    }
+    const setText = (selector, value) => {
+      const element = section.querySelector(selector);
+      if (element && value) element.textContent = value;
+    };
+    setText("[data-map-kicker]", labels.kicker);
+    setText("[data-map-title]", labels.title);
+    setText("[data-map-intro]", labels.intro);
+    setText("[data-map-sea]", labels.sea);
+    setText("[data-map-source]", labels.source);
+    const allLink = section.querySelector("[data-map-all]");
+    if (allLink) {
+      allLink.textContent = labels.all;
+      allLink.href = absoluteRoute("properties");
+    }
+
+    const countLabel = (count) => {
+      if (currentLanguage === "ru") {
+        const mod10 = count % 10;
+        const mod100 = count % 100;
+        if (mod10 === 1 && mod100 !== 11) return `${count} ${labels.one}`;
+        if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${count} ${labels.few}`;
+        return `${count} ${labels.many}`;
+      }
+      return `${count} ${count === 1 ? labels.one : labels.many}`;
+    };
+
+    const listed = orderedProperties(propertiesData.catalog);
+    const counts = new Map();
+    listed.forEach((property) => {
+      const es = (property.translations && property.translations.es) || {};
+      const haystack = normalizeSearch([es.location, es.title, property.id].join(" ")).replace(/ /g, "");
+      const municipality = config.municipalities.find((entry) => (entry.match || []).some((term) => haystack.includes(normalizeSearch(term).replace(/ /g, ""))));
+      if (municipality) counts.set(municipality.code, (counts.get(municipality.code) || 0) + 1);
+    });
+
+    const catalogUrl = (name) => {
+      const target = new URL(absoluteRoute("properties"));
+      target.searchParams.set("q", name);
+      return target.href;
+    };
+
+    const svg = section.querySelector("[data-map-svg]");
+    const badges = section.querySelector("[data-map-badges]");
+    if (badges) badges.innerHTML = "";
+    const list = section.querySelector("[data-map-list]");
+    const rows = [];
+    config.municipalities.forEach((entry) => {
+      const count = counts.get(entry.code) || 0;
+      const shape = svg?.querySelector(`[data-code="${entry.code}"]`);
+      if (!shape) return;
+      shape.classList.toggle("has-listings", count > 0);
+      if (!count) return;
+      const link = shape.closest("a") || shape;
+      if (link.tagName.toLowerCase() === "a") {
+        link.setAttribute("href", catalogUrl(entry.name));
+        link.setAttribute("aria-label", `${entry.name}: ${countLabel(count)}`);
+      }
+      if (badges) {
+        const [x, y] = entry.label || [Number(shape.dataset.lx), Number(shape.dataset.ly)];
+        const anchor = entry.anchor || "start";
+        const badgeX = anchor === "end" ? x - 14 : x + 14;
+        badges.insertAdjacentHTML("beforeend", `
+          <g class="map-badge" transform="translate(${x} ${y})">
+            <circle r="11"></circle><text class="map-badge__count" dy="4">${count}</text>
+            <text class="map-badge__name" x="${anchor === "end" ? -18 : 18}" dy="4" text-anchor="${anchor}">${entry.name}</text>
+          </g>`);
+      }
+      rows.push({ entry, count });
+    });
+    if (list) {
+      list.innerHTML = rows
+        .sort((a, b) => b.count - a.count || a.entry.name.localeCompare(b.entry.name))
+        .map(({ entry, count }) => `<li><a href="${catalogUrl(entry.name)}" data-map-code="${entry.code}"><span>${entry.name}</span><small>${countLabel(count)}</small></a></li>`)
+        .join("");
+      list.querySelectorAll("[data-map-code]").forEach((item) => {
+        const shape = svg?.querySelector(`[data-code="${item.dataset.mapCode}"]`);
+        if (!shape) return;
+        item.addEventListener("mouseenter", () => shape.classList.add("is-hover"));
+        item.addEventListener("mouseleave", () => shape.classList.remove("is-hover"));
+        item.addEventListener("focus", () => shape.classList.add("is-hover"));
+        item.addEventListener("blur", () => shape.classList.remove("is-hover"));
+      });
+    }
+    const tip = section.querySelector("[data-map-tip]");
+    if (svg && tip && !svg.dataset.tipBound) {
+      svg.dataset.tipBound = "true";
+      svg.addEventListener("pointermove", (event) => {
+        const shape = event.target.closest("[data-code]");
+        if (!shape) {
+          tip.hidden = true;
+          return;
+        }
+        const box = svg.getBoundingClientRect();
+        tip.textContent = shape.dataset.name + (shape.classList.contains("has-listings") ? ` · ${countLabel(counts.get(shape.dataset.code) || 0)}` : "");
+        tip.style.left = `${event.clientX - box.left}px`;
+        tip.style.top = `${event.clientY - box.top}px`;
+        tip.hidden = false;
+      });
+      svg.addEventListener("pointerleave", () => {
+        tip.hidden = true;
+      });
+    }
+  }
+
   async function init() {
     try {
       [site, homeData] = await Promise.all([
@@ -3234,9 +3553,12 @@
       await renderArticleListPage();
       await renderArticlePage();
       await renderIdeaPoolPage();
+      await renderLegalNoticePage();
+      if (page === "home") await renderHomeMap();
 
       initCookies();
       document.body.classList.add("is-ready");
+      document.documentElement.dataset.rendered = "true";
       const restoreScroll = sessionStorage.getItem(SCROLL_RESTORE_KEY);
       if (restoreScroll !== null) {
         sessionStorage.removeItem(SCROLL_RESTORE_KEY);
@@ -3245,6 +3567,7 @@
     } catch (error) {
       console.error(error);
       document.body.classList.add("is-ready");
+      document.documentElement.dataset.rendered = "error";
     }
   }
 

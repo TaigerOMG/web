@@ -1,7 +1,7 @@
 {
   "assets": {
-    "logo": "assets/logo-lacostahaus-small.png",
-    "hero": "assets/hero-principal.png",
+    "logo": "assets/logo-lacostahaus-small.webp",
+    "hero": "assets/hero-principal.webp",
     "heroCard": "assets/hero-clean.svg"
   },
   "featuredCards": [

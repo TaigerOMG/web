@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página no encontrada | LacostaHaus</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="/assets/favicon-32x32.png">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    // Una página en otro idioma que aún no se ha generado (/en/..., /fr/...):
+    // se abre la versión en español con ese idioma aplicado.
+    (function () {
+      var match = location.pathname.match(/^\/(ca|en|fr|de|ru)(\/.*)?$/);
+      if (match && !/[?&]lang=/.test(location.search)) {
+        var rest = match[2] || "/";
+        var query = location.search ? location.search + "&" : "?";
+        location.replace(rest + query + "lang=" + match[1] + location.hash);
+      }
+    })();
+  </script>
+</head>
+<body class="is-ready">
+<header class="site-header">
+  <a class="brand-link" href="/"><img class="logo" src="/assets/logo-lacostahaus-small.webp" alt="LacostaHaus"></a>
+  <nav class="site-nav">
+    <ul>
+      <li><a href="/">Inicio</a></li>
+      <li><a href="/inmuebles/">Inmuebles</a></li>
+      <li><a href="/contacto/">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+<main class="subpage-main legal-main-v2">
+  <article class="legal-card-v2">
+    <h1>Página no encontrada</h1>
+    <p>La dirección que has abierto no existe o el inmueble ya no está publicado.</p>
+    <p lang="en">This page does not exist or the property is no longer listed.</p>
+    <p><a class="btn-primary-home btn-hover-effect" href="/inmuebles/">Ver inmuebles</a> <a class="btn-secondary-home btn-hover-effect" href="/">Ir al inicio</a></p>
+  </article>
+</main>
+</body>
+</html>

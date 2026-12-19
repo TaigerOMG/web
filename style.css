@@ -160,7 +160,7 @@ header li:hover > a {
   background-image:
     linear-gradient(90deg, rgba(5, 13, 25, .92) 0%, rgba(5, 13, 25, .72) 42%, rgba(5, 13, 25, .24) 100%),
     linear-gradient(180deg, rgba(5, 13, 25, .18) 0%, rgba(5, 13, 25, .74) 100%),
-    url("assets/hero-principal.png");
+    url("assets/hero-principal.webp");
   background-size: cover;
   background-position: center right;
   background-repeat: no-repeat;
@@ -528,17 +528,17 @@ header li:hover > a {
 }
 
 .service-card-home--personal-shopper {
-  background-image: url("assets/servicio-personal-shopper.png");
+  background-image: url("assets/servicio-personal-shopper.webp");
   background-position: center;
 }
 
 .service-card-home--tasacion {
-  background-image: url("assets/servicio-tasacion-estrategica.png");
+  background-image: url("assets/servicio-tasacion-estrategica.webp");
   background-position: 42% center;
 }
 
 .service-card-home--venta-internacional {
-  background-image: url("assets/servicio-venta-internacional.png");
+  background-image: url("assets/servicio-venta-internacional.webp");
   background-position: center;
 }
 
@@ -656,22 +656,22 @@ header li:hover > a {
 }
 
 .process-step-home--escuchamos {
-  background-image: url("assets/proceso-escuchamos.png");
+  background-image: url("assets/proceso-escuchamos.webp");
   background-position: 43% center;
 }
 
 .process-step-home--seleccionamos {
-  background-image: url("assets/proceso-seleccionamos.png");
+  background-image: url("assets/proceso-seleccionamos.webp");
   background-position: center;
 }
 
 .process-step-home--presentamos {
-  background-image: url("assets/proceso-presentamos.png");
+  background-image: url("assets/proceso-presentamos.webp");
   background-position: 58% center;
 }
 
 .process-step-home--acompanamos {
-  background-image: url("assets/proceso-acompanamos.png");
+  background-image: url("assets/proceso-acompanamos.webp");
   background-position: center;
 }
 
@@ -1023,7 +1023,7 @@ header li:hover > a {
     background-image:
       linear-gradient(90deg, rgba(5, 13, 25, .95) 0%, rgba(5, 13, 25, .82) 58%, rgba(5, 13, 25, .48) 100%),
       linear-gradient(180deg, rgba(5, 13, 25, .22) 0%, rgba(5, 13, 25, .82) 100%),
-      url("assets/hero-principal-medium.jpg");
+      url("assets/hero-principal-medium.webp");
     background-position: center;
   }
   header ul {
@@ -3089,59 +3089,59 @@ header li:hover > a {
 }
 
 .articles-hero {
-  --service-bg: url("assets/articulos-guias-costa-brava-hero.png");
+  --service-bg: url("assets/articulos-guias-costa-brava-hero.webp");
 }
 
 .service-detail-hero--personal-shopper {
-  --service-bg: url("assets/servicio-personal-shopper.png");
+  --service-bg: url("assets/servicio-personal-shopper.webp");
 }
 
 .service-detail-hero--tasacion-estrategica {
-  --service-bg: url("assets/servicio-tasacion-estrategica.png");
+  --service-bg: url("assets/servicio-tasacion-estrategica.webp");
 }
 
 .service-detail-hero--venta-internacional {
-  --service-bg: url("assets/venta-internacional-hero.png");
+  --service-bg: url("assets/venta-internacional-hero.webp");
 }
 
 body[data-article-id="comprar-casa-costa-brava"] .article-hero {
-  --service-bg: url("assets/articulo-compra-costa-brava-hero.png");
+  --service-bg: url("assets/articulo-compra-costa-brava-hero.webp");
 }
 
 body[data-article-id="vender-inmueble-clientes-internacionales"] .article-hero {
-  --service-bg: url("assets/articulo-venta-internacional-hero.png");
+  --service-bg: url("assets/articulo-venta-internacional-hero.webp");
 }
 
 body[data-article-id="tasacion-vivienda-costa-brava"] .article-hero {
-  --service-bg: url("assets/articulo-tasacion-costa-brava-hero.png");
+  --service-bg: url("assets/articulo-tasacion-costa-brava-hero.webp");
 }
 
 body[data-article-id="vender-casa-lujo-costa-brava"] .article-hero {
-  --service-bg: url("assets/articulo-vender-casa-lujo-hero.png");
+  --service-bg: url("assets/articulo-vender-casa-lujo-hero.webp");
 }
 
 body[data-article-id="casa-sobrevalorada-antes-vender"] .article-hero {
-  --service-bg: url("assets/articulo-casa-sobrevalorada-hero-v2.png");
+  --service-bg: url("assets/articulo-casa-sobrevalorada-hero-v2.webp");
 }
 
 body[data-article-id="casa-meses-en-venta-sin-ofertas"] .article-hero {
-  --service-bg: url("assets/articulo-casa-meses-venta-hero-v2.png");
+  --service-bg: url("assets/articulo-casa-meses-venta-hero-v2.webp");
 }
 
 body[data-article-id="documentacion-vender-casa-costa-brava"] .article-hero {
-  --service-bg: url("assets/articulo-documentacion-vender-casa-hero.png");
+  --service-bg: url("assets/articulo-documentacion-vender-casa-hero.webp");
 }
 
 body[data-article-id="cuanto-tarda-vender-casa-lujo-costa-brava"] .article-hero {
-  --service-bg: url("assets/articulo-tiempo-vender-casa-lujo-hero.png");
+  --service-bg: url("assets/articulo-tiempo-vender-casa-lujo-hero.webp");
 }
 
 body[data-article-id="vender-con-inmobiliaria-o-particular"] .article-hero {
-  --service-bg: url("assets/articulo-inmobiliaria-o-particular-hero.png");
+  --service-bg: url("assets/articulo-inmobiliaria-o-particular-hero.webp");
 }
 
 body[data-article-id="preparar-villa-antes-vender-costa-brava"] .article-hero {
-  --service-bg: url("assets/articulo-preparar-villa-hero.png");
+  --service-bg: url("assets/articulo-preparar-villa-hero.webp");
 }
 
 .service-detail-hero h1,
@@ -4039,4 +4039,535 @@ body[data-page="ideas"] .container-custom,
   .hero-home-v2 h1 {
     padding-left: 0 !important;
   }
+}
+
+/* =====================================================================
+   Mixto: retoques sobre el diseño original
+   ===================================================================== */
+
+/* Cabecera opaca: el texto de la página ya no se transparenta al hacer scroll */
+header.site-header {
+  background: rgba(9, 18, 32, .94);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* Selector de idioma: ahora son enlaces reales (Google puede seguirlos) */
+a.language-option {
+  display: block;
+  text-decoration: none;
+}
+
+/* Pie: los enlaces legales pasan a una franja discreta al final */
+.footer-home-v2__grid {
+  grid-template-columns: 1.35fr 1fr 1fr 1.2fr;
+}
+
+.footer-legal-bar {
+  margin-top: 52px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+}
+
+.footer-legal-bar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  color: rgba(191, 201, 216, .72);
+  font-size: .86rem;
+}
+
+.footer-legal-bar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+}
+
+.footer-legal-bar a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer-legal-bar a:hover,
+.footer-legal-bar a:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .footer-legal-bar__inner {
+    justify-content: center;
+    text-align: center;
+  }
+  .footer-legal-bar nav {
+    justify-content: center;
+  }
+}
+
+/* Cookies: franja fina a todo el ancho, sin tapar el contenido */
+.cookie-banner {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transform: none;
+  width: auto;
+  padding: 14px max(20px, calc((100% - 1180px) / 2));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 0;
+  background: rgba(8, 16, 30, .97);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, .35);
+  text-align: left;
+}
+
+.cookie-banner[hidden] {
+  display: none;
+}
+
+.cookie-banner h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.cookie-banner p {
+  flex: 1 1 360px;
+  margin: 0;
+  font-size: .88rem;
+}
+
+.cookie-banner .cookie-policy-inline {
+  margin: 0;
+  font-size: .88rem;
+}
+
+.cookie-banner .cookie-actions {
+  margin-left: auto;
+}
+
+.cookie-banner .cookie-actions button {
+  min-width: 0;
+  height: 40px;
+  padding: 0 18px;
+}
+
+@media (max-width: 640px) {
+  .cookie-banner .cookie-actions {
+    width: 100%;
+    margin-left: 0;
+  }
+  .cookie-banner .cookie-actions button {
+    flex: 1 1 0;
+  }
+}
+
+/* Contacto directo, sin formulario */
+.contact-direct {
+  display: grid;
+  gap: 16px;
+  padding: 26px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .08);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.contact-direct__lead {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.contact-direct__topic {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0;
+  padding: 12px 14px;
+  border-left: 3px solid #d6ae6f;
+  background: rgba(214, 174, 111, .08);
+  font-size: .94rem;
+}
+
+.contact-direct__topic span {
+  color: var(--muted);
+}
+
+.contact-direct__topic a {
+  color: #fff;
+  font-weight: 700;
+}
+
+.contact-direct__channels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.contact-channel {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 10px;
+  background: rgba(8, 20, 38, .55);
+  color: #fff;
+  text-decoration: none;
+  transition: border-color .18s ease, transform .18s ease, background .18s ease;
+}
+
+.contact-channel:hover,
+.contact-channel:focus-visible {
+  border-color: rgba(24, 210, 209, .55);
+  background: rgba(8, 20, 38, .8);
+  transform: translateY(-1px);
+}
+
+.contact-channel--whatsapp {
+  grid-column: 1 / -1;
+  padding: 20px;
+  border-color: rgba(214, 174, 111, .62);
+  background: linear-gradient(145deg, #0b2036 0%, #12485a 58%, #8a6a3f 100%);
+}
+
+.contact-channel__icon {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--accent);
+  background: rgba(24, 210, 209, .12);
+}
+
+.contact-channel--whatsapp .contact-channel__icon {
+  color: #fff;
+  background: #1fa855;
+}
+
+.contact-channel__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.contact-channel__text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.contact-channel__text strong {
+  font-size: 1.05rem;
+}
+
+.contact-channel__text small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: .88rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contact-channel--whatsapp .contact-channel__text small {
+  color: rgba(255, 255, 255, .82);
+}
+
+.contact-direct__languages {
+  display: grid;
+  gap: 4px;
+  margin: 4px 0 0;
+  font-size: .92rem;
+}
+
+.contact-direct__languages span:first-child {
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+@media (max-width: 520px) {
+  .contact-direct {
+    padding: 18px;
+  }
+  .contact-direct__channels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Ficha de inmueble: WhatsApp directo + llamada */
+.property-contact-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.property-contact-whatsapp svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+}
+
+.property-contact-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 14px 0 0;
+  font-size: .9rem;
+}
+
+.property-contact-more a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.property-contact-more a:hover,
+.property-contact-more a:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Portada: mapa de municipios */
+.home-theme-block--map {
+  background:
+    radial-gradient(circle at 82% 26%, rgba(24, 210, 209, .12), transparent 34%),
+    linear-gradient(135deg, #0d1a2c 0%, #0f2238 55%, #0e3443 100%);
+}
+
+.coast-map {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
+  gap: 56px;
+  align-items: center;
+}
+
+.coast-map__side .section-heading-home p {
+  max-width: 52ch;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.coast-map__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 26px 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.coast-map__list a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color .18s ease, background .18s ease;
+}
+
+.coast-map__list a:hover,
+.coast-map__list a:focus-visible {
+  border-color: rgba(24, 210, 209, .6);
+  background: rgba(24, 210, 209, .1);
+}
+
+.coast-map__list small {
+  flex: 0 0 auto;
+  color: #d6ae6f;
+  font-weight: 700;
+}
+
+.coast-map__frame {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: #0b1a2d;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+}
+
+.coast-map__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.coast-map__svg .map-sea {
+  fill: #0b1a2d;
+}
+
+.coast-map__svg .map-land path {
+  fill: #17293f;
+  transition: fill .15s ease;
+}
+
+.coast-map__svg .map-land path:hover {
+  fill: #1d3350;
+}
+
+.coast-map__svg .map-land path.has-listings {
+  fill: rgba(24, 210, 209, .36);
+}
+
+.coast-map__svg .map-land a:hover path.has-listings,
+.coast-map__svg .map-land path.has-listings.is-hover,
+.coast-map__svg .map-land a:focus-visible path {
+  fill: rgba(24, 210, 209, .62);
+}
+
+.coast-map__svg .map-land a:focus-visible {
+  outline: none;
+}
+
+.coast-map__svg .map-land a:focus-visible path {
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.coast-map__svg .map-borders {
+  fill: none;
+  stroke: rgba(176, 205, 238, .42);
+  stroke-width: .8;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.coast-map__svg .map-coast {
+  fill: none;
+  stroke: #8fd6e0;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.coast-map__svg .map-sea-label {
+  fill: rgba(143, 214, 224, .5);
+  font-size: 17px;
+  font-style: italic;
+  letter-spacing: .3em;
+  pointer-events: none;
+}
+
+.coast-map__svg .map-ref {
+  fill: rgba(255, 255, 255, .6);
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.coast-map__svg .map-badges {
+  pointer-events: none;
+}
+
+.coast-map__svg .map-badge circle {
+  fill: #d6ae6f;
+  stroke: #0b1a2d;
+  stroke-width: 2;
+}
+
+.coast-map__svg .map-badge__count {
+  fill: #10151f;
+  font-size: 12px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.coast-map__svg .map-badge__name {
+  fill: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: #0b1a2d;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.coast-map__tip {
+  position: absolute;
+  z-index: 2;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(8, 16, 28, .95);
+  color: #fff;
+  font-size: .85rem;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 12px));
+}
+
+.coast-map__source {
+  padding: 10px 16px 12px;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  color: rgba(191, 201, 216, .7);
+  font-size: .76rem;
+}
+
+@media (max-width: 920px) {
+  .coast-map {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .coast-map__frame {
+    width: min(100%, 520px);
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .coast-map__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Aviso legal */
+.legal-identity {
+  margin: 0 0 8px;
+  padding-left: 20px;
+  line-height: 1.7;
+}
+
+/* Títulos de ficha más largos (orientados a búsqueda): tamaño algo más contenido */
+.property-detail-hero h1 {
+  font-size: clamp(2rem, 3.6vw, 3.3rem);
+  line-height: 1.12;
+}
+
+.visual-card-main__overlay-text h3 {
+  font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+  line-height: 1.15;
+}
+
+/* Palabras largas (alemán, ruso) en el pie sin desbordar en móvil */
+.footer-home-v2__grid > * {
+  min-width: 0;
+}
+
+.footer-home-v2 p,
+.footer-home-v2 a {
+  overflow-wrap: anywhere;
+  -webkit-hyphens: auto;
+  hyphens: auto;
 }
