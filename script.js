@@ -4,7 +4,7 @@
   const SCROLL_RESTORE_KEY = "lacostahaus_restore_scroll";
   const scriptUrl = document.currentScript ? document.currentScript.src : window.location.href;
   const baseUrl = new URL(".", scriptUrl);
-  const DATA_VERSION = "20261219-mixto2";
+  const DATA_VERSION = "20261219-mixto3";
   const page = document.body.dataset.page || "home";
 
   function repairTextValue(value) {
@@ -183,12 +183,12 @@
       allLocations: "Todas las localidades",
       sort: "Orden",
       recommended: "Orden recomendado",
-      lowHigh: "Precio: de menos a mas",
-      highLow: "Precio: de mas a menos",
+      lowHigh: "Precio: de menos a más",
+      highLow: "Precio: de más a menos",
       name: "Nombre A-Z",
-      min: "Precio min.",
-      max: "Precio max.",
-      noResults: "No hay inmuebles que coincidan con la busqueda."
+      min: "Precio mín.",
+      max: "Precio máx.",
+      noResults: "No hay inmuebles que coincidan con la búsqueda."
     },
     ca: {
       price: "Preu",
@@ -198,11 +198,11 @@
       allLocations: "Totes les localitats",
       sort: "Ordre",
       recommended: "Ordre recomanat",
-      lowHigh: "Preu: de menys a mes",
-      highLow: "Preu: de mes a menys",
+      lowHigh: "Preu: de menys a més",
+      highLow: "Preu: de més a menys",
       name: "Nom A-Z",
-      min: "Preu min.",
-      max: "Preu max.",
+      min: "Preu mín.",
+      max: "Preu màx.",
       noResults: "No hi ha immobles que coincideixin amb la cerca."
     },
     en: {
@@ -223,17 +223,17 @@
     fr: {
       price: "Prix",
       search: "Rechercher",
-      searchPlaceholder: "Nom ou localite",
-      location: "Localite",
-      allLocations: "Toutes les localites",
+      searchPlaceholder: "Nom ou localité",
+      location: "Localité",
+      allLocations: "Toutes les localités",
       sort: "Ordre",
-      recommended: "Ordre recommande",
-      lowHigh: "Prix: du plus bas au plus haut",
-      highLow: "Prix: du plus haut au plus bas",
+      recommended: "Ordre recommandé",
+      lowHigh: "Prix : du plus bas au plus haut",
+      highLow: "Prix : du plus haut au plus bas",
       name: "Nom A-Z",
       min: "Prix min.",
       max: "Prix max.",
-      noResults: "Aucun bien ne correspond a la recherche."
+      noResults: "Aucun bien ne correspond à la recherche."
     },
     de: {
       price: "Preis",
@@ -2017,6 +2017,7 @@
     syncPriceFromUrl();
     const urlQuery = new URLSearchParams(window.location.search).get("q");
     if (urlQuery && controls?.search) controls.search.value = urlQuery;
+    if (urlQuery) scrollCatalogToResults();
     controls?.minField?.addEventListener("input", () => {
       if (!controls?.min) return;
       controls.min.value = String(clampPriceValue(parsePriceField(controls.minField.value, minLimit)));
@@ -2972,6 +2973,71 @@
     }
   }
 
+
+  // ---- Artículos: cuerpo con resumen, índice, tablas, listas, preguntas y fuentes
+  function articleBodyMarkup(text, images) {
+    const labels = text.labels || {};
+    const sections = text.sections || [];
+    const sectionId = (index) => `seccion-${index + 1}`;
+    const list = (items) => (items && items.length ? `<ul class="article-list">${items.map((item) => `<li>${item}</li>`).join("")}</ul>` : "");
+    const table = (data) => {
+      if (!data || !data.rows) return "";
+      const head = data.head || [];
+      return `
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr>${head.map((cell) => `<th scope="col">${cell}</th>`).join("")}</tr></thead>
+            <tbody>${data.rows.map((row) => `<tr>${row.map((cell, index) => (index === 0
+              ? `<th scope="row">${cell}</th>`
+              : `<td data-label="${escapeAttribute(head[index] || "")}">${cell}</td>`)).join("")}</tr>`).join("")}</tbody>
+          </table>
+        </div>`;
+    };
+    const byline = text.labels ? `
+      <div class="article-byline">
+        <img src="${resolveAsset("assets/contacto-asesor-thumb.jpg")}" alt="Sergiu Crudu" width="56" height="56" loading="lazy">
+        <div>
+          <span>${labels.by} <a href="${absoluteRoute("agent")}">Sergiu Crudu</a></span>
+          <small>${labels.role} · ${text.date || ""}</small>
+        </div>
+      </div>` : "";
+    const summary = (text.summary || []).length ? `
+      <aside class="article-summary">
+        <h2>${labels.summary || ""}</h2>
+        <ul>${text.summary.map((item) => `<li>${item}</li>`).join("")}</ul>
+      </aside>` : "";
+    const toc = text.labels && sections.length > 3 ? `
+      <nav class="article-toc" aria-label="${escapeAttribute(labels.toc || "")}">
+        <p class="article-toc__title">${labels.toc || ""}</p>
+        <ol>
+          ${sections.map((section, index) => `<li><a href="#${sectionId(index)}">${section.title}</a></li>`).join("")}
+          ${(text.faq || []).length ? `<li><a href="#preguntas-frecuentes">${labels.faq || ""}</a></li>` : ""}
+        </ol>
+      </nav>` : "";
+    const body = sections.map((section, index) => `
+      <section id="${sectionId(index)}">
+        <h2>${section.title}</h2>
+        ${sectionImageMarkup(images[index], "content-section-image article-section-image")}
+        ${renderParagraphs(section.paragraphs || [])}
+        ${table(section.table)}
+        ${list(section.list)}
+        ${section.note ? `<p class="article-note">${section.note}</p>` : ""}
+        ${renderParagraphs(section.after || [])}
+      </section>`).join("");
+    const faq = (text.faq || []).length ? `
+      <section class="article-faq" id="preguntas-frecuentes">
+        <h2>${labels.faq || ""}</h2>
+        ${text.faq.map((item) => `<details><summary>${item.q}</summary><p>${item.a}</p></details>`).join("")}
+      </section>` : "";
+    const sources = (text.sources || []).length || text.disclaimer ? `
+      <section class="article-sources">
+        ${(text.sources || []).length ? `<h2>${labels.sources || ""}</h2>
+        <ul>${text.sources.map((source) => `<li><a href="${escapeAttribute(source.url)}" target="_blank" rel="noopener">${source.label}</a></li>`).join("")}</ul>` : ""}
+        ${text.disclaimer ? `<p class="article-disclaimer">${text.disclaimer}</p>` : ""}
+      </section>` : "";
+    return byline + summary + toc + body + faq + sources;
+  }
+
   async function renderArticlePage() {
     if (page !== "article") return;
     const data = await articlesData();
@@ -2994,13 +3060,7 @@
     const content = document.querySelector("[data-article-content]");
     const images = articleSectionImages[article.id] || [];
     if (content) {
-      content.innerHTML = (text.sections || []).map((section, index) => `
-        <section>
-          <h2>${section.title}</h2>
-          ${sectionImageMarkup(images[index], "content-section-image article-section-image")}
-          ${renderParagraphs(section.paragraphs || [])}
-        </section>
-      `).join("") + articleShareMarkup(article, text);
+      content.innerHTML = articleBodyMarkup(text, images) + articleShareMarkup(article, text);
       initArticleInteractions();
     }
     setJsonLd("articleStructuredData", {
@@ -3008,17 +3068,33 @@
       "@type": "Article",
       headline: text.title,
       description: text.seo_description || text.excerpt,
-      author: { "@type": "Organization", name: site.brand || "LacostaHaus" },
+      author: text.labels
+        ? { "@type": "Person", name: "Sergiu Crudu", jobTitle: text.labels.role, url: productionUrlForPath(site.routes.agent || "agente-inmobiliario/", currentLanguage) }
+        : { "@type": "Organization", name: site.brand || "LacostaHaus" },
       publisher: {
         "@type": "Organization",
         name: site.brand || "LacostaHaus",
         logo: { "@type": "ImageObject", url: productionAssetUrl(site.logo || "assets/logo-lacostahaus.webp") }
       },
       mainEntityOfPage: productionUrlForPath(article.route, currentLanguage),
-      dateModified: "2026-06-18",
+      datePublished: article.published || "2026-06-18",
+      dateModified: article.updated || article.published || "2026-06-18",
       inLanguage: document.documentElement.lang || currentLanguage,
       image: productionAssetUrl(heroImage)
     });
+    if ((text.faq || []).length) {
+      setJsonLd("articleFaqStructuredData", {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: text.faq.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a }
+        }))
+      });
+    } else {
+      document.getElementById("articleFaqStructuredData")?.remove();
+    }
     setJsonLd("articleBreadcrumbStructuredData", {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
@@ -3992,8 +4068,45 @@
         tip.hidden = false;
       });
 
+      // Al pulsar un municipio: el mapa se acerca a él, la página se funde y se abre el catálogo filtrado
+      let travelling = false;
+      function travelTo(code, href) {
+        const shape = svg.querySelector(`[data-code="${code}"]`);
+        const box = viewport.getBoundingClientRect();
+        const mapVisible = box.bottom > 80 && box.top < window.innerHeight - 80;
+        if (travelling) return;
+        travelling = true;
+        try { sessionStorage.setItem("lch_from_map", "1"); } catch (error) { /* sin sessionStorage */ }
+        if (reduceMotion || !shape || !mapVisible) {
+          window.location.href = href;
+          return;
+        }
+        userMoved = true;
+        shape.classList.add("is-hover");
+        const b = shape.getBBox();
+        const pad = Math.max(40, Math.min(W, H) * 0.24);
+        flyTo(fit([b.x, b.y, b.x + b.width, b.y + b.height], pad), { max: 850, speed: 0.75 });
+        setTimeout(() => document.documentElement.classList.add("is-leaving"), 620);
+        setTimeout(() => { window.location.href = href; }, 900);
+      }
+      const wantsNewTab = (event) => event.ctrlKey || event.metaKey || event.shiftKey || event.button === 1;
+      svg.addEventListener("click", (event) => {
+        if (event.defaultPrevented || wantsNewTab(event)) return;
+        const link = event.target.closest(".map-munis a");
+        const shape = link?.querySelector("[data-code]");
+        if (!link || !shape) return;
+        event.preventDefault();
+        travelTo(shape.dataset.code, link.getAttribute("href"));
+      });
+      window.addEventListener("pageshow", () => { travelling = false; });
+
       // Lista ↔ mapa
       section.querySelectorAll("[data-map-code]").forEach((item) => {
+        item.addEventListener("click", (event) => {
+          if (wantsNewTab(event)) return;
+          event.preventDefault();
+          travelTo(item.dataset.mapCode, item.href);
+        });
         const shape = svg.querySelector(`[data-code="${item.dataset.mapCode}"]`);
         if (!shape) return;
         item.addEventListener("mouseenter", () => shape.classList.add("is-hover"));
@@ -4044,6 +4157,35 @@
       }
     }
   }
+
+
+  // ---- Catálogo filtrado (desde el mapa o un enlace con ?q=): abrir ya en los resultados
+  function scrollCatalogToResults() {
+    const panel = document.querySelector("[data-catalog-filters]");
+    if (!panel) return;
+    const header = document.querySelector("header.site-header");
+    const top = panel.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0) - 18;
+    window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+    const root = document.documentElement;
+    if (root.classList.contains("arrive-soft-pending")) {
+      root.classList.remove("arrive-soft-pending");
+      root.classList.add("arrive-soft");
+    }
+  }
+
+  function earlyCatalogArrival() {
+    if (page !== "catalog" || !new URLSearchParams(window.location.search).get("q")) return;
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    try {
+      if (sessionStorage.getItem("lch_from_map")) {
+        sessionStorage.removeItem("lch_from_map");
+        document.documentElement.classList.add("arrive-soft-pending");
+      }
+    } catch (error) { /* sin sessionStorage */ }
+    scrollCatalogToResults();
+  }
+
+  window.addEventListener("pageshow", () => document.documentElement.classList.remove("is-leaving"));
 
   async function init() {
     try {
@@ -4106,5 +4248,6 @@
     }
   }
 
+  earlyCatalogArrival();
   init();
 })();
