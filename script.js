@@ -4,7 +4,7 @@
   const SCROLL_RESTORE_KEY = "lacostahaus_restore_scroll";
   const scriptUrl = document.currentScript ? document.currentScript.src : window.location.href;
   const baseUrl = new URL(".", scriptUrl);
-  const DATA_VERSION = "20261220-mixto8";
+  const DATA_VERSION = "20261220-mixto9";
   const page = document.body.dataset.page || "home";
 
   function repairTextValue(value) {
@@ -3768,6 +3768,54 @@
     collapse: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 4v6H4V8h2.6L3.3 4.7l1.4-1.4L8 6.6V4h2Zm4 0h2v2.6l3.3-3.3 1.4 1.4L17.4 8H20v2h-6V4ZM4 14h6v6H8v-2.6l-3.3 3.3-1.4-1.4L6.6 16H4v-2Zm10 0h6v2h-2.6l3.3 3.3-1.4 1.4-3.3-3.3V20h-2v-6Z"/></svg>'
   };
 
+  // Cielo del mapa del mundo: constelaciones conocidas con posiciones reales (AR h, Dec °, magnitud)
+  const mapConstellations = {
+    ursa: {
+      name: { es: "Osa Mayor", ca: "Óssa Major", en: "Big Dipper", fr: "Grande Ourse", de: "Großer Wagen", ru: "Большая Медведица" },
+      stars: [[11.062, 61.75, 1.8], [11.031, 56.38, 2.4], [11.897, 53.69, 2.4], [12.257, 57.03, 3.3], [12.900, 55.96, 1.8], [13.399, 54.93, 2.2], [13.792, 49.31, 1.9]],
+      lines: [[6, 5], [5, 4], [4, 3], [3, 0], [0, 1], [1, 2], [2, 3]]
+    },
+    orion: {
+      name: { es: "Orión", ca: "Orió", en: "Orion", fr: "Orion", de: "Orion", ru: "Орион" },
+      stars: [[5.919, 7.41, 0.5, "warm"], [5.419, 6.35, 1.6], [5.585, 9.93, 3.4], [5.533, -0.30, 2.2], [5.604, -1.20, 1.7], [5.679, -1.94, 1.7], [5.242, -8.20, 0.1, "cool"], [5.796, -9.67, 2.1]],
+      lines: [[2, 0], [2, 1], [0, 1], [0, 5], [1, 3], [3, 4], [4, 5], [5, 7], [3, 6]]
+    },
+    cassiopeia: {
+      name: { es: "Casiopea", ca: "Cassiopea", en: "Cassiopeia", fr: "Cassiopée", de: "Kassiopeia", ru: "Кассиопея" },
+      stars: [[0.153, 59.15, 2.3], [0.675, 56.54, 2.2], [0.945, 60.72, 2.4], [1.430, 60.24, 2.7], [1.907, 63.67, 3.4]],
+      lines: [[0, 1], [1, 2], [2, 3], [3, 4]]
+    }
+  };
+
+  // Proyección estereográfica de cada constelación sobre su centro (norte arriba, este a la izquierda, en grados)
+  const projectedConstellations = {};
+  function projectConstellation(key) {
+    if (projectedConstellations[key]) return projectedConstellations[key];
+    const rad = Math.PI / 180;
+    const { stars } = mapConstellations[key];
+    const vec = stars.map(([ra, dec]) => {
+      const a = ra * 15 * rad;
+      const d = dec * rad;
+      return [Math.cos(d) * Math.cos(a), Math.cos(d) * Math.sin(a), Math.sin(d)];
+    });
+    const sum = vec.reduce((acc, v) => [acc[0] + v[0], acc[1] + v[1], acc[2] + v[2]], [0, 0, 0]);
+    const a0 = Math.atan2(sum[1], sum[0]);
+    const d0 = Math.atan2(sum[2], Math.hypot(sum[0], sum[1]));
+    const points = stars.map(([ra, dec]) => {
+      const a = ra * 15 * rad;
+      const d = dec * rad;
+      const c = Math.sin(d0) * Math.sin(d) + Math.cos(d0) * Math.cos(d) * Math.cos(a - a0);
+      const f = 2 / (1 + c) / rad;
+      const x = f * Math.cos(d) * Math.sin(a - a0);
+      const y = f * (Math.cos(d0) * Math.sin(d) - Math.sin(d0) * Math.cos(d) * Math.cos(a - a0));
+      return [-x, -y];
+    });
+    const xs = points.map((pt) => pt[0]);
+    const ys = points.map((pt) => pt[1]);
+    projectedConstellations[key] = { points, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] };
+    return projectedConstellations[key];
+  }
+
   function mapPlaceName(key) {
     const entry = mapPlaceNames[key] || {};
     return entry[currentLanguage] || entry.default || key;
@@ -3851,8 +3899,17 @@
       }).join("");
       const cities = ["barcelona", "madrid", "paris", "london", "berlin", "bucharest", "moscow"];
       svg.innerHTML = `
+        <defs>
+          <radialGradient id="lch-map-halo">
+            <stop offset="0" stop-color="#7cc8da" stop-opacity=".2"></stop>
+            <stop offset=".95" stop-color="#7cc8da" stop-opacity=".2"></stop>
+            <stop offset="1" stop-color="#7cc8da" stop-opacity="0"></stop>
+          </radialGradient>
+        </defs>
         <rect class="map-sea" x="0" y="0" width="100%" height="100%"></rect>
+        <g class="map-sky" data-map-sky aria-hidden="true"></g>
         <g class="map-world" data-map-world>
+          ${data.ocean ? `<circle class="map-halo" cx="${data.ocean[0]}" cy="${data.ocean[1]}" r="${Math.round(data.ocean[2] * 1.05)}" fill="url(#lch-map-halo)"></circle>` : ""}
           ${data.ocean ? `<circle class="map-ocean" cx="${data.ocean[0]}" cy="${data.ocean[1]}" r="${data.ocean[2]}"></circle>` : ""}
           ${data.graticule ? `<path class="map-graticule" d="${data.graticule}"></path>` : ""}
           ${data.farLand ? `<path class="map-land map-land--far" d="${data.farLand}"></path>` : ""}
@@ -3888,6 +3945,7 @@
       viewport.setAttribute("aria-label", ui.mapLabel);
 
       const world = svg.querySelector("[data-map-world]");
+      const sky = svg.querySelector("[data-map-sky]");
       const marker = svg.querySelector("[data-map-marker]");
       const placeNodes = Array.from(svg.querySelectorAll("[data-place]"));
       const badges = svg.querySelector("[data-map-badges]");
@@ -3948,9 +4006,126 @@
         let y = view.ty;
         x = Math.min(Math.max(x, W / 2 - limits[2] * scale), W / 2 - limits[0] * scale);
         y = Math.min(Math.max(y, H / 2 - limits[3] * scale), H / 2 - limits[1] * scale);
+        // Al alejar más allá del mundo entero, el globo se va centrando
+        const kFit = fit(limits, 0).k;
+        if (scale < kFit) {
+          const t = Math.min(1, (kFit - scale) / (kFit - kMin()));
+          x += (W / 2 - (limits[0] + limits[2]) / 2 * scale - x) * t;
+          y += (H / 2 - (limits[1] + limits[3]) / 2 * scale - y) * t;
+        }
         return { k: scale, tx: x, ty: y };
       };
       const toScreen = ([x, y]) => [x * k + tx, y * k + ty];
+
+      // Cielo estrellado detrás del globo: solo se ve al alejar el mapa más allá de Europa
+      function drawSky() {
+        if (!sky || !data.ocean) return;
+        let seed = 20261220;
+        const rand = () => {
+          seed = (seed + 0x6D2B79F5) | 0;
+          let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+        const round = (value) => Math.round(value * 10) / 10;
+        const dot = (x, y, r) => `M${round(x - r)} ${round(y)}a${r} ${r} 0 1 0 ${round(r * 2)} 0a${r} ${r} 0 1 0 ${round(-r * 2)} 0`;
+        // Las constelaciones buscan sitio alrededor del globo tal como queda con el mapa totalmente alejado:
+        // fuera del disco, dentro del recuadro, sin tapar los controles ni otra constelación.
+        const diskRadius = data.ocean[2] * kMin();
+        const disk = { x: W / 2, y: H / 2, r: diskRadius * 1.05 + 8 };
+        const pad = 20;
+        const controlsBox = [controls.offsetLeft - 8, controls.offsetTop - 8, controls.offsetLeft + controls.offsetWidth + 10, controls.offsetTop + controls.offsetHeight + 10];
+        const placed = [];
+        const keepOut = [];
+        const overlaps = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+        const outsideDisk = (x, y) => Math.hypot(x - disk.x, y - disk.y) > disk.r;
+        const preferred = { ursa: [0.12, 0.18], orion: [0.9, 0.5], cassiopeia: [0.12, 0.85] };
+        let constellations = "";
+        ["ursa", "orion", "cassiopeia"].forEach((key) => {
+          const shape = mapConstellations[key];
+          const { points, box } = projectConstellation(key);
+          const name = shape.name[currentLanguage] || shape.name.en;
+          const nameWidth = name.length * 6.7 + 4;
+          const size = shape.stars.map(([, , mag]) => Math.max(0.9, 2.5 - mag * 0.5));
+          const [px, py] = preferred[key];
+          let best = null;
+          for (let scale = 9; scale >= 3.6 && !best; scale -= 0.4) {
+            const bw = (box[2] - box[0]) * scale;
+            const bh = (box[3] - box[1]) * scale;
+            if (Math.max(bw, bh) < 52) break;
+            const stepX = Math.max(8, W / 28);
+            const stepY = Math.max(8, H / 28);
+            for (let cy = pad + bh / 2; cy <= H - pad - bh / 2; cy += stepY) {
+              for (let cx = pad + bw / 2; cx <= W - pad - bw / 2; cx += stepX) {
+                const ox = cx - (box[0] + box[2]) / 2 * scale;
+                const oy = cy - (box[1] + box[3]) / 2 * scale;
+                const at = points.map(([x, y]) => [x * scale + ox, y * scale + oy]);
+                if (!at.every(([x, y]) => outsideDisk(x, y))) continue;
+                if (!shape.lines.every(([a, b]) => [0.25, 0.5, 0.75].every((t) => outsideDisk(at[a][0] + (at[b][0] - at[a][0]) * t, at[a][1] + (at[b][1] - at[a][1]) * t)))) continue;
+                const shapeBox = [cx - bw / 2 - 6, cy - bh / 2 - 6, cx + bw / 2 + 6, cy + bh / 2 + 6];
+                // Nombre debajo o, si no cabe, a la derecha
+                const labels = [
+                  { box: [cx - nameWidth / 2, cy + bh / 2 + 8, cx + nameWidth / 2, cy + bh / 2 + 24], x: cx, y: cy + bh / 2 + 20, anchor: "middle" },
+                  { box: [cx + bw / 2 + 10, cy - 9, cx + bw / 2 + 12 + nameWidth, cy + 7], x: cx + bw / 2 + 12, y: cy + 4, anchor: "start" }
+                ];
+                const label = labels.find((option) => {
+                  const [x0, y0, x1, y1] = option.box;
+                  if (x0 < pad || y0 < pad || x1 > W - pad || y1 > H - pad) return false;
+                  return [[x0, y0], [x1, y0], [x0, y1], [x1, y1], [(x0 + x1) / 2, y0]].every(([x, y]) => outsideDisk(x, y));
+                });
+                if (!label) continue;
+                const whole = [Math.min(shapeBox[0], label.box[0]), Math.min(shapeBox[1], label.box[1]), Math.max(shapeBox[2], label.box[2]), Math.max(shapeBox[3], label.box[3])];
+                if (overlaps(whole, controlsBox) || placed.some((other) => overlaps(whole, other))) continue;
+                const distance = Math.hypot(cx / W - px, cy / H - py);
+                if (!best || distance < best.distance) best = { distance, at, label, whole };
+              }
+            }
+          }
+          if (!best) return;
+          placed.push([best.whole[0] - 14, best.whole[1] - 14, best.whole[2] + 14, best.whole[3] + 14]);
+          keepOut.push(best.label.box);
+          best.at.forEach(([x, y]) => keepOut.push([x - 5, y - 5, x + 5, y + 5]));
+          const { at, label } = best;
+          // Las líneas se detienen antes de cada estrella, como en un atlas celeste
+          const lines = shape.lines.map(([a, b]) => {
+            const [ax, ay] = at[a];
+            const [bx, by] = at[b];
+            const len = Math.hypot(bx - ax, by - ay);
+            const ga = (size[a] + 2.6) / len;
+            const gb = (size[b] + 2.6) / len;
+            if (ga + gb >= 1) return "";
+            return `M${round(ax + (bx - ax) * ga)} ${round(ay + (by - ay) * ga)}L${round(bx - (bx - ax) * gb)} ${round(by - (by - ay) * gb)}`;
+          }).join("");
+          const stars = shape.stars.map(([, , mag, tone], i) => {
+            const [x, y] = at[i];
+            const glow = mag < 2 ? `<circle class="map-sky__glow" cx="${round(x)}" cy="${round(y)}" r="${round(size[i] * 3.2)}"></circle>` : "";
+            return `${glow}<circle class="map-sky__star${tone ? ` map-sky__star--${tone}` : ""}" cx="${round(x)}" cy="${round(y)}" r="${round(size[i])}"></circle>`;
+          }).join("");
+          constellations += `<g class="map-sky__constellation" data-constellation="${key}"><path class="map-sky__lines" d="${lines}"></path>${stars}<text class="map-sky__label" x="${round(label.x)}" y="${round(label.y)}" text-anchor="${label.anchor}">${name}</text></g>`;
+        });
+        const clear = (x, y) => !keepOut.some(([x0, y0, x1, y1]) => x > x0 - 3 && x < x1 + 3 && y > y0 - 3 && y < y1 + 3);
+        const field = ["", "", ""];
+        const total = Math.min(760, Math.round(W * H / 2300));
+        for (let i = 0; i < total; i += 1) {
+          const r = 0.35 + 0.95 * Math.pow(rand(), 3);
+          const x = rand() * W;
+          const y = rand() * H;
+          if (clear(x, y)) field[r < 0.55 ? 0 : (r < 0.85 ? 1 : 2)] += dot(x, y, round(r));
+        }
+        // Una franja más densa de estrellas tenues, como la Vía Láctea
+        const [bx0, by0, bx1, by1] = [-W * 0.05, H * 0.95, W * 1.05, H * 0.02];
+        const bl = Math.hypot(bx1 - bx0, by1 - by0);
+        const [nx, ny] = [-(by1 - by0) / bl, (bx1 - bx0) / bl];
+        for (let i = 0; i < total * 0.55; i += 1) {
+          const t = rand();
+          const spread = (rand() + rand() + rand() - 1.5) * Math.min(W, H) * 0.11;
+          const x = bx0 + (bx1 - bx0) * t + nx * spread;
+          const y = by0 + (by1 - by0) * t + ny * spread;
+          if (x < 0 || y < 0 || x > W || y > H || !clear(x, y)) continue;
+          field[0] += dot(x, y, round(0.3 + 0.35 * rand()));
+        }
+        sky.innerHTML = field.map((d, i) => `<path class="map-sky__field map-sky__field--${i}" d="${d}"></path>`).join("") + constellations;
+      }
 
       function render() {
         world.setAttribute("transform", `translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${k.toFixed(5)})`);
@@ -4288,10 +4463,12 @@
         W = nextW;
         H = nextH;
         svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+        drawSky();
         setView({ k, tx: W / 2 - cx * k, ty: H / 2 - cy * k });
         if (resume) flyToBox(resume.box, resume.pad, resume.options);
       };
       svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      drawSky();
       if ("ResizeObserver" in window) new ResizeObserver(resize).observe(viewport);
       else window.addEventListener("resize", resize);
 

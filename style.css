@@ -4390,6 +4390,54 @@ a.language-option {
   fill: #060f1c;
 }
 
+/* Cielo detrás del globo: estrellas fijas en pantalla y tres constelaciones conocidas */
+.coast-map__svg .map-sky {
+  pointer-events: none;
+}
+
+.coast-map__svg .map-sky__field {
+  fill: #dfe8f4;
+}
+
+.coast-map__svg .map-sky__field--0 { opacity: .32; }
+.coast-map__svg .map-sky__field--1 { opacity: .52; }
+.coast-map__svg .map-sky__field--2 { opacity: .8; }
+
+.coast-map__svg .map-sky__lines {
+  fill: none;
+  stroke: rgba(143, 214, 224, .34);
+  stroke-width: .9;
+  stroke-linecap: round;
+}
+
+.coast-map__svg .map-sky__star {
+  fill: #f4f8ff;
+}
+
+.coast-map__svg .map-sky__star--warm {
+  fill: #ffc794;
+}
+
+.coast-map__svg .map-sky__star--cool {
+  fill: #d6e6ff;
+}
+
+.coast-map__svg .map-sky__glow {
+  fill: #cfe2ff;
+  opacity: .13;
+}
+
+.coast-map__svg .map-sky__label {
+  fill: rgba(206, 220, 236, .5);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .05em;
+}
+
+.coast-map__svg .map-halo {
+  pointer-events: none;
+}
+
 .coast-map__svg .map-ocean {
   fill: #0b1a2d;
   stroke: rgba(143, 214, 224, .35);
