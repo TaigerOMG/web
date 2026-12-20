@@ -4405,9 +4405,13 @@ a.language-option {
 
 .coast-map__svg .map-sky__lines {
   fill: none;
-  stroke: rgba(143, 214, 224, .34);
-  stroke-width: .9;
+  stroke: rgba(143, 214, 224, .16);
+  stroke-width: .8;
   stroke-linecap: round;
+}
+
+.coast-map__svg .map-sky__constellation {
+  opacity: .6;
 }
 
 .coast-map__svg .map-sky__star {
@@ -4424,14 +4428,7 @@ a.language-option {
 
 .coast-map__svg .map-sky__glow {
   fill: #cfe2ff;
-  opacity: .13;
-}
-
-.coast-map__svg .map-sky__label {
-  fill: rgba(206, 220, 236, .5);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .05em;
+  opacity: .08;
 }
 
 .coast-map__svg .map-halo {

@@ -4,7 +4,7 @@
   const SCROLL_RESTORE_KEY = "lacostahaus_restore_scroll";
   const scriptUrl = document.currentScript ? document.currentScript.src : window.location.href;
   const baseUrl = new URL(".", scriptUrl);
-  const DATA_VERSION = "20261220-mixto9";
+  const DATA_VERSION = "20261220-mixto10";
   const page = document.body.dataset.page || "home";
 
   function repairTextValue(value) {
@@ -4044,8 +4044,6 @@
         ["ursa", "orion", "cassiopeia"].forEach((key) => {
           const shape = mapConstellations[key];
           const { points, box } = projectConstellation(key);
-          const name = shape.name[currentLanguage] || shape.name.en;
-          const nameWidth = name.length * 6.7 + 4;
           const size = shape.stars.map(([, , mag]) => Math.max(0.9, 2.5 - mag * 0.5));
           const [px, py] = preferred[key];
           let best = null;
@@ -4063,29 +4061,17 @@
                 if (!at.every(([x, y]) => outsideDisk(x, y))) continue;
                 if (!shape.lines.every(([a, b]) => [0.25, 0.5, 0.75].every((t) => outsideDisk(at[a][0] + (at[b][0] - at[a][0]) * t, at[a][1] + (at[b][1] - at[a][1]) * t)))) continue;
                 const shapeBox = [cx - bw / 2 - 6, cy - bh / 2 - 6, cx + bw / 2 + 6, cy + bh / 2 + 6];
-                // Nombre debajo o, si no cabe, a la derecha
-                const labels = [
-                  { box: [cx - nameWidth / 2, cy + bh / 2 + 8, cx + nameWidth / 2, cy + bh / 2 + 24], x: cx, y: cy + bh / 2 + 20, anchor: "middle" },
-                  { box: [cx + bw / 2 + 10, cy - 9, cx + bw / 2 + 12 + nameWidth, cy + 7], x: cx + bw / 2 + 12, y: cy + 4, anchor: "start" }
-                ];
-                const label = labels.find((option) => {
-                  const [x0, y0, x1, y1] = option.box;
-                  if (x0 < pad || y0 < pad || x1 > W - pad || y1 > H - pad) return false;
-                  return [[x0, y0], [x1, y0], [x0, y1], [x1, y1], [(x0 + x1) / 2, y0]].every(([x, y]) => outsideDisk(x, y));
-                });
-                if (!label) continue;
-                const whole = [Math.min(shapeBox[0], label.box[0]), Math.min(shapeBox[1], label.box[1]), Math.max(shapeBox[2], label.box[2]), Math.max(shapeBox[3], label.box[3])];
+                const whole = shapeBox;
                 if (overlaps(whole, controlsBox) || placed.some((other) => overlaps(whole, other))) continue;
                 const distance = Math.hypot(cx / W - px, cy / H - py);
-                if (!best || distance < best.distance) best = { distance, at, label, whole };
+                if (!best || distance < best.distance) best = { distance, at, whole };
               }
             }
           }
           if (!best) return;
           placed.push([best.whole[0] - 14, best.whole[1] - 14, best.whole[2] + 14, best.whole[3] + 14]);
-          keepOut.push(best.label.box);
           best.at.forEach(([x, y]) => keepOut.push([x - 5, y - 5, x + 5, y + 5]));
-          const { at, label } = best;
+          const { at } = best;
           // Las líneas se detienen antes de cada estrella, como en un atlas celeste
           const lines = shape.lines.map(([a, b]) => {
             const [ax, ay] = at[a];
@@ -4101,7 +4087,7 @@
             const glow = mag < 2 ? `<circle class="map-sky__glow" cx="${round(x)}" cy="${round(y)}" r="${round(size[i] * 3.2)}"></circle>` : "";
             return `${glow}<circle class="map-sky__star${tone ? ` map-sky__star--${tone}` : ""}" cx="${round(x)}" cy="${round(y)}" r="${round(size[i])}"></circle>`;
           }).join("");
-          constellations += `<g class="map-sky__constellation" data-constellation="${key}"><path class="map-sky__lines" d="${lines}"></path>${stars}<text class="map-sky__label" x="${round(label.x)}" y="${round(label.y)}" text-anchor="${label.anchor}">${name}</text></g>`;
+          constellations += `<g class="map-sky__constellation" data-constellation="${key}"><path class="map-sky__lines" d="${lines}"></path>${stars}</g>`;
         });
         const clear = (x, y) => !keepOut.some(([x0, y0, x1, y1]) => x > x0 - 3 && x < x1 + 3 && y > y0 - 3 && y < y1 + 3);
         const field = ["", "", ""];
