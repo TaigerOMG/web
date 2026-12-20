@@ -4,7 +4,7 @@
   const SCROLL_RESTORE_KEY = "lacostahaus_restore_scroll";
   const scriptUrl = document.currentScript ? document.currentScript.src : window.location.href;
   const baseUrl = new URL(".", scriptUrl);
-  const DATA_VERSION = "20261219-mixto3";
+  const DATA_VERSION = "20261220-mixto4";
   const page = document.body.dataset.page || "home";
 
   function repairTextValue(value) {
@@ -380,6 +380,7 @@
     "casa-sobrevalorada-antes-vender": "assets/articulo-casa-sobrevalorada-hero-v2.webp",
     "casa-meses-en-venta-sin-ofertas": "assets/articulo-casa-meses-venta-hero-v2.webp",
     "documentacion-vender-casa-costa-brava": "assets/articulo-documentacion-vender-casa-hero.webp",
+    "gastos-impuestos-comprar-casa-costa-brava": "assets/articulo-gastos-comprar-casa-hero.webp",
     "cuanto-tarda-vender-casa-lujo-costa-brava": "assets/articulo-tiempo-vender-casa-lujo-hero.webp",
     "vender-con-inmobiliaria-o-particular": "assets/articulo-inmobiliaria-o-particular-hero.webp",
     "preparar-villa-antes-vender-costa-brava": "assets/articulo-preparar-villa-hero.webp"
@@ -2065,6 +2066,58 @@
     status.hidden = !message;
   }
 
+  // ---- Rueda del ratón para pasar fotos o tarjetas ----------------------------
+  // Solo se activa si el ratón se ha movido de verdad sobre el elemento (así no
+  // atrapa a quien simplemente está bajando por la página) y, al llegar al final,
+  // deja que la página siga desplazándose.
+  function pointerIntent(element) {
+    const state = { armed: false };
+    let lastMove = 0;
+    element.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse" || !(event.movementX || event.movementY)) return;
+      state.armed = true;
+      lastMove = performance.now();
+    });
+    element.addEventListener("pointerleave", () => { state.armed = false; });
+    // Si la página se desplaza con el ratón quieto, el elemento ha llegado bajo el cursor: no se activa
+    window.addEventListener("scroll", () => {
+      if (performance.now() - lastMove > 150) state.armed = false;
+    }, { passive: true });
+    return state;
+  }
+
+  function attachWheelStepper(element, { step, canStep, intent = null, threshold = 40, interval = 70 }) {
+    let accumulated = 0;
+    let lastWheel = 0;
+    let lastStep = 0;
+    let handling = false;
+    element.addEventListener("wheel", (event) => {
+      if (event.ctrlKey || event.metaKey) return;
+      if (intent && !intent.armed) return;
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
+      const raw = (Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX) * unit;
+      if (!raw) return;
+      const now = performance.now();
+      const direction = raw > 0 ? 1 : -1;
+      const continuing = handling && now - lastWheel < 260;
+      lastWheel = now;
+      if (!canStep(direction) && !continuing) {
+        handling = false;
+        accumulated = 0;
+        return;
+      }
+      event.preventDefault();
+      handling = true;
+      if (Math.sign(accumulated) !== direction) accumulated = 0;
+      accumulated += raw;
+      if (Math.abs(accumulated) >= threshold && now - lastStep >= interval && canStep(direction)) {
+        accumulated = 0;
+        lastStep = now;
+        step(direction);
+      }
+    }, { passive: false });
+  }
+
   function initCoverflow() {
     const track = document.querySelector(".coverflow-track");
     const cards = Array.from(document.querySelectorAll(".coverflow-card"));
@@ -2147,6 +2200,15 @@
           updateCoverflow();
         }
       });
+    });
+    attachWheelStepper(track, {
+      intent: pointerIntent(track),
+      interval: 160,
+      canStep: (direction) => !isMobileCoverflow() && current + direction >= 0 && current + direction < cards.length,
+      step: (direction) => {
+        current += direction;
+        updateCoverflow();
+      }
     });
     updateCoverflow();
   }
@@ -2246,6 +2308,11 @@
     lightbox.querySelector("[data-lightbox-close]").addEventListener("click", closePropertyLightbox);
     lightbox.querySelector("[data-lightbox-prev]").addEventListener("click", () => stepPropertyLightbox(-1));
     lightbox.querySelector("[data-lightbox-next]").addEventListener("click", () => stepPropertyLightbox(1));
+    attachWheelStepper(lightbox, {
+      interval: 110,
+      canStep: () => propertyGalleryItems.length > 1,
+      step: (direction) => stepPropertyLightbox(direction)
+    });
     lightbox.addEventListener("click", (event) => {
       if (event.target === lightbox) closePropertyLightbox();
     });
@@ -2300,6 +2367,35 @@
     let pendingThumb = null;
     let wheelCommitTimer = 0;
 
+    const mainContainer = document.getElementById("mainContainer");
+    const mainSizes = "(max-width: 860px) 100vw, 68vw";
+
+    function showCounter(index) {
+      if (!mainContainer || thumbs.length < 2) return;
+      let counter = mainContainer.querySelector(".media-counter");
+      if (!counter) {
+        counter = document.createElement("span");
+        counter.className = "media-counter";
+        counter.setAttribute("aria-hidden", "true");
+        mainContainer.appendChild(counter);
+      }
+      counter.textContent = `${index + 1} / ${thumbs.length}`;
+    }
+
+    function preloadAround(index) {
+      [index + 1, index - 1].forEach((neighbour) => {
+        const thumb = thumbs[neighbour];
+        if (!thumb) return;
+        const src = thumb.dataset.full || thumb.src;
+        if (isVideoSource(src)) return;
+        const full = resolveAsset(src);
+        const image = new Image();
+        image.sizes = mainSizes;
+        image.srcset = imageSrcset(full);
+        image.src = localImageVariant(full, "medium") || full;
+      });
+    }
+
     function setActive(thumb, updateMainMedia = true) {
       thumbs.forEach((item) => item.classList.remove("active"));
       thumb.classList.add("active");
@@ -2315,7 +2411,12 @@
       setMainMedia(thumb.dataset.full || thumb.src, thumb.dataset.poster || "", thumb.alt);
       const mainImage = document.querySelector("#mainContainer img.media-content");
       if (mainImage && galleryIndex !== "") mainImage.dataset.galleryIndex = galleryIndex;
+      const index = thumbs.indexOf(thumb);
+      showCounter(index);
+      preloadAround(index);
     }
+
+    const activeIndex = () => Math.max(0, thumbs.findIndex((item) => item.classList.contains("active")));
 
     function commitPendingThumb() {
       if (!pendingThumb) return;
@@ -2344,6 +2445,18 @@
     });
 
     setActive(thumbs[0]);
+
+    // La rueda sobre la foto grande también pasa las fotos
+    if (mainContainer && thumbs.length > 1) {
+      attachWheelStepper(mainContainer, {
+        intent: pointerIntent(mainContainer),
+        canStep: (direction) => {
+          const next = activeIndex() + direction;
+          return next >= 0 && next < thumbs.length;
+        },
+        step: (direction) => setActive(thumbs[activeIndex() + direction])
+      });
+    }
 
     if (thumbStrip) {
       thumbStrip.addEventListener("mouseenter", () => {
@@ -2786,7 +2899,11 @@
   }
 
   function articleShareMarkup(article, text) {
-    const labels = articleShareLabels[currentLanguage] || articleShareLabels.es;
+    const defaults = articleShareLabels[currentLanguage] || articleShareLabels.es;
+    // Cada guía puede llevar su propia llamada a la acción (p. ej. compradores en vez de vendedores)
+    const labels = text.cta
+      ? { ...defaults, ctaTitle: text.cta.title || defaults.ctaTitle, ctaText: text.cta.text || defaults.ctaText, ctaButton: text.cta.button || defaults.ctaButton }
+      : defaults;
     const shareUrl = productionUrlForPath(article.route, currentLanguage);
     const shareText = encodeURIComponent(`${text.title} | LacostaHaus`);
     const encodedUrl = encodeURIComponent(shareUrl);
@@ -3582,6 +3699,8 @@
         .join("");
     }
     section.__mapState = { config, counts, rows, labels, countLabel, catalogUrl };
+    // El mapa se muestra ampliado por defecto (en pantallas estrechas no cambia nada)
+    if (!section.dataset.mapInit) section.classList.add("is-map-expanded");
     if (window.__LCH_PRERENDER__) return;
     initInteractiveMap(section);
   }
@@ -3706,12 +3825,14 @@
         <rect class="map-sea" x="0" y="0" width="100%" height="100%"></rect>
         <g class="map-world" data-map-world>
           <path class="map-land" d="${data.land}"></path>
+          <path class="map-line map-line--country" d="${data.countryBorders}"></path>
           <path class="map-land map-land--es" d="${data.spain}"></path>
           <path class="map-line map-line--province" d="${data.provinceBorders}"></path>
           <path class="map-line map-line--region" d="${data.regions}"></path>
           <g class="map-munis">${muniMarkup}</g>
           <path class="map-line map-line--muni" d="${data.muniBorders}"></path>
-          <path class="map-line map-line--country" d="${data.countryBorders}"></path>
+          <path class="map-line map-line--shore" d="${data.spainShore || ""}"></path>
+          <path class="map-line map-line--frontier" d="${data.spainBorder || ""}"></path>
           <path class="map-line map-line--coast" d="${data.gironaCoast}"></path>
         </g>
         <g class="map-overlay">
@@ -3786,7 +3907,7 @@
       };
       const kCosta = () => fit(data.views.costa, 10).k;
       const kMin = () => fit(limits, 0).k * 0.9;
-      const kMax = () => kCosta() * 8;
+      const kMax = () => kCosta() * 4;
       const clampView = (view) => {
         const scale = Math.min(Math.max(view.k, kMin()), kMax());
         let x = view.tx;
@@ -3894,17 +4015,21 @@
       }
 
       const isExpanded = () => section.classList.contains("is-map-expanded");
-      function toggleExpand() {
-        const expanded = !isExpanded();
-        section.classList.toggle("is-map-expanded", expanded);
+      function syncExpandButton(expanded) {
         const expandButton = controls.querySelector('[data-map-action="expand"]');
         const label = expanded ? ui.collapse : ui.expand;
         expandButton.setAttribute("aria-label", label);
         expandButton.setAttribute("title", label);
         expandButton.setAttribute("aria-pressed", String(expanded));
         expandButton.innerHTML = mapIcons[expanded ? "collapse" : "expand"];
+      }
+      function toggleExpand() {
+        const expanded = !isExpanded();
+        section.classList.toggle("is-map-expanded", expanded);
+        syncExpandButton(expanded);
         active = expanded;
       }
+      syncExpandButton(isExpanded());
 
       controls.addEventListener("click", (event) => {
         const action = event.target.closest("[data-map-action]")?.dataset.mapAction;

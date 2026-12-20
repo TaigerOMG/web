@@ -3132,6 +3132,10 @@ body[data-article-id="documentacion-vender-casa-costa-brava"] .article-hero {
   --service-bg: url("assets/articulo-documentacion-vender-casa-hero.webp");
 }
 
+body[data-article-id="gastos-impuestos-comprar-casa-costa-brava"] .article-hero {
+  --service-bg: url("assets/articulo-gastos-comprar-casa-hero.webp");
+}
+
 body[data-article-id="cuanto-tarda-vender-casa-lujo-costa-brava"] .article-hero {
   --service-bg: url("assets/articulo-tiempo-vender-casa-lujo-hero.webp");
 }
@@ -4386,6 +4390,25 @@ a.language-option {
   vector-effect: non-scaling-stroke;
 }
 
+.coast-map__svg .map-land:not(.map-land--es) {
+  fill: #11203a;
+}
+
+.coast-map__svg .map-land--es {
+  stroke: none;
+}
+
+.coast-map__svg .map-line--shore {
+  stroke: rgba(120, 176, 200, .55);
+  stroke-width: .7;
+  stroke-linecap: round;
+}
+
+.coast-map__svg .map-line--frontier {
+  stroke: rgba(176, 205, 238, .6);
+  stroke-width: 1;
+}
+
 .coast-map__svg .map-muni {
   fill: transparent;
   transition: fill .15s ease;
@@ -5435,5 +5458,57 @@ html.arrive-soft main {
   }
   .article-content-card {
     padding: 22px 18px;
+  }
+}
+
+/* ---- Galería: contador de fotos y rueda del ratón ---- */
+.property-media-main .media-counter {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 7;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(8, 17, 30, .72);
+  color: #fff;
+  font-size: .82rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+}
+
+.property-media-main img.media-content {
+  animation: media-swap .22s ease-out;
+}
+
+@keyframes media-swap {
+  from { opacity: .35; }
+  to { opacity: 1; }
+}
+
+.thumbnail-container {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(214, 174, 111, .55) rgba(255, 255, 255, .06);
+}
+
+.thumbnail-container::-webkit-scrollbar {
+  height: 6px;
+}
+
+.thumbnail-container::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .06);
+}
+
+.thumbnail-container::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(214, 174, 111, .55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .property-media-main img.media-content {
+    animation: none;
   }
 }
