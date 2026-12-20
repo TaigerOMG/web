@@ -4,7 +4,7 @@
   const SCROLL_RESTORE_KEY = "lacostahaus_restore_scroll";
   const scriptUrl = document.currentScript ? document.currentScript.src : window.location.href;
   const baseUrl = new URL(".", scriptUrl);
-  const DATA_VERSION = "20261220-mixto10";
+  const DATA_VERSION = "20261220-mixto11";
   const page = document.body.dataset.page || "home";
 
   function repairTextValue(value) {

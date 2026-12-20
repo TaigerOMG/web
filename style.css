@@ -4517,8 +4517,15 @@ a.language-option {
   fill: rgba(24, 210, 209, .66);
 }
 
-.coast-map__svg .map-munis a {
+.coast-map__svg .map-munis a,
+.coast-map__svg .map-marker {
   outline: none;
+}
+
+/* Sin recuadro al pulsar «Costa Brava»; con teclado se marca el propio punto */
+.coast-map__svg .map-marker:focus-visible .map-marker__dot {
+  stroke: #fff;
+  stroke-width: 3;
 }
 
 .coast-map__svg a:focus-visible .map-muni {
