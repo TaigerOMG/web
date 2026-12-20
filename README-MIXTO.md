@@ -21,6 +21,23 @@ Esta rama (`mixto`) mantiene el diseño y el funcionamiento de la web original
   con inmuebles se resaltan y llevan al catálogo filtrado.
 - Imágenes PNG pesadas pasadas a WebP (≈127 MB menos), QR del pie local.
 
+## Velocidad y SEO técnico
+
+- Las páginas cargan **`script.min.js` y `style.min.css`**, versiones minimizadas que
+  genera el build. Se edita siempre `script.js` / `style.css` y después `npm run build`.
+- **Imágenes ligeras:** el build crea `.thumb.webp` (480 px) para las fotos que se usan
+  y `.medium.webp` (hasta 1280 px) para tarjetas, portadas y fondos, y las anota en
+  `data/images.json`. La web elige sola la versión adecuada a cada pantalla
+  (miniaturas de galería, tarjetas del catálogo y del carrusel, fondos de procesos y
+  servicios). Las fotos originales no se tocan.
+- La foto principal de cada ficha y la del contacto se piden primero; las portadas de
+  artículos y servicios se anuncian en `<head>`. El PDF y el vídeo de una ficha solo se
+  descargan al acercarse o al reproducirlos.
+- La consulta de inmuebles a la base de datos de la app sale a la vez que el resto de
+  datos, en lugar de esperar a que terminen.
+- `sitemap.xml`: la fecha `<lastmod>` de cada página solo cambia cuando cambia su
+  contenido.
+
 ## Ver la web en local
 
 ```

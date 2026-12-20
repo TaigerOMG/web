@@ -4,7 +4,7 @@
   const SCROLL_RESTORE_KEY = "lacostahaus_restore_scroll";
   const scriptUrl = document.currentScript ? document.currentScript.src : window.location.href;
   const baseUrl = new URL(".", scriptUrl);
-  const DATA_VERSION = "20261220-mixto11";
+  const DATA_VERSION = "20261220-mixto12";
   const page = document.body.dataset.page || "home";
 
   function repairTextValue(value) {
@@ -76,6 +76,8 @@
   let site = null;
   let homeData = null;
   let propertiesData = null;
+  // Versiones ligeras de las imágenes (data/images.json): ruta → [ancho, ancho miniatura, ancho medio]
+  let imageManifest = {};
   let currentLanguage = "es";
   let currentText = null;
   let propertyGalleryItems = [];
@@ -677,7 +679,7 @@
   }
 
   async function loadJson(name) {
-    const response = await fetch(jsonUrl(name), { cache: "no-store" });
+    const response = await fetch(jsonUrl(name));
     if (!response.ok) throw new Error("No se pudo cargar " + name);
     return repairContent(await response.json());
   }
@@ -685,7 +687,7 @@
   async function loadJsonPath(path) {
     const url = new URL(path, baseUrl);
     url.searchParams.set("v", DATA_VERSION);
-    const response = await fetch(url.href, { cache: "no-store" });
+    const response = await fetch(url.href);
     if (!response.ok) throw new Error("No se pudo cargar " + path);
     return repairContent(await response.json());
   }
@@ -765,9 +767,10 @@
     };
   }
 
-  async function loadBackendProperties(localData) {
+  // Pide los inmuebles publicados desde la app; se lanza a la vez que los JSON locales
+  async function fetchBackendProperties() {
     const config = await loadOptionalJson("backend-config.json");
-    if (!backendIsReady(config)) return localData;
+    if (!backendIsReady(config)) return null;
 
     const url = new URL("/rest/v1/properties", normalizeSupabaseUrl(config.supabaseUrl));
     url.searchParams.set("select", "*");
@@ -781,12 +784,16 @@
         cache: "no-store"
       });
       if (!response.ok) throw new Error("Supabase properties " + response.status);
-      const rows = await response.json();
-      return mergeOnlineProperties(localData, rows, config.sourceMode || "merge");
+      return { rows: await response.json(), sourceMode: config.sourceMode || "merge" };
     } catch (error) {
       console.warn("No se pudieron cargar inmuebles online. Se usa JSON local.", error);
-      return localData;
+      return null;
     }
+  }
+
+  async function loadBackendProperties(localData, onlinePromise = fetchBackendProperties()) {
+    const online = await onlinePromise;
+    return online ? mergeOnlineProperties(localData, online.rows, online.sourceMode) : localData;
   }
 
   function getByPath(source, path) {
@@ -1099,7 +1106,7 @@
     const imageUrls = [
       media?.poster || registryProperty?.image,
       ...((media?.images || []).map((image) => image.src))
-    ].filter(Boolean).slice(0, 12).map(productionAssetUrl);
+    ].filter(Boolean).map(productionAssetUrl).filter((url, index, list) => list.indexOf(url) === index).slice(0, 12);
     const details = propertyText.details || [];
     const price = parseEuroPrice(propertyText.price);
     const livingArea = detailValue(details, ["Superficie", "Built", "Surface", "Construidos", "Utile", "Wohnflache"]);
@@ -1263,17 +1270,34 @@
     return /\.mp4(\?|#|$)/i.test(src || "");
   }
 
+  function imageInfo(src) {
+    if (!src) return null;
+    try {
+      const url = new URL(src, window.location.href);
+      if (url.origin !== window.location.origin) return null;
+      const key = decodeURIComponent(url.pathname).replace(/^\/+/, "");
+      const entry = imageManifest[key];
+      return entry ? { key, width: entry[0], thumb: entry[1], medium: entry[2] } : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
   function localImageVariant(src, variant) {
-    return "";
+    const info = imageInfo(resolveAsset(src));
+    if (!info || !info[variant]) return "";
+    return resolveAsset(info.key.replace(/\.[^.]+$/, `.${variant}.webp`));
   }
 
   function imageSrcset(src, includeFull = false) {
     const full = resolveAsset(src);
     if (!full) return "";
-    const thumb = localImageVariant(full, "thumb");
-    const medium = localImageVariant(full, "medium");
-    const sources = [thumb && `${thumb} 360w`, medium && `${medium} 1280w`].filter(Boolean);
-    if (includeFull || !sources.length) sources.push(`${full} 1800w`);
+    const info = imageInfo(full);
+    if (!info) return `${full} 1800w`;
+    const sources = [];
+    if (info.thumb) sources.push(`${localImageVariant(full, "thumb")} ${info.thumb}w`);
+    if (info.medium) sources.push(`${localImageVariant(full, "medium")} ${info.medium}w`);
+    if (!info.medium || info.width > info.medium || (includeFull && !sources.length)) sources.push(`${full} ${info.width}w`);
     return sources.join(", ");
   }
 
@@ -1290,6 +1314,46 @@
     if (!full) return "";
     const classAttr = className ? ` class="${escapeAttribute(className)}"` : "";
     return `<img src="${escapeAttribute(full)}" alt="${escapeAttribute(alt || "")}"${classAttr} loading="lazy" decoding="async">`;
+  }
+
+  // Ejecuta una acción cuando el elemento está cerca de la pantalla (nunca al generar el HTML)
+  function whenNearViewport(element, action) {
+    if (window.__LCH_PRERENDER__) return;
+    if (!("IntersectionObserver" in window)) {
+      action();
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      action();
+    }, { rootMargin: "400px 0px" });
+    observer.observe(element);
+  }
+
+  // La imagen principal de algunas páginas es un fondo CSS o la portada de un vídeo: se anuncia en
+  // <head> para que el navegador la pida junto a la hoja de estilos y no después (mejora el LCP).
+  function preloadHeroImage() {
+    document.head.querySelectorAll("link[data-hero-preload]").forEach((link) => link.remove());
+    const cssUrl = (value) => {
+      const urls = String(value || "").match(/url\(["']?[^"')]+["']?\)/g) || [];
+      return urls.length ? urls[urls.length - 1].replace(/^url\(["']?|["']?\)$/g, "") : "";
+    };
+    let last = "";
+    const hero = document.querySelector("main .article-hero, main .service-detail-hero, main .articles-hero");
+    const catalog = document.querySelector("main.catalog-main");
+    const video = document.querySelector("[data-property-main] video[poster], .property-media-main video[poster]");
+    if (hero) last = cssUrl(getComputedStyle(hero).backgroundImage);
+    else if (catalog) last = cssUrl(getComputedStyle(catalog, "::before").backgroundImage);
+    else if (video) last = video.getAttribute("poster");
+    if (!last || (/\.svg(\?|#|$)/i.test(last) && !catalog)) return;
+    const link = document.createElement("link");
+    link.rel = "preload";
+    link.as = "image";
+    link.href = last;
+    link.setAttribute("fetchpriority", "high");
+    link.setAttribute("data-hero-preload", "");
+    document.head.insertBefore(link, document.head.querySelector('link[rel="stylesheet"]'));
   }
 
   function renderFooter() {
@@ -1330,7 +1394,7 @@
           <a href="tel:${contact.phone.replace(/\s/g, "")}">${contact.phone}</a>
         </div>
         <div>
-          <h3>${currentText.footer.agencyTitle || currentText.footer.quickTitle}</h3>
+          <h2>${currentText.footer.agencyTitle || currentText.footer.quickTitle}</h2>
           <ul>
             <li><a href="${absoluteRoute("home")}">${currentText.nav.home}</a></li>
             <li><a href="${absoluteRoute("agent")}">${currentText.footer.about}</a></li>
@@ -1340,7 +1404,7 @@
           </ul>
         </div>
         <div>
-          <h3>${currentText.footer.propertiesTitle || currentText.nav.properties}</h3>
+          <h2>${currentText.footer.propertiesTitle || currentText.nav.properties}</h2>
           <ul>
             <li><a href="${absoluteRoute("properties")}">${currentText.nav.properties}</a></li>
             <li><a href="${absoluteRoute("home")}#destacados">${currentText.footer.featured}</a></li>
@@ -1348,7 +1412,7 @@
           </ul>
         </div>
         <div>
-          <h3>${currentText.footer.areasTitle || currentText.footer.usefulTitle}</h3>
+          <h2>${currentText.footer.areasTitle || currentText.footer.usefulTitle}</h2>
           <ul>
             <li><a href="${urlForPath("inmobiliaria-costa-brava/")}">Costa Brava</a></li>
             <li><a href="${urlForPath("inmobiliaria-platja-daro-sagaro/")}">Platja d'Aro · S'Agaró</a></li>
@@ -1357,7 +1421,7 @@
           </ul>
         </div>
         <div>
-          <h3>${currentText.footer.socialTitle}</h3>
+          <h2>${currentText.footer.socialTitle}</h2>
           <div class="footer-social-home">
             ${socialLinks.filter((item) => item.href).map((item) => `<a href="${item.href}" aria-label="${item.label}" title="${item.label}">${item.svg}</a>`).join("")}
           </div>
@@ -1573,15 +1637,15 @@
     if (!property || !text.title) return;
 
     const image = document.querySelector(".visual-card-main__image");
-    const title = document.querySelector(".visual-card-main__overlay-text h3");
+    const title = document.querySelector(".visual-card-main__overlay-text .visual-card-main__title");
     const subtitle = document.querySelector(".visual-card-main__overlay-text p");
-    const footerTitle = document.querySelector(".visual-card-main__footer h3");
+    const footerTitle = document.querySelector(".visual-card-main__footer .visual-card-main__price");
     const footerText = document.querySelector(".visual-card-main__footer p");
     const link = document.querySelector(".visual-card-main__footer a");
     const imageLink = document.querySelector("[data-hero-property-link]");
 
     if (image) {
-      image.style.backgroundImage = `url("${resolveAsset(property.image)}")`;
+      image.style.backgroundImage = `url("${localImageVariant(property.image, "medium") || resolveAsset(property.image)}")`;
       image.classList.toggle("is-other-agency", propertyHasExternalBranding(property));
     }
     if (title) title.textContent = text.title;
@@ -1590,7 +1654,7 @@
     if (footerText) footerText.textContent = text.excerpt || currentText.visual.footerText;
     if (imageLink) {
       imageLink.href = propertyUrl(property);
-      imageLink.setAttribute("aria-label", text.title || "LacostaHaus Selection");
+      imageLink.removeAttribute("aria-label");
     }
     if (link) {
       link.href = absoluteRoute("properties");
@@ -1623,7 +1687,7 @@
       return `
         <a href="${propertyUrl(property)}" class="coverflow-card${externalBrandingClass}">
           <div class="coverflow-card__media">
-            ${fullImageMarkup(property.image, text.title || "")}
+            ${responsiveImageMarkup(property.image, text.title || "", "(max-width: 860px) 82vw, 460px")}
           </div>
           <div class="coverflow-info">
             <div class="coverflow-info__top">
@@ -1792,7 +1856,7 @@
     return `
       <a class="catalog-card" href="${propertyUrl(property)}">
         <div class="${mediaClass}">
-          ${responsiveImageMarkup(property.image, text.title || "", "(max-width: 860px) 100vw, 33vw")}
+          ${responsiveImageMarkup(property.image, text.title || "", "(max-width: 860px) 92vw, 380px")}
         </div>
         <div class="catalog-card__body">
           <span>${text.tag || ""}</span>
@@ -2254,11 +2318,12 @@
       const video = document.createElement("video");
       video.className = "media-content";
       video.controls = true;
-      video.preload = "auto";
+      // Solo se descargan los datos básicos; el vídeo entero, al darle a reproducir
+      video.preload = "metadata";
       video.playsInline = true;
-      video.setAttribute("preload", "auto");
+      video.setAttribute("preload", "metadata");
       video.setAttribute("playsinline", "");
-      if (poster) video.poster = poster;
+      if (poster) video.poster = localImageVariant(poster, "medium") || poster;
       const source = document.createElement("source");
       source.src = src;
       source.type = "video/mp4";
@@ -2296,6 +2361,7 @@
     image.sizes = "(max-width: 860px) 100vw, 68vw";
     image.alt = altText || "LacostaHaus";
     image.loading = "eager";
+    image.fetchPriority = "high";
     image.decoding = "async";
     image.tabIndex = 0;
     image.setAttribute("role", "button");
@@ -2576,8 +2642,15 @@
     const pdfFrame = document.querySelector("[data-property-pdf]");
     const projectSection = document.querySelector("[data-property-project-section]");
     if (pdfFrame) {
-      pdfFrame.src = pdf;
-      pdfFrame.title = propertyText.pdf_title;
+      // El visor de PDF es pesado: se abre solo cuando la sección está a punto de verse
+      pdfFrame.title = propertyText.pdf_title || propertyText.project_title || "PDF";
+      pdfFrame.removeAttribute("src");
+      if (pdf) {
+        pdfFrame.dataset.src = pdf;
+        whenNearViewport(pdfFrame, () => { pdfFrame.src = pdfFrame.dataset.src; });
+      } else {
+        delete pdfFrame.dataset.src;
+      }
     }
 
     const pdfDownload = document.querySelector("[data-property-pdf-download]");
@@ -2595,6 +2668,10 @@
     if (plotImage && plotGraphic) {
       plotImage.src = plotGraphic;
       plotImage.alt = propertyText.plot_title || "Gráfico parcela del inmueble";
+      plotImage.loading = "lazy";
+      plotImage.decoding = "async";
+    } else if (plotImage) {
+      plotImage.remove();
     }
     if (plotTitle) plotTitle.textContent = propertyText.plot_title || "Gráfico parcela";
 
@@ -2603,7 +2680,10 @@
     const mapLink = document.querySelector("[data-property-map-link]");
     const mapLinkLabel = document.querySelector("[data-property-map-link-label]");
     const mapAddress = document.querySelector("[data-property-map-address]");
-    if (mapFrame && media.map_embed) mapFrame.src = media.map_embed;
+    if (mapFrame && media.map_embed) {
+      mapFrame.src = media.map_embed;
+      mapFrame.title = `${propertyText.location_title || propertyMapLabels[currentLanguage] || propertyMapLabels.es}: ${propertyText.location_text || ""}`.trim();
+    }
     if (mapSection && !media.map_embed) mapSection.hidden = true;
     if (mapLink && media.map_embed) mapLink.href = media.map_url || mapOpenUrl(media.map_embed);
     if (mapLinkLabel) mapLinkLabel.textContent = propertyMapLabels[currentLanguage] || propertyMapLabels.es;
@@ -2919,8 +2999,17 @@
     });
   }
 
+  // El build reparte data/articles.json en un índice ligero y un archivo por artículo e idioma;
+  // si aún no existen (artículo nuevo sin build), se usa el archivo completo.
   async function articlesData() {
-    return loadJson("articles.json");
+    return (await loadOptionalJson("articles/index.json")) || loadJson("articles.json");
+  }
+
+  async function articleData(id) {
+    const single = await loadOptionalJson(`articles/${id}.${currentLanguage}.json`);
+    if (single) return single;
+    const data = await loadJson("articles.json");
+    return (data.articles || []).find((item) => item.id === id) || null;
   }
 
   function articleText(article) {
@@ -3186,8 +3275,7 @@
 
   async function renderArticlePage() {
     if (page !== "article") return;
-    const data = await articlesData();
-    const article = (data.articles || []).find((item) => item.id === document.body.dataset.articleId);
+    const article = await articleData(document.body.dataset.articleId);
     if (!article) return;
     const text = articleText(article);
 
@@ -4628,11 +4716,15 @@
 
   async function init() {
     try {
-      [site, homeData] = await Promise.all([
+      const onlineProperties = fetchBackendProperties();
+      let localProperties;
+      [site, homeData, localProperties, imageManifest] = await Promise.all([
         loadJson("site.json"),
-        loadJson("home.json")
+        loadJson("home.json"),
+        loadJson("properties.json"),
+        loadOptionalJson("images.json").then((manifest) => manifest || {})
       ]);
-      propertiesData = await loadBackendProperties(await loadJson("properties.json"));
+      propertiesData = await loadBackendProperties(localProperties, onlineProperties);
       currentLanguage = detectLanguage();
       currentText = pickTranslation(homeData.translations, currentLanguage);
 
@@ -4672,6 +4764,7 @@
       await renderIdeaPoolPage();
       await renderLegalNoticePage();
       if (page === "home") await renderHomeMap();
+      preloadHeroImage();
 
       initCookies();
       document.body.classList.add("is-ready");

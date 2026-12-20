@@ -2,7 +2,11 @@
 // Si una página no tiene texto traducido a un idioma (p. ej. servicios solo en es/ca),
 // esa versión se genera igualmente para que los enlaces no den 404, pero con "noindex"
 // y sin aparecer en hreflang ni en el sitemap.
-// Uso:  npm run build        (necesita Node y Edge o Chrome instalados)
+// Uso:  npm run build        (necesita Node y Edge o Chrome instalados; antes: npm install)
+// Antes de generar las páginas:
+//   - crea las versiones ligeras de las imágenes y data/images.json (_build/images.mjs)
+//   - minimiza script.js y style.css en script.min.js y style.min.css, que son los que cargan las páginas.
+//     Se edita siempre script.js / style.css y se vuelve a ejecutar el build.
 //       npm run build -- --only=inmuebles/villa-zen-vistas-mar-lloret-mar-immogirona-301/
 // El contenido sigue saliendo de data/*.json: script.js vuelve a pintarlo en el navegador,
 // así que la web funciona igual aunque no se haya regenerado; lo único que cambia es lo
@@ -23,6 +27,43 @@ const only = (process.argv.find((arg) => arg.startsWith("--only=")) || "").slice
 
 const readJson = async (name) => JSON.parse(await readFile(join(ROOT, "data", name), "utf8"));
 const keysOf = (translations) => LANGS.filter((lang) => translations && translations[lang]);
+
+// ---- 0. Imágenes ligeras, artículos repartidos y archivos minimizados -------------------
+await import("./images.mjs");
+{
+  // data/articles.json (todos los artículos en 6 idiomas) pesa mucho: cada página de artículo
+  // carga solo su archivo e idioma, y el listado un índice con lo justo para las tarjetas.
+  const source = await readJson("articles.json");
+  const dir = join(ROOT, "data", "articles");
+  await mkdir(dir, { recursive: true });
+  for (const file of await readdir(dir)) if (file.endsWith(".json")) await import("node:fs/promises").then((fs) => fs.unlink(join(dir, file)));
+  const pick = (translations, lang) => translations[lang] || translations[DEFAULT] || Object.values(translations)[0] || {};
+  const index = {
+    translations: source.translations,
+    articles: source.articles.map(({ translations, ...meta }) => ({
+      ...meta,
+      translations: Object.fromEntries(Object.entries(translations).map(([lang, text]) => [lang, {
+        category: text.category, date: text.date, title: text.title, excerpt: text.excerpt, read_more: text.read_more
+      }]))
+    }))
+  };
+  await writeFile(join(dir, "index.json"), JSON.stringify(index));
+  for (const article of source.articles) {
+    for (const lang of LANGS) {
+      const { translations, ...meta } = article;
+      await writeFile(join(dir, `${article.id}.${lang}.json`), JSON.stringify({ ...meta, translations: { [lang]: pick(translations, lang) } }));
+    }
+  }
+}
+{
+  const esbuild = await import("esbuild");
+  const js = await esbuild.transform(await readFile(join(ROOT, "script.js"), "utf8"), { loader: "js", minify: true, target: "es2020", legalComments: "none" });
+  await writeFile(join(ROOT, "script.min.js"), js.code);
+  const css = await esbuild.transform(await readFile(join(ROOT, "style.css"), "utf8"), { loader: "css", minify: true, target: ["chrome100", "safari15", "firefox100"], legalComments: "none" });
+  await writeFile(join(ROOT, "style.min.css"), css.code);
+  console.log(`Minimizado: script.min.js ${Math.round(js.code.length / 1024)} KB, style.min.css ${Math.round(css.code.length / 1024)} KB`);
+}
+
 
 // ---- 1. Páginas y en qué idiomas existe su contenido -------------------------------
 async function findPages(dir = ROOT, rel = "") {
@@ -172,15 +213,30 @@ async function render(browser, origin, esRoute, lang) {
 }
 
 // ---- 4. Sitemap --------------------------------------------------------------------------
+// <lastmod> solo cambia cuando cambia el contenido de la página (no en cada build), para que
+// Google pueda fiarse de la fecha.
+const today = new Date().toISOString().slice(0, 10);
+const pageUrl = (route, lang) => SITE + "/" + (lang === DEFAULT ? "" : lang + "/") + route.replace(/index\.html$/, "");
+const previousLastmod = new Map();
+try {
+  const old = await readFile(join(ROOT, "sitemap.xml"), "utf8");
+  for (const [, url, date] of old.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)) previousLastmod.set(url, date);
+} catch (error) {
+  // primer build
+}
+const changedPages = new Set();
+const comparable = (html) => html.replace(/([?&]v=)[\w.-]+/g, "$1").replace(/\s+/g, " ");
+
 function sitemapXml(entries) {
-  const today = new Date().toISOString().slice(0, 10);
-  const loc = (route, lang) => SITE + "/" + (lang === DEFAULT ? "" : lang + "/") + route.replace(/index\.html$/, "");
+  const loc = pageUrl;
   const rows = [];
   for (const { route, langs } of entries) {
     for (const lang of langs) {
       const alternates = langs.map((alt) => `    <xhtml:link rel="alternate" hreflang="${alt}" href="${loc(route, alt)}"/>`);
       if (langs.includes(DEFAULT)) alternates.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${loc(route, DEFAULT)}"/>`);
-      rows.push(`  <url>\n    <loc>${loc(route, lang)}</loc>\n    <lastmod>${today}</lastmod>\n${alternates.join("\n")}\n  </url>`);
+      const url = loc(route, lang);
+      const lastmod = changedPages.has(url) ? today : (previousLastmod.get(url) || today);
+      rows.push(`  <url>\n    <loc>${url}</loc>\n    <lastmod>${lastmod}</lastmod>\n${alternates.join("\n")}\n  </url>`);
     }
   }
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${rows.join("\n")}\n</urlset>\n`;
@@ -213,7 +269,10 @@ async function worker() {
     if (!ok || errors.length) problems.push(`${job.lang}/${job.dir}: ${errors.join(" | ") || "render error"}`);
     const outDir = join(ROOT, job.lang === DEFAULT ? "" : job.lang, job.dir);
     await mkdir(outDir, { recursive: true });
-    await writeFile(join(outDir, "index.html"), html);
+    const outFile = join(outDir, "index.html");
+    const before = existsSync(outFile) ? await readFile(outFile, "utf8") : "";
+    if (comparable(before) !== comparable(html)) changedPages.add(pageUrl(job.dir, job.lang));
+    await writeFile(outFile, html);
     done += 1;
     if (process.stdout.isTTY) process.stdout.write(`\r${done} páginas generadas`);
   }

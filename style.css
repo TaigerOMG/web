@@ -337,10 +337,13 @@ header li:hover > a {
   display: contents;
 }
 
-.visual-card-main__footer h3 {
+.visual-card-main__footer .visual-card-main__price {
+  display: block;
   grid-column: 1;
   grid-row: 1;
   margin: 0;
+  font-size: 1.17em;
+  font-weight: 700;
 }
 
 .visual-card-main__footer p {
@@ -529,16 +532,19 @@ header li:hover > a {
 
 .service-card-home--personal-shopper {
   background-image: url("assets/servicio-personal-shopper.webp");
+  background-image: image-set(url("assets/servicio-personal-shopper.thumb.webp") 1x, url("assets/servicio-personal-shopper.medium.webp") 2x);
   background-position: center;
 }
 
 .service-card-home--tasacion {
   background-image: url("assets/servicio-tasacion-estrategica.webp");
+  background-image: image-set(url("assets/servicio-tasacion-estrategica.thumb.webp") 1x, url("assets/servicio-tasacion-estrategica.medium.webp") 2x);
   background-position: 42% center;
 }
 
 .service-card-home--venta-internacional {
   background-image: url("assets/servicio-venta-internacional.webp");
+  background-image: image-set(url("assets/servicio-venta-internacional.thumb.webp") 1x, url("assets/servicio-venta-internacional.medium.webp") 2x);
   background-position: center;
 }
 
@@ -657,21 +663,25 @@ header li:hover > a {
 
 .process-step-home--escuchamos {
   background-image: url("assets/proceso-escuchamos.webp");
+  background-image: image-set(url("assets/proceso-escuchamos.thumb.webp") 1x, url("assets/proceso-escuchamos.medium.webp") 2x);
   background-position: 43% center;
 }
 
 .process-step-home--seleccionamos {
   background-image: url("assets/proceso-seleccionamos.webp");
+  background-image: image-set(url("assets/proceso-seleccionamos.thumb.webp") 1x, url("assets/proceso-seleccionamos.medium.webp") 2x);
   background-position: center;
 }
 
 .process-step-home--presentamos {
   background-image: url("assets/proceso-presentamos.webp");
+  background-image: image-set(url("assets/proceso-presentamos.thumb.webp") 1x, url("assets/proceso-presentamos.medium.webp") 2x);
   background-position: 58% center;
 }
 
 .process-step-home--acompanamos {
   background-image: url("assets/proceso-acompanamos.webp");
+  background-image: image-set(url("assets/proceso-acompanamos.thumb.webp") 1x, url("assets/proceso-acompanamos.medium.webp") 2x);
   background-position: center;
 }
 
@@ -716,7 +726,7 @@ header li:hover > a {
   text-align: center;
 }
 
-.footer-home-v2 h3 {
+.footer-home-v2 h2 {
   margin: 0 0 18px;
   font-size: 1.25rem;
 }
@@ -1103,7 +1113,7 @@ header li:hover > a {
     gap: 28px 14px;
   }
 
-  .footer-home-v2 h3 {
+  .footer-home-v2 h2 {
     font-size: 1.06rem;
   }
 
@@ -1917,7 +1927,7 @@ header li:hover > a {
   z-index: 2;
 }
 
-.visual-card-main__overlay-text h3 {
+.visual-card-main__overlay-text .visual-card-main__title {
   margin: 0 0 6px;
   color: #ffffff;
   font-size: clamp(1.5rem, 3vw, 2.2rem);
@@ -4840,7 +4850,7 @@ a.language-option {
   line-height: 1.12;
 }
 
-.visual-card-main__overlay-text h3 {
+.visual-card-main__overlay-text .visual-card-main__title {
   font-size: clamp(1.35rem, 2.1vw, 1.75rem);
   line-height: 1.15;
 }
@@ -5026,7 +5036,7 @@ a.language-option {
   max-width: none;
 }
 
-.visual-card-main__overlay-text h3 {
+.visual-card-main__overlay-text .visual-card-main__title {
   margin: 0 0 6px;
   font-size: clamp(1.2rem, 1.6vw, 1.45rem);
   line-height: 1.22;
