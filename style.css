@@ -1117,7 +1117,8 @@ header li:hover > a {
     width: 118px;
   }
 
-  .footer-agent-qr img {
+  .footer-agent-qr img,
+  .footer-agent-qr .footer-agent-qr__code {
     width: 92px;
     height: 92px;
   }
@@ -4063,8 +4064,10 @@ a.language-option {
 }
 
 /* Pie: los enlaces legales pasan a una franja discreta al final */
-.footer-home-v2__grid {
-  grid-template-columns: 1.35fr 1fr 1fr 1.2fr;
+@media (min-width: 1181px) {
+  .footer-home-v2__grid {
+    grid-template-columns: 1.35fr 1fr 1fr 1.15fr 1.1fr;
+  }
 }
 
 .footer-legal-bar {
@@ -4380,6 +4383,43 @@ a.language-option {
 
 .coast-map__svg .map-sea {
   fill: #0b1a2d;
+}
+
+/* Mundo completo: el océano es un disco y fuera queda un fondo más oscuro */
+.coast-map__svg:has(.map-ocean) .map-sea {
+  fill: #060f1c;
+}
+
+.coast-map__svg .map-ocean {
+  fill: #0b1a2d;
+  stroke: rgba(143, 214, 224, .35);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.coast-map__svg .map-graticule {
+  fill: none;
+  stroke: rgba(143, 214, 224, .11);
+  stroke-width: .8;
+  vector-effect: non-scaling-stroke;
+  transition: opacity .3s ease;
+}
+
+.coast-map__svg[data-level="region"] .map-graticule,
+.coast-map__svg[data-level="local"] .map-graticule {
+  opacity: 0;
+}
+
+.coast-map__svg .map-line--far {
+  opacity: .7;
+}
+
+.coast-map__svg[data-world="on"] .map-cities {
+  opacity: 0;
+}
+
+.coast-map__svg .map-line--muni-cat {
+  stroke-opacity: .7;
 }
 
 .coast-map__svg .map-land {

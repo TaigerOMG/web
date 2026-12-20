@@ -179,7 +179,10 @@
         "privacy": "Política de privacidad",
         "cookies": "Política de cookies",
         "partner": "API / Colegiación",
-        "license": "Colegiado 13497 / A14452"
+        "license": "Colegiado 13497 / A14452",
+        "agencyTitle": "La agencia",
+        "propertiesTitle": "Propiedades",
+        "areasTitle": "Zonas y guías"
       },
       "cookies": {
         "title": "Preferencias de cookies",
@@ -341,7 +344,10 @@
         "privacy": "Privacy policy",
         "cookies": "Cookie policy",
         "partner": "API / Membership",
-        "license": "Member 13497 / A14452"
+        "license": "Member 13497 / A14452",
+        "agencyTitle": "The agency",
+        "propertiesTitle": "Properties",
+        "areasTitle": "Areas and guides"
       },
       "cookies": {
         "title": "Cookie preferences",
@@ -503,7 +509,10 @@
         "privacy": "Politique de confidentialité",
         "cookies": "Politique de cookies",
         "partner": "API / Adhésion",
-        "license": "Membre 13497 / A14452"
+        "license": "Membre 13497 / A14452",
+        "agencyTitle": "L'agence",
+        "propertiesTitle": "Biens immobiliers",
+        "areasTitle": "Secteurs et guides"
       },
       "cookies": {
         "title": "Préférences de cookies",
@@ -665,7 +674,10 @@
         "privacy": "Datenschutz",
         "cookies": "Cookie-Richtlinie",
         "partner": "API / Mitgliedschaft",
-        "license": "Mitglied 13497 / A14452"
+        "license": "Mitglied 13497 / A14452",
+        "agencyTitle": "Die Agentur",
+        "propertiesTitle": "Immobilien",
+        "areasTitle": "Regionen und Ratgeber"
       },
       "cookies": {
         "title": "Cookie-Einstellungen",
@@ -827,7 +839,10 @@
         "privacy": "Политика конфиденциальности",
         "cookies": "Политика cookies",
         "partner": "API / Членство",
-        "license": "Член 13497 / A14452"
+        "license": "Член 13497 / A14452",
+        "agencyTitle": "Агентство",
+        "propertiesTitle": "Недвижимость",
+        "areasTitle": "Районы и статьи"
       },
       "cookies": {
         "title": "Настройки cookies",
@@ -989,7 +1004,10 @@
         "privacy": "Política de privacitat",
         "cookies": "Política de cookies",
         "partner": "API / Col·legiació",
-        "license": "Col·legiat 13497 / A14452"
+        "license": "Col·legiat 13497 / A14452",
+        "agencyTitle": "L'agència",
+        "propertiesTitle": "Propietats",
+        "areasTitle": "Zones i guies"
       },
       "cookies": {
         "title": "Preferències de cookies",

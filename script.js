@@ -4,7 +4,7 @@
   const SCROLL_RESTORE_KEY = "lacostahaus_restore_scroll";
   const scriptUrl = document.currentScript ? document.currentScript.src : window.location.href;
   const baseUrl = new URL(".", scriptUrl);
-  const DATA_VERSION = "20261220-mixto7";
+  const DATA_VERSION = "20261220-mixto8";
   const page = document.body.dataset.page || "home";
 
   function repairTextValue(value) {
@@ -1330,26 +1330,30 @@
           <a href="tel:${contact.phone.replace(/\s/g, "")}">${contact.phone}</a>
         </div>
         <div>
-          <h3>${currentText.footer.quickTitle}</h3>
+          <h3>${currentText.footer.agencyTitle || currentText.footer.quickTitle}</h3>
           <ul>
             <li><a href="${absoluteRoute("home")}">${currentText.nav.home}</a></li>
-            <li><a href="${absoluteRoute("properties")}">${currentText.nav.properties}</a></li>
+            <li><a href="${absoluteRoute("agent")}">${currentText.footer.about}</a></li>
+            <li><a href="${absoluteRoute("home")}#servicios">${currentText.footer.services}</a></li>
+            <li><a href="${absoluteRoute("home")}#proceso">${currentText.footer.process}</a></li>
             <li><a href="${absoluteRoute("contact")}">${currentText.nav.contact}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>${currentText.footer.propertiesTitle || currentText.nav.properties}</h3>
+          <ul>
+            <li><a href="${absoluteRoute("properties")}">${currentText.nav.properties}</a></li>
+            <li><a href="${absoluteRoute("home")}#destacados">${currentText.footer.featured}</a></li>
             <li><a href="${absoluteRoute("contact")}">${currentText.nav.valuation}</a></li>
           </ul>
         </div>
         <div>
-          <h3>${currentText.footer.usefulTitle}</h3>
+          <h3>${currentText.footer.areasTitle || currentText.footer.usefulTitle}</h3>
           <ul>
-            <li><a href="${absoluteRoute("home")}#servicios">${currentText.footer.services}</a></li>
-            <li><a href="${absoluteRoute("home")}#destacados">${currentText.footer.featured}</a></li>
-            <li><a href="${absoluteRoute("home")}#proceso">${currentText.footer.process}</a></li>
             <li><a href="${urlForPath("inmobiliaria-costa-brava/")}">Costa Brava</a></li>
             <li><a href="${urlForPath("inmobiliaria-platja-daro-sagaro/")}">Platja d'Aro · S'Agaró</a></li>
             <li><a href="${urlForPath("inmobiliaria-calonge-torre-valentina/")}">Calonge · Torre Valentina</a></li>
             <li><a href="${urlForPath("articulos/")}">${footerLabels.articles}</a></li>
-            <li><a href="${urlForPath("articulos/")}">${footerLabels.doubts}</a></li>
-            <li><a href="${absoluteRoute("agent")}">${currentText.footer.about}</a></li>
           </ul>
         </div>
         <div>
@@ -3849,12 +3853,17 @@
       svg.innerHTML = `
         <rect class="map-sea" x="0" y="0" width="100%" height="100%"></rect>
         <g class="map-world" data-map-world>
+          ${data.ocean ? `<circle class="map-ocean" cx="${data.ocean[0]}" cy="${data.ocean[1]}" r="${data.ocean[2]}"></circle>` : ""}
+          ${data.graticule ? `<path class="map-graticule" d="${data.graticule}"></path>` : ""}
+          ${data.farLand ? `<path class="map-land map-land--far" d="${data.farLand}"></path>` : ""}
+          ${data.farBorders ? `<path class="map-line map-line--country map-line--far" d="${data.farBorders}"></path>` : ""}
           <path class="map-land" d="${data.land}"></path>
           <path class="map-line map-line--country" d="${data.countryBorders}"></path>
           <path class="map-land map-land--es" d="${data.spain}"></path>
           <path class="map-line map-line--province" d="${data.provinceBorders}"></path>
           <path class="map-line map-line--region" d="${data.regions}"></path>
           <g class="map-munis">${muniMarkup}</g>
+          ${data.catMuniBorders ? `<path class="map-line map-line--muni map-line--muni-cat" d="${data.catMuniBorders}"></path>` : ""}
           <path class="map-line map-line--muni" d="${data.muniBorders}"></path>
           <path class="map-line map-line--shore" d="${data.spainShore || ""}"></path>
           <path class="map-line map-line--frontier" d="${data.spainBorder || ""}"></path>
@@ -3947,6 +3956,8 @@
         world.setAttribute("transform", `translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${k.toFixed(5)})`);
         const z = k / kCosta();
         svg.dataset.level = z < 0.09 ? "europe" : (z < 0.45 ? "region" : "local");
+        // Vista del mundo entero: se ocultan los nombres de ciudades para que no se amontonen
+        svg.dataset.world = data.views.europe && k < fit(data.views.europe, 20).k * 0.5 ? "on" : "off";
         svg.dataset.labels = z >= 0.58 ? "on" : "off";
         if (svg.dataset.level !== "local") tip.hidden = true;
         const [mx, my] = toScreen(data.marker);

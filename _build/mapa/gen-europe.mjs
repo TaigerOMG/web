@@ -14,13 +14,14 @@ import { feature, mesh, merge, mergeArcs, meshArcs } from "topojson-client";
 import polygonClipping from "polygon-clipping";
 
 const world = JSON.parse(readFileSync("node_modules/world-atlas/countries-50m.json"));
+const world110 = JSON.parse(readFileSync("node_modules/world-atlas/countries-110m.json"));
 const es = JSON.parse(readFileSync("node_modules/es-atlas/es/municipalities.json"));
 
 // Proyección de área igual centrada en Europa (como la cartografía oficial europea).
 const proj = geoAzimuthalEqualArea().rotate([-10, -52]);
 const europeFit = { type: "MultiPoint", coordinates: [[-11, 35], [34, 35], [-24, 64], [30, 71], [44, 55], [-11, 58]] };
 proj.fitSize([10000, 8200], europeFit);
-proj.clipExtent([[-4200, -3200], [14200, 14500]]);
+proj.clipAngle(170);
 
 /* ---------------- Codificador para Natural Earth (resto de países) ---------------- */
 function encoder(decimals) {
@@ -368,6 +369,53 @@ const munis = gironaGeoms.map((g) => {
 });
 const muniBorders = encodeLines(meshArcs(es, { type: "GeometryCollection", geometries: gironaGeoms }, (a, b) => a !== b).arcs);
 
+// Resto de Cataluña: límites municipales (solo líneas), para que la costa no termine en Girona
+const catalanGeoms = muniGeoms.filter((g) => CATALONIA.has(g.properties.prov));
+const catMuniBorders = encodeLines(meshArcs(es, { type: "GeometryCollection", geometries: catalanGeoms },
+  (a, b) => a !== b && !(String(a.id).startsWith("17") && String(b.id).startsWith("17")) && a.properties.prov === b.properties.prov).arcs);
+
+// Mundo completo en baja resolución (fuera de Europa) para que el mapa no se vea cortado
+const nearIds = new Set(nearGeoms.map((g) => g.id));
+const farGeoms = world110.objects.countries.geometries.filter((g) => !nearIds.has(g.id) && g.id !== "724");
+const farLand = enc0(merge(world110, farGeoms));
+const farBorders = enc0(mesh(world110, { type: "GeometryCollection", geometries: farGeoms }, (a, b) => a !== b));
+const sphereBounds = geoPath(proj).bounds({ type: "Sphere" });
+const ocean = [(sphereBounds[0][0] + sphereBounds[1][0]) / 2, (sphereBounds[0][1] + sphereBounds[1][1]) / 2, (sphereBounds[1][0] - sphereBounds[0][0]) / 2].map((v) => Math.round(v));
+// Meridianos y paralelos cada 15º, con puntos cada 4º (sin remuestreo, para que pese poco)
+const gratLines = [];
+for (let lon = -180; lon < 180; lon += 15) {
+  const line = [];
+  for (let lat = -80; lat <= 80; lat += 4) line.push([lon, lat]);
+  gratLines.push(line);
+}
+for (let lat = -75; lat <= 75; lat += 15) {
+  const line = [];
+  for (let lon = -180; lon <= 180; lon += 4) line.push([lon, lat]);
+  gratLines.push(line);
+}
+let graticule = "";
+gratLines.forEach((line) => {
+  let previous = null;
+  line.forEach((point) => {
+    const projected = proj(point);
+    const visible = projected && Number.isFinite(projected[0]) && proj.invert && (() => {
+      const r = proj.rotate();
+      const toRad = Math.PI / 180;
+      const lambda = (point[0] + r[0]) * toRad, phi = point[1] * toRad, phi0 = -r[1] * toRad;
+      const cosc = Math.sin(phi0) * Math.sin(phi) + Math.cos(phi0) * Math.cos(phi) * Math.cos(lambda);
+      return Math.acos(Math.max(-1, Math.min(1, cosc))) < 160 * toRad;
+    })();
+    if (!visible) { previous = null; return; }
+    const [x, y] = projected.map((v) => Math.round(v));
+    if (!previous) graticule += `M${x} ${y}`;
+    else {
+      const dx = x - previous[0], dy = y - previous[1];
+      graticule += `l${dx} ${dy}`.replace(/ -/g, "-");
+    }
+    previous = [x, y];
+  });
+});
+
 const pt = (lon, lat) => proj([lon, lat]).map((v) => Math.round(v * 10) / 10);
 const box = (w, s, e, n) => { const a = proj([w, n]), b = proj([e, s]), c = proj([w, s]), d = proj([e, n]);
   const xs = [a[0], b[0], c[0], d[0]], ys = [a[1], b[1], c[1], d[1]];
@@ -377,11 +425,13 @@ const out = {
   attribution: "Límites: IGN (es-atlas) y Natural Earth (world-atlas)",
   views: {
     europe: box(-11, 35, 34, 66),
-    costa: box(2.66, 41.64, 3.34, 42.47),
-    limits: box(-26, 30, 50, 72)
+    costa: box(2.6, 41.55, 3.36, 42.5),
+    world: sphereBounds.flat().map((v) => Math.round(v)),
+    limits: [sphereBounds[0][0] - 400, sphereBounds[0][1] - 400, sphereBounds[1][0] + 400, sphereBounds[1][1] + 400].map((v) => Math.round(v))
   },
   marker: pt(3.0, 41.92),
-  land, spain, countryBorders, regions, provinceBorders, munis, muniBorders, spainShore, spainBorder, gironaCoast,
+  ocean, graticule, farLand, farBorders,
+  land, spain, countryBorders, regions, provinceBorders, munis, muniBorders, catMuniBorders, spainShore, spainBorder, gironaCoast,
   places: {
     girona: pt(2.8214, 41.9794), figueres: pt(2.9616, 42.2665), sea: pt(3.245, 41.745),
     barcelona: pt(2.1734, 41.3851), madrid: pt(-3.7038, 40.4168), paris: pt(2.3522, 48.8566),
