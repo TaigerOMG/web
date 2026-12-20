@@ -141,7 +141,7 @@
                 ]
               },
               "list": [
-                "<strong>5 % para la vivienda habitual</strong> de compradores de hasta 35 años, familias numerosas o monoparentales, personas con una discapacidad igual o superior al 65 % y víctimas de violencia machista, con un límite de renta (36.000 € de base imponible en el caso de los jóvenes).",
+                "<strong>5 % para la vivienda habitual</strong> de compradores de hasta 35 años, familias numerosas o monoparentales, personas con una discapacidad igual o superior al 65 % y víctimas de violencia machista. Hay un límite de renta: en la última declaración del IRPF, la suma de las bases imponibles general y del ahorro, menos el mínimo personal y familiar, no puede superar 36.000 € (en familias numerosas y monoparentales se suman todos los miembros y el límite sube 14.000 € por cada hijo por encima del mínimo).",
                 "<strong>7 %</strong> para viviendas de protección oficial.",
                 "<strong>20 %</strong> si el comprador es un gran tenedor (más de 10 viviendas o más de 1.500 m² residenciales en Cataluña, o 5 viviendas en zonas tensionadas) o si se compra un edificio entero. No se aplica a una persona que compra la que será su vivienda habitual."
               ],
@@ -154,7 +154,7 @@
               "title": "Obra nueva: IVA y actos jurídicos documentados",
               "paragraphs": [
                 "Si compras a un promotor en primera transmisión no pagas ITP, sino IVA: un 10 % en las viviendas, que incluye hasta dos plazas de garaje y los anexos que se vendan junto con la casa. Si compras a una empresa una parcela edificable o un local, el IVA es del 21 %.",
-                "Además, la escritura paga actos jurídicos documentados (AJD), que en Cataluña es del 1,5 % del precio. Los compradores de hasta 35 años con una base imponible de hasta 36.000 € que adquieren su vivienda habitual tienen una bonificación del 100 % en este impuesto.",
+                "Además, la escritura paga actos jurídicos documentados (AJD), que en Cataluña es del 1,5 % del precio. Los compradores de hasta 35 años que adquieren su vivienda habitual tienen una bonificación del 100 % en este impuesto, con el mismo límite de renta: 36.000 € de bases imponibles general y del ahorro menos el mínimo personal y familiar.",
                 "El IVA se paga al promotor en cada pago (reserva, entregas a cuenta y escritura) y el promotor lo ingresa a Hacienda. Pide que cada factura lo detalle."
               ],
               "note": "Una casa “a estrenar” no siempre es obra nueva a efectos fiscales. Si el promotor la ha tenido alquilada o la ha usado durante dos años o más, la venta ya no es la primera entrega: pagarás ITP en lugar de IVA. Pide que el contrato indique qué impuesto se aplica."
@@ -191,7 +191,7 @@
                 "Si no resides en España y no alquilas la vivienda, también pagas cada año el <strong>impuesto sobre la renta de no residentes</strong> por tenerla a tu disposición. La renta imputada es el 2 % del valor catastral, o el 1,1 % si el municipio lo revisó a partir de 2012, y sobre ella se aplica un 19 % si resides en la UE, Islandia, Noruega o Liechtenstein, o un 24 % en los demás casos. Se declara con el modelo 210 durante el año siguiente.",
                 "Ejemplo: valor catastral de 250.000 € revisado → renta imputada de 2.750 € → 522,50 € al año para un residente en la UE (660 € para el resto). El valor catastral figura en el recibo del IBI."
               ],
-              "note": "El Real Decreto-ley 29/2026 cambia el cálculo de esta renta imputada a partir de 2027, con una escala del 1,1 % al 3 % según la suma de valores catastrales. Pide a tu asesor fiscal que confirme cómo te afecta. Si tu patrimonio en España es elevado, ten en cuenta también el impuesto sobre el patrimonio: en Cataluña el mínimo exento es de 500.000 €."
+              "note": "El Real Decreto-ley 29/2026 cambia el cálculo de esta renta imputada a partir de 2027: se suman los valores catastrales de los inmuebles y se aplica una escala por tramos (1,1 % hasta 100.000 €, 1,5 % hasta 500.000 €, 2 % hasta un millón y 3 % por encima). Pide a tu asesor fiscal que confirme cómo te afecta. Si tu patrimonio en España es elevado, ten en cuenta también el impuesto sobre el patrimonio: en Cataluña el mínimo exento es de 500.000 €."
             },
             {
               "title": "Errores que encarecen la compra",
@@ -240,7 +240,7 @@
               "url": "https://tramits.gencat.cat/es/tramits/tramits-temes/ITPAJD-Transmissions-patrimonials-oneroses"
             },
             {
-              "label": "Decreto-ley 5/2025: nuevos tramos del ITP y tipo del 20 % (DOGC)",
+              "label": "Decreto-ley 5/2025, de 25 de marzo: nuevos tramos del ITP (en vigor desde el 27 de junio de 2025) y tipo del 20 % (DOGC)",
               "url": "https://dogc.gencat.cat/es/document-del-dogc/?documentId=1009990"
             },
             {
@@ -366,7 +366,7 @@
                 ]
               },
               "list": [
-                "<strong>5 % per a l'habitatge habitual</strong> de compradors de fins a 35 anys, famílies nombroses o monoparentals, persones amb una discapacitat igual o superior al 65 % i víctimes de violència masclista, amb un límit de renda (36.000 € de base imposable en el cas dels joves).",
+                "<strong>5 % per a l'habitatge habitual</strong> de compradors de fins a 35 anys, famílies nombroses o monoparentals, persones amb una discapacitat igual o superior al 65 % i víctimes de violència masclista. Hi ha un límit de renda: a l'última declaració de l'IRPF, la suma de les bases imposables general i de l'estalvi, menys el mínim personal i familiar, no pot superar 36.000 € (en famílies nombroses i monoparentals se sumen tots els membres i el límit puja 14.000 € per cada fill per sobre del mínim).",
                 "<strong>7 %</strong> per als habitatges de protecció oficial.",
                 "<strong>20 %</strong> si el comprador és un gran tenidor (més de 10 habitatges o més de 1.500 m² residencials a Catalunya, o 5 habitatges en zones tensionades) o si es compra un edifici sencer. No s'aplica a una persona que compra el que serà el seu habitatge habitual."
               ],
@@ -379,7 +379,7 @@
               "title": "Obra nova: IVA i actes jurídics documentats",
               "paragraphs": [
                 "Si compres a un promotor en primera transmissió no pagues ITP, sinó IVA: un 10 % en els habitatges, que inclou fins a dues places d'aparcament i els annexos que es venguin juntament amb la casa. Si compres a una empresa una parcel·la edificable o un local, l'IVA és del 21 %.",
-                "A més, l'escriptura paga actes jurídics documentats (AJD), que a Catalunya és de l'1,5 % del preu. Els compradors de fins a 35 anys amb una base imposable de fins a 36.000 € que adquireixen el seu habitatge habitual tenen una bonificació del 100 % en aquest impost.",
+                "A més, l'escriptura paga actes jurídics documentats (AJD), que a Catalunya és de l'1,5 % del preu. Els compradors de fins a 35 anys que adquireixen el seu habitatge habitual tenen una bonificació del 100 % en aquest impost, amb el mateix límit de renda: 36.000 € de bases imposables general i de l'estalvi menys el mínim personal i familiar.",
                 "L'IVA es paga al promotor a cada pagament (reserva, lliuraments a compte i escriptura) i el promotor l'ingressa a Hisenda. Demana que cada factura el detalli."
               ],
               "note": "Una casa “per estrenar” no sempre és obra nova a efectes fiscals. Si el promotor l'ha tinguda llogada o l'ha fet servir durant dos anys o més, la venda ja no és el primer lliurament: pagaràs ITP en lloc d'IVA. Demana que el contracte indiqui quin impost s'aplica."
@@ -416,7 +416,7 @@
                 "Si no resideixes a Espanya i no lloges l'habitatge, també pagues cada any l'<strong>impost sobre la renda de no residents</strong> per tenir-lo a la teva disposició. La renda imputada és el 2 % del valor cadastral, o l'1,1 % si el municipi el va revisar a partir del 2012, i s'hi aplica un 19 % si resideixes a la UE, Islàndia, Noruega o Liechtenstein, o un 24 % en els altres casos. Es declara amb el model 210 durant l'any següent.",
                 "Exemple: valor cadastral de 250.000 € revisat → renda imputada de 2.750 € → 522,50 € l'any per a un resident a la UE (660 € per a la resta). El valor cadastral figura al rebut de l'IBI."
               ],
-              "note": "El Reial decret llei 29/2026 canvia el càlcul d'aquesta renda imputada a partir del 2027, amb una escala de l'1,1 % al 3 % segons la suma de valors cadastrals. Demana al teu assessor fiscal que confirmi com t'afecta. Si el teu patrimoni a Espanya és elevat, tingues en compte també l'impost sobre el patrimoni: a Catalunya el mínim exempt és de 500.000 €."
+              "note": "El Reial decret llei 29/2026 canvia el càlcul d'aquesta renda imputada a partir del 2027: se sumen els valors cadastrals dels immobles i s'aplica una escala per trams (1,1 % fins a 100.000 €, 1,5 % fins a 500.000 €, 2 % fins a un milió i 3 % per sobre). Demana al teu assessor fiscal que confirmi com t'afecta. Si el teu patrimoni a Espanya és elevat, tingues en compte també l'impost sobre el patrimoni: a Catalunya el mínim exempt és de 500.000 €."
             },
             {
               "title": "Errors que encareixen la compra",
@@ -465,7 +465,7 @@
               "url": "https://tramits.gencat.cat/ca/tramits/tramits-temes/ITPAJD-Transmissions-patrimonials-oneroses"
             },
             {
-              "label": "Decret llei 5/2025: nous trams de l'ITP i tipus del 20 % (DOGC)",
+              "label": "Decret llei 5/2025, de 25 de març: nous trams de l'ITP (vigents des del 27 de juny de 2025) i tipus del 20 % (DOGC)",
               "url": "https://dogc.gencat.cat/es/document-del-dogc/?documentId=1009990"
             },
             {
@@ -591,7 +591,7 @@
                 ]
               },
               "list": [
-                "<strong>5% for a main residence</strong> bought by people aged 35 or under, large or single-parent families, people with a disability of 65% or more and victims of gender violence, subject to an income limit (€36,000 of taxable income for young buyers).",
+                "<strong>5% for a main residence</strong> bought by people aged 35 or under, large or single-parent families, people with a disability of 65% or more and victims of gender violence. There is an income limit: in the last Spanish income tax return, the general and savings taxable bases minus the personal and family allowance must not exceed €36,000 (for large and single-parent families all members are added together, and the limit rises by €14,000 for each child above the minimum).",
                 "<strong>7%</strong> for officially protected (social) housing.",
                 "<strong>20%</strong> if the buyer is a large holder (more than 10 homes or more than 1,500 m² of housing in Catalonia, or 5 homes in stressed-market areas) or buys a whole building. It does not apply to an individual buying their own main residence."
               ],
@@ -604,7 +604,7 @@
               "title": "New builds: VAT and stamp duty",
               "paragraphs": [
                 "If you buy from a developer as the first owner, you do not pay ITP but VAT: 10% on homes, which covers up to two parking spaces and any annexes sold together with the house. If you buy a building plot or commercial premises from a company, VAT is 21%.",
-                "The deed also pays stamp duty (actos jurídicos documentados, AJD), which in Catalonia is 1.5% of the price. Buyers aged 35 or under with taxable income of up to €36,000 who buy their main residence get a 100% relief on this tax.",
+                "The deed also pays stamp duty (actos jurídicos documentados, AJD), which in Catalonia is 1.5% of the price. Buyers aged 35 or under purchasing their main residence get a 100% relief on this tax, with the same income limit: €36,000 of general and savings taxable bases minus the personal and family allowance.",
                 "VAT is paid to the developer with each payment (reservation, stage payments and completion), and the developer pays it over to the tax office. Ask for every invoice to show it."
               ],
               "note": "A home that has never been lived in is not always a new build for tax purposes. If the developer has rented it out or used it for two years or more, the sale is no longer the first delivery and you will pay ITP instead of VAT. Ask for the contract to state which tax applies."
@@ -641,7 +641,7 @@
                 "If you are not resident in Spain and do not rent the home out, you also pay <strong>non-resident income tax</strong> every year for having it at your disposal. The imputed income is 2% of the cadastral value, or 1.1% if the municipality revised it from 2012 onwards, and it is taxed at 19% if you live in the EU, Iceland, Norway or Liechtenstein, or at 24% otherwise. It is declared on form 210 during the following year.",
                 "Example: revised cadastral value of €250,000 → imputed income of €2,750 → €522.50 a year for an EU resident (€660 for others). The cadastral value appears on the IBI bill."
               ],
-              "note": "Royal Decree-Law 29/2026 changes how this imputed income is calculated from 2027, with a scale from 1.1% to 3% based on the combined cadastral values. Ask your tax adviser how it affects you. If your assets in Spain are substantial, also bear in mind wealth tax: in Catalonia the tax-free allowance is €500,000."
+              "note": "Royal Decree-Law 29/2026 changes how this imputed income is calculated from 2027: the cadastral values of the properties are added together and a banded scale applies (1.1% up to €100,000, 1.5% up to €500,000, 2% up to €1 million and 3% above). Ask your tax adviser how it affects you. If your assets in Spain are substantial, also bear in mind wealth tax: in Catalonia the tax-free allowance is €500,000."
             },
             {
               "title": "Mistakes that make a purchase more expensive",
@@ -690,7 +690,7 @@
               "url": "https://tramits.gencat.cat/en/tramits/tramits-temes/ITPAJD-Transmissions-patrimonials-oneroses"
             },
             {
-              "label": "Decree-Law 5/2025: new ITP bands and the 20% rate (Official Gazette of Catalonia, Spanish)",
+              "label": "Decree-Law 5/2025 of 25 March: new ITP bands (in force since 27 June 2025) and the 20% rate (Official Gazette of Catalonia, Spanish)",
               "url": "https://dogc.gencat.cat/es/document-del-dogc/?documentId=1009990"
             },
             {
@@ -816,7 +816,7 @@
                 ]
               },
               "list": [
-                "<strong>5 % pour la résidence principale</strong> des acheteurs de 35 ans ou moins, des familles nombreuses ou monoparentales, des personnes ayant un handicap d'au moins 65 % et des victimes de violences sexistes, sous condition de revenus (36 000 € de base imposable pour les jeunes).",
+                "<strong>5 % pour la résidence principale</strong> des acheteurs de 35 ans ou moins, des familles nombreuses ou monoparentales, des personnes ayant un handicap d'au moins 65 % et des victimes de violences sexistes. Il existe une condition de revenus : dans la dernière déclaration d'impôt espagnole (IRPF), la somme des bases imposables générale et de l'épargne, moins le minimum personnel et familial, ne doit pas dépasser 36 000 € (pour les familles nombreuses et monoparentales, on additionne tous les membres et le plafond augmente de 14 000 € par enfant au-delà du minimum).",
                 "<strong>7 %</strong> pour les logements sociaux (protection officielle).",
                 "<strong>20 %</strong> si l'acheteur est un « grand propriétaire » (plus de 10 logements ou plus de 1 500 m² résidentiels en Catalogne, ou 5 logements en zone tendue) ou s'il achète un immeuble entier. Ce taux ne s'applique pas à un particulier qui achète sa future résidence principale."
               ],
@@ -829,7 +829,7 @@
               "title": "Neuf : TVA et droit d'enregistrement",
               "paragraphs": [
                 "Si vous achetez à un promoteur en première transmission, vous ne payez pas l'ITP mais la TVA : 10 % pour un logement, y compris jusqu'à deux places de parking et les annexes vendues avec la maison. Si vous achetez à une société un terrain constructible ou un local, la TVA est de 21 %.",
-                "L'acte paie aussi le droit d'enregistrement (actos jurídicos documentados, AJD), qui est de 1,5 % du prix en Catalogne. Les acheteurs de 35 ans ou moins dont la base imposable ne dépasse pas 36 000 € et qui achètent leur résidence principale bénéficient d'une réduction de 100 % sur cet impôt.",
+                "L'acte paie aussi le droit d'enregistrement (actos jurídicos documentados, AJD), qui est de 1,5 % du prix en Catalogne. Les acheteurs de 35 ans ou moins qui achètent leur résidence principale bénéficient d'une réduction de 100 % sur cet impôt, avec la même condition de revenus : 36 000 € de bases imposables générale et de l'épargne, moins le minimum personnel et familial.",
                 "La TVA est versée au promoteur à chaque paiement (réservation, acomptes et signature), et c'est lui qui la reverse au fisc. Demandez qu'elle figure sur chaque facture."
               ],
               "note": "Une maison « jamais habitée » n'est pas toujours du neuf au sens fiscal. Si le promoteur l'a louée ou utilisée pendant deux ans ou plus, la vente n'est plus une première livraison : vous paierez l'ITP au lieu de la TVA. Demandez que le contrat indique l'impôt applicable."
@@ -866,7 +866,7 @@
                 "Si vous ne résidez pas en Espagne et ne louez pas le logement, vous payez aussi chaque année l'<strong>impôt sur le revenu des non-résidents</strong>, parce que le bien reste à votre disposition. Le revenu imputé est de 2 % de la valeur cadastrale, ou de 1,1 % si la commune l'a révisée à partir de 2012, et il est imposé à 19 % si vous résidez dans l'UE, en Islande, en Norvège ou au Liechtenstein, ou à 24 % dans les autres cas. Il se déclare avec le formulaire 210 au cours de l'année suivante.",
                 "Exemple : valeur cadastrale révisée de 250 000 € → revenu imputé de 2 750 € → 522,50 € par an pour un résident de l'UE (660 € pour les autres). La valeur cadastrale figure sur l'avis d'IBI."
               ],
-              "note": "Le décret-loi royal 29/2026 modifie le calcul de ce revenu imputé à partir de 2027, avec un barème de 1,1 % à 3 % selon la somme des valeurs cadastrales. Demandez à votre conseiller fiscal comment cela vous concerne. Si votre patrimoine en Espagne est important, pensez aussi à l'impôt sur la fortune : en Catalogne, l'abattement est de 500 000 €."
+              "note": "Le décret-loi royal 29/2026 modifie le calcul de ce revenu imputé à partir de 2027 : on additionne les valeurs cadastrales des biens et on applique un barème par tranches (1,1 % jusqu'à 100 000 €, 1,5 % jusqu'à 500 000 €, 2 % jusqu'à un million et 3 % au-delà). Demandez à votre conseiller fiscal comment cela vous concerne. Si votre patrimoine en Espagne est important, pensez aussi à l'impôt sur la fortune : en Catalogne, l'abattement est de 500 000 €."
             },
             {
               "title": "Les erreurs qui renchérissent l'achat",
@@ -915,7 +915,7 @@
               "url": "https://tramits.gencat.cat/en/tramits/tramits-temes/ITPAJD-Transmissions-patrimonials-oneroses"
             },
             {
-              "label": "Décret-loi 5/2025 : nouvelles tranches de l'ITP et taux de 20 % (DOGC, en espagnol)",
+              "label": "Décret-loi 5/2025 du 25 mars : nouvelles tranches de l'ITP (en vigueur depuis le 27 juin 2025) et taux de 20 % (DOGC, en espagnol)",
               "url": "https://dogc.gencat.cat/es/document-del-dogc/?documentId=1009990"
             },
             {
@@ -1041,7 +1041,7 @@
                 ]
               },
               "list": [
-                "<strong>5 % für den Hauptwohnsitz</strong> von Käufern bis 35 Jahre, kinderreichen Familien und Alleinerziehenden, Menschen mit einer Behinderung ab 65 % und Opfern geschlechtsspezifischer Gewalt, mit Einkommensgrenze (36.000 € Bemessungsgrundlage bei jungen Käufern).",
+                "<strong>5 % für den Hauptwohnsitz</strong> von Käufern bis 35 Jahre, kinderreichen Familien und Alleinerziehenden, Menschen mit einer Behinderung ab 65 % und Opfern geschlechtsspezifischer Gewalt. Es gilt eine Einkommensgrenze: In der letzten spanischen Einkommensteuererklärung dürfen die allgemeine und die Spar-Bemessungsgrundlage abzüglich des persönlichen und familiären Grundfreibetrags 36.000 € nicht übersteigen (bei kinderreichen Familien und Alleinerziehenden werden alle Mitglieder zusammengerechnet, und die Grenze steigt um 14.000 € je Kind über der Mindestzahl).",
                 "<strong>7 %</strong> für Sozialwohnungen (vivienda de protección oficial).",
                 "<strong>20 %</strong>, wenn der Käufer ein Großeigentümer ist (mehr als 10 Wohnungen oder mehr als 1.500 m² Wohnfläche in Katalonien, oder 5 Wohnungen in angespannten Wohnungsmärkten) oder ein ganzes Gebäude kauft. Für eine Privatperson, die ihren künftigen Hauptwohnsitz kauft, gilt der Satz nicht."
               ],
@@ -1054,7 +1054,7 @@
               "title": "Neubau: Mehrwertsteuer und Beurkundungssteuer",
               "paragraphs": [
                 "Kaufen Sie als Erstbesitzer von einem Bauträger, zahlen Sie keine ITP, sondern Mehrwertsteuer: 10 % bei Wohnungen, einschließlich bis zu zwei Stellplätzen und Nebenräumen, die zusammen mit dem Haus verkauft werden. Kaufen Sie von einem Unternehmen ein Baugrundstück oder ein Ladenlokal, beträgt die Mehrwertsteuer 21 %.",
-                "Zusätzlich fällt auf die Urkunde die Beurkundungssteuer an (actos jurídicos documentados, AJD), in Katalonien 1,5 % des Preises. Käufer bis 35 Jahre mit einer Bemessungsgrundlage bis 36.000 €, die ihren Hauptwohnsitz erwerben, erhalten auf diese Steuer eine Ermäßigung von 100 %.",
+                "Zusätzlich fällt auf die Urkunde die Beurkundungssteuer an (actos jurídicos documentados, AJD), in Katalonien 1,5 % des Preises. Käufer bis 35 Jahre, die ihren Hauptwohnsitz erwerben, erhalten auf diese Steuer eine Ermäßigung von 100 %, mit derselben Einkommensgrenze: 36.000 € allgemeine und Spar-Bemessungsgrundlage abzüglich des persönlichen und familiären Grundfreibetrags.",
                 "Die Mehrwertsteuer zahlen Sie mit jeder Rate an den Bauträger (Reservierung, Abschlagszahlungen und Beurkundung), der sie an das Finanzamt abführt. Lassen Sie sie auf jeder Rechnung ausweisen."
               ],
               "note": "Ein „unbewohntes“ Haus ist steuerlich nicht immer ein Neubau. Hat der Bauträger es zwei Jahre oder länger vermietet oder selbst genutzt, ist der Verkauf keine Erstlieferung mehr: Sie zahlen dann ITP statt Mehrwertsteuer. Lassen Sie im Vertrag festhalten, welche Steuer gilt."
@@ -1091,7 +1091,7 @@
                 "Wenn Sie nicht in Spanien wohnen und die Immobilie nicht vermieten, zahlen Sie außerdem jedes Jahr die <strong>Einkommensteuer für Nichtresidenten</strong>, weil Ihnen die Immobilie zur Verfügung steht. Als fiktives Einkommen gelten 2 % des Katasterwerts, oder 1,1 %, wenn die Gemeinde ihn ab 2012 neu festgesetzt hat; darauf werden 19 % fällig, wenn Sie in der EU, Island, Norwegen oder Liechtenstein wohnen, sonst 24 %. Erklärt wird sie mit dem Formular 210 im Laufe des Folgejahres.",
                 "Beispiel: neu festgesetzter Katasterwert von 250.000 € → fiktives Einkommen von 2.750 € → 522,50 € pro Jahr bei Wohnsitz in der EU (660 € in allen anderen Fällen). Der Katasterwert steht auf dem IBI-Bescheid."
               ],
-              "note": "Das Königliche Gesetzesdekret 29/2026 ändert die Berechnung dieses fiktiven Einkommens ab 2027, mit einer Staffel von 1,1 bis 3 % je nach Summe der Katasterwerte. Lassen Sie sich von Ihrem Steuerberater bestätigen, wie Sie das betrifft. Bei größerem Vermögen in Spanien ist auch die Vermögensteuer zu beachten: In Katalonien beträgt der Freibetrag 500.000 €."
+              "note": "Das Königliche Gesetzesdekret 29/2026 ändert die Berechnung dieses fiktiven Einkommens ab 2027: Die Katasterwerte der Immobilien werden addiert, und es gilt eine Staffel (1,1 % bis 100.000 €, 1,5 % bis 500.000 €, 2 % bis zu einer Million und 3 % darüber). Lassen Sie sich von Ihrem Steuerberater bestätigen, wie Sie das betrifft. Bei größerem Vermögen in Spanien ist auch die Vermögensteuer zu beachten: In Katalonien beträgt der Freibetrag 500.000 €."
             },
             {
               "title": "Fehler, die den Kauf verteuern",
@@ -1140,7 +1140,7 @@
               "url": "https://tramits.gencat.cat/en/tramits/tramits-temes/ITPAJD-Transmissions-patrimonials-oneroses"
             },
             {
-              "label": "Gesetzesdekret 5/2025: neue ITP-Stufen und 20- %-Satz (Amtsblatt Kataloniens, Spanisch)",
+              "label": "Gesetzesdekret 5/2025 vom 25. März: neue ITP-Stufen (seit 27. Juni 2025 in Kraft) und 20- %-Satz (Amtsblatt Kataloniens, Spanisch)",
               "url": "https://dogc.gencat.cat/es/document-del-dogc/?documentId=1009990"
             },
             {
@@ -1266,7 +1266,7 @@
                 ]
               },
               "list": [
-                "<strong>5 % для основного жилья</strong> покупателей до 35 лет, многодетных и неполных семей, людей с инвалидностью от 65 % и пострадавших от гендерного насилия — при соблюдении лимита дохода (36 000 € налоговой базы для молодых покупателей).",
+                "<strong>5 % для основного жилья</strong> покупателей до 35 лет, многодетных и неполных семей, людей с инвалидностью от 65 % и пострадавших от гендерного насилия. Есть лимит дохода: в последней испанской декларации по подоходному налогу (IRPF) сумма общей налоговой базы и базы сбережений за вычетом личного и семейного минимума не должна превышать 36 000 € (для многодетных и неполных семей доходы всех членов суммируются, а лимит растёт на 14 000 € за каждого ребёнка сверх минимального числа).",
                 "<strong>7 %</strong> для социального жилья (vivienda de protección oficial).",
                 "<strong>20 %</strong>, если покупатель — крупный собственник (более 10 квартир или более 1 500 м² жилья в Каталонии либо 5 квартир в зонах напряжённого рынка) или покупает здание целиком. Ставка не применяется к частному лицу, которое покупает своё будущее основное жильё."
               ],
@@ -1279,7 +1279,7 @@
               "title": "Новостройка: НДС и налог на оформление документов",
               "paragraphs": [
                 "Если вы покупаете у застройщика как первый владелец, вы платите не ITP, а НДС: 10 % для жилья, включая до двух парковочных мест и подсобные помещения, которые продаются вместе с домом. Если вы покупаете у компании участок под застройку или коммерческое помещение, НДС составляет 21 %.",
-                "Кроме того, с нотариального акта взимается налог на оформление документов (actos jurídicos documentados, AJD): в Каталонии это 1,5 % от цены. Покупатели до 35 лет с налоговой базой до 36 000 €, которые приобретают основное жильё, получают по этому налогу скидку 100 %.",
+                "Кроме того, с нотариального акта взимается налог на оформление документов (actos jurídicos documentados, AJD): в Каталонии это 1,5 % от цены. Покупатели до 35 лет, которые приобретают основное жильё, получают по этому налогу скидку 100 % при том же лимите дохода: 36 000 € общей базы и базы сбережений за вычетом личного и семейного минимума.",
                 "НДС вы платите застройщику с каждым платежом (бронь, промежуточные взносы и сделка), а он перечисляет его в налоговую. Просите, чтобы налог был указан в каждом счёте."
               ],
               "note": "Дом, в котором никто не жил, не всегда считается новостройкой с налоговой точки зрения. Если застройщик сдавал его или пользовался им два года и дольше, продажа уже не является первой передачей: вы заплатите ITP вместо НДС. Попросите указать в договоре, какой налог применяется."
@@ -1316,7 +1316,7 @@
                 "Если вы не являетесь резидентом Испании и не сдаёте жильё, вы ежегодно платите ещё и <strong>налог на доходы нерезидентов</strong> — за то, что объект находится в вашем распоряжении. Условный доход составляет 2 % кадастровой стоимости или 1,1 %, если муниципалитет пересмотрел её начиная с 2012 года; ставка — 19 % для резидентов ЕС, Исландии, Норвегии и Лихтенштейна и 24 % для остальных. Декларация подаётся по форме 210 в течение следующего года.",
                 "Пример: пересмотренная кадастровая стоимость 250 000 € → условный доход 2 750 € → 522,50 € в год для резидента ЕС (660 € для остальных). Кадастровая стоимость указана в квитанции IBI."
               ],
-              "note": "Королевский декрет-закон 29/2026 меняет расчёт условного дохода с 2027 года: вводится шкала от 1,1 до 3 % в зависимости от суммы кадастровых стоимостей. Уточните у налогового консультанта, как это касается вас. Если ваши активы в Испании значительны, учитывайте и налог на имущество: в Каталонии необлагаемый минимум составляет 500 000 €."
+              "note": "Королевский декрет-закон 29/2026 меняет расчёт условного дохода с 2027 года: кадастровые стоимости объектов суммируются, и применяется шкала по ступеням (1,1 % до 100 000 €, 1,5 % до 500 000 €, 2 % до 1 млн и 3 % свыше). Уточните у налогового консультанта, как это касается вас. Если ваши активы в Испании значительны, учитывайте и налог на имущество: в Каталонии необлагаемый минимум составляет 500 000 €."
             },
             {
               "title": "Ошибки, которые удорожают покупку",
@@ -1365,7 +1365,7 @@
               "url": "https://tramits.gencat.cat/en/tramits/tramits-temes/ITPAJD-Transmissions-patrimonials-oneroses"
             },
             {
-              "label": "Декрет-закон 5/2025: новые ступени ITP и ставка 20 % (официальный вестник Каталонии, на испанском)",
+              "label": "Декрет-закон 5/2025 от 25 марта: новые ступени ITP (действуют с 27 июня 2025 года) и ставка 20 % (официальный вестник Каталонии, на испанском)",
               "url": "https://dogc.gencat.cat/es/document-del-dogc/?documentId=1009990"
             },
             {
