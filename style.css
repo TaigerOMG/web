@@ -5527,29 +5527,7 @@ html.arrive-soft main {
     linear-gradient(170deg, #0a1628 0%, #0d1f33 55%, #0c2a3b 100%);
 }
 
-.home-theme-block--services::before {
-  content: "";
-  position: absolute;
-  inset: -12% -6% -12% 18%;
-  z-index: -1;
-  background: url("assets/costa-batimetria.svg") right center / cover no-repeat;
-  opacity: .55;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 34%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 34%);
-  translate: 0 var(--parallax, 0px);
-  pointer-events: none;
-}
 
-.home-theme-block--services::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  z-index: -1;
-  background: linear-gradient(90deg, transparent, rgba(214, 174, 111, .45), transparent);
-}
 
 /* Agente */
 .home-theme-block--agent {
@@ -5562,21 +5540,6 @@ html.arrive-soft main {
     linear-gradient(165deg, #0a1628 0%, #0e2134 60%, #0c2a3a 100%);
 }
 
-.home-theme-block--agent::before {
-  content: "";
-  position: absolute;
-  top: -60px;
-  right: max(-240px, calc((100% - 1180px) / 2 - 380px));
-  z-index: -1;
-  width: min(820px, 72vw);
-  height: calc(100% + 120px);
-  background: url("assets/costa-lineas.svg") right top / contain no-repeat;
-  opacity: .5;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 45%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 45%);
-  translate: 0 var(--parallax, 0px);
-  pointer-events: none;
-}
 
 .agent-card-home {
   display: grid;
@@ -5762,19 +5725,6 @@ html.arrive-soft main {
   background: linear-gradient(145deg, #0d2740 0%, #155468 58%, #9a7646 100%);
 }
 
-.agent-card-home__profile {
-  display: inline-block;
-  margin-top: 20px;
-  color: var(--accent);
-  font-weight: 800;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 5px;
-}
-
-.agent-card-home__profile:hover {
-  color: #d6ae6f;
-}
 
 /* Tasación: texto y ficha de informe */
 .home-theme-block--valuation {
@@ -5850,6 +5800,7 @@ html.arrive-soft main {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  margin-bottom: 20px;
   padding-bottom: 16px;
   border-bottom: 1px solid rgba(255, 255, 255, .1);
 }
@@ -5864,33 +5815,8 @@ html.arrive-soft main {
   font-size: 1.05rem;
 }
 
-.valuation-report__range {
-  position: relative;
-  height: 10px;
-  margin: 22px 0 20px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .08);
-}
 
-.valuation-report__range span {
-  position: absolute;
-  inset: 0 18% 0 34%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, rgba(24, 210, 209, .85), rgba(214, 174, 111, .95));
-}
 
-.valuation-report__range i {
-  position: absolute;
-  top: 50%;
-  left: 58%;
-  width: 18px;
-  height: 18px;
-  border: 3px solid #0b1a2d;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 4px rgba(214, 174, 111, .35);
-  translate: -50% -50%;
-}
 
 .valuation-report__list {
   display: grid;
@@ -5944,15 +5870,6 @@ html.arrive-soft main {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .home-theme-block--services::before {
-    inset: -10% -40% -10% 0;
-    opacity: .4;
-  }
-
-  .home-theme-block--agent::before {
-    opacity: .3;
-  }
-
   .valuation-panel-home__actions .btn-primary-home {
     width: 100%;
     text-align: center;
@@ -5988,8 +5905,152 @@ html.arrive-soft main {
     animation: none !important;
   }
 
-  .home-theme-block--services::before,
-  .home-theme-block--agent::before {
-    translate: none;
+  .home-theme-block::before {
+    translate: none !important;
+  }
+}
+
+/* Fondos ilustrados de la portada: cada sección con su propio motivo, a todo el ancho */
+.home-theme-block--services,
+.home-theme-block--featured,
+.home-theme-block--map,
+.home-theme-block--process,
+.home-theme-block--agent,
+.home-theme-block--valuation {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.home-theme-block--services::before,
+.home-theme-block--featured::before,
+.home-theme-block--map::before,
+.home-theme-block--process::before,
+.home-theme-block--agent::before,
+.home-theme-block--valuation::before {
+  content: "";
+  position: absolute;
+  inset: -64px 0;
+  z-index: -1;
+  background: var(--section-art) center / cover no-repeat;
+  opacity: var(--section-art-opacity, 1);
+  translate: 0 var(--parallax, 0px);
+  pointer-events: none;
+}
+
+/* Relieve y profundidades de la costa */
+.home-theme-block--services {
+  --section-art: url("assets/fondos/servicios-relieve.svg");
+}
+
+/* Plano de arquitecto */
+.home-theme-block--featured {
+  --section-art: url("assets/fondos/destacados-plano.svg");
+}
+
+/* Meridianos y paralelos */
+.home-theme-block--map {
+  --section-art: url("assets/fondos/zonas-meridianos.svg");
+}
+
+/* Oleaje */
+.home-theme-block--process {
+  --section-art: url("assets/fondos/proceso-oleaje.svg");
+}
+
+/* Rosa de los vientos y líneas de portulano */
+.home-theme-block--agent {
+  --section-art: url("assets/fondos/agente-portulano.svg");
+}
+
+/* Parcelario */
+.home-theme-block--valuation {
+  --section-art: url("assets/fondos/tasacion-parcelas.svg");
+}
+
+@media (max-width: 760px) {
+  .home-theme-block--services,
+  .home-theme-block--featured,
+  .home-theme-block--map,
+  .home-theme-block--process,
+  .home-theme-block--agent,
+  .home-theme-block--valuation {
+    --section-art-opacity: .75;
+  }
+}
+
+/* Carrusel de destacados: deslizamiento más suave */
+.coverflow-card {
+  transition:
+    transform .72s cubic-bezier(.22, .8, .24, 1),
+    opacity .6s ease,
+    border-color .2s ease,
+    box-shadow .3s ease,
+    background .2s ease;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* Las tarjetas laterales se oscurecen con una capa (más fluido que un filtro) */
+.coverflow-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  border-radius: inherit;
+  background: rgba(4, 10, 20, .62);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .72s cubic-bezier(.22, .8, .24, 1);
+}
+
+.coverflow-card.is-prev,
+.coverflow-card.is-next,
+.coverflow-card.is-prev-2,
+.coverflow-card.is-next-2 {
+  filter: none;
+}
+
+.coverflow-card.is-prev,
+.coverflow-card.is-next {
+  opacity: .92;
+}
+
+.coverflow-card.is-prev::after,
+.coverflow-card.is-next::after {
+  opacity: .42;
+}
+
+.coverflow-card.is-prev-2,
+.coverflow-card.is-next-2 {
+  opacity: .5;
+}
+
+.coverflow-card.is-prev-2::after,
+.coverflow-card.is-next-2::after {
+  opacity: .78;
+}
+
+.coverflow-card.is-far-prev {
+  opacity: 0;
+  z-index: 1;
+  transform: translateX(-50%) translateX(-700px) scale(.6);
+}
+
+.coverflow-card.is-far-next {
+  opacity: 0;
+  z-index: 1;
+  transform: translateX(-50%) translateX(700px) scale(.6);
+}
+
+.coverflow-card.is-prev:hover::after,
+.coverflow-card.is-next:hover::after {
+  opacity: .25;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coverflow-card,
+  .coverflow-card::after {
+    transition-duration: .01s;
   }
 }

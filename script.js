@@ -4,7 +4,7 @@
   const SCROLL_RESTORE_KEY = "lacostahaus_restore_scroll";
   const scriptUrl = document.currentScript ? document.currentScript.src : window.location.href;
   const baseUrl = new URL(".", scriptUrl);
-  const DATA_VERSION = "20261220-mixto5";
+  const DATA_VERSION = "20261220-mixto6";
   const page = document.body.dataset.page || "home";
 
   function repairTextValue(value) {
@@ -1744,7 +1744,8 @@
     section.querySelector("[data-home-agent-intro]").textContent = text.intro;
     section.querySelector("[data-home-agent-languages-title]").textContent = text.languages_title;
     section.querySelector("[data-home-agent-contact-title]").textContent = text.contact_title;
-    section.querySelector("[data-home-agent-profile]").textContent = text.back;
+    const profileLink = section.querySelector("[data-home-agent-profile]");
+    if (profileLink) profileLink.textContent = text.back;
     renderAgentLanguages(section.querySelector("[data-home-agent-languages]"), data.languages);
     renderAgentContacts(section.querySelector("[data-home-agent-contact-list]"), text, contact);
   }
@@ -2149,7 +2150,7 @@
     track.classList.toggle("is-two-cards", cards.length === 2);
 
     const isMobileCoverflow = () => window.matchMedia("(max-width: 850px)").matches;
-    const stateClasses = ["is-active", "is-prev", "is-next", "is-prev-2", "is-next-2", "is-single"];
+    const stateClasses = ["is-active", "is-prev", "is-next", "is-prev-2", "is-next-2", "is-single", "is-far-prev", "is-far-next"];
     const clearCoverflowState = () => {
       cards.forEach((card) => {
         card.classList.remove(...stateClasses);
@@ -2191,17 +2192,20 @@
       }
       clearCoverflowState();
       const total = cards.length;
-      cards[current].classList.add("is-active");
-      if (total === 2) {
-        cards[(current + 1) % total].classList.add("is-next");
-        return;
-      }
-      cards[(current - 1 + total) % total].classList.add("is-prev");
-      cards[(current + 1) % total].classList.add("is-next");
-      if (total > 3) {
-        cards[(current - 2 + total) % total].classList.add("is-prev-2");
-        cards[(current + 2) % total].classList.add("is-next-2");
-      }
+      // Cada tarjeta sabe a qué lado queda: las ocultas esperan fuera de escena por su lado
+      // y entran deslizándose, en vez de cruzar por el centro.
+      cards.forEach((card, index) => {
+        let offset = index - current;
+        if (offset > total / 2) offset -= total;
+        if (offset < -total / 2) offset += total;
+        let state = offset < 0 ? "is-far-prev" : "is-far-next";
+        if (offset === 0) state = "is-active";
+        else if (offset === -1) state = "is-prev";
+        else if (offset === 1) state = "is-next";
+        else if (total > 3 && offset === -2) state = "is-prev-2";
+        else if (total > 3 && offset === 2) state = "is-next-2";
+        card.classList.add(state);
+      });
     }
 
     prevBtn.addEventListener("click", () => {
@@ -2224,7 +2228,7 @@
     });
     attachWheelStepper(track, {
       intent: pointerIntent(track),
-      interval: 160,
+      interval: 340,
       canStep: (direction) => !isMobileCoverflow() && current + direction >= 0 && current + direction < cards.length,
       step: (direction) => {
         current += direction;
