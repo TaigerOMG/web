@@ -1,7 +1,7 @@
 {
   "assets": {
-    "logo": "assets/logo-lacostahaus-small.png",
-    "hero": "assets/hero-principal.png",
+    "logo": "assets/logo-lacostahaus-small.webp",
+    "hero": "assets/hero-principal.webp",
     "heroCard": "assets/hero-clean.svg"
   },
   "featuredCards": [
@@ -50,7 +50,8 @@
       "stats": [
         {
           "value": "6 idiomas",
-          "label": "Atención internacional"
+          "label": "Atención internacional",
+          "popover": "languages"
         }
       ],
       "visual": {
@@ -149,7 +150,16 @@
         "kicker": "Tasación gratuita",
         "title": "¿Quieres una valoración gratuita de tu propiedad?",
         "text": "Analizamos el posicionamiento, la demanda y el potencial de tu inmueble para ayudarte a vender mejor.",
-        "button": "Solicita tasación gratuita"
+        "button": "Solicita tasación gratuita",
+        "includes_title": "Incluye",
+        "includes": [
+          "Análisis de precio y competencia.",
+          "Revisión de fortalezas y objeciones.",
+          "Recomendación de posicionamiento.",
+          "Orientación de presentación visual.",
+          "Plan inicial de salida al mercado."
+        ],
+        "more": "Cómo hacemos la tasación"
       },
       "catalog": {
         "eyebrow": "Catálogo",
@@ -169,7 +179,10 @@
         "privacy": "Política de privacidad",
         "cookies": "Política de cookies",
         "partner": "API / Colegiación",
-        "license": "Colegiado 13497 / A14452"
+        "license": "Colegiado 13497 / A14452",
+        "agencyTitle": "La agencia",
+        "propertiesTitle": "Propiedades",
+        "areasTitle": "Zonas y guías"
       },
       "cookies": {
         "title": "Preferencias de cookies",
@@ -202,7 +215,8 @@
       "stats": [
         {
           "value": "6 languages",
-          "label": "International service"
+          "label": "International service",
+          "popover": "languages"
         }
       ],
       "visual": {
@@ -301,7 +315,16 @@
         "kicker": "Free valuation",
         "title": "Would you like a free valuation of your property?",
         "text": "We analyze positioning, demand and potential to help you sell better.",
-        "button": "Request a free valuation"
+        "button": "Request a free valuation",
+        "includes_title": "Includes",
+        "includes": [
+          "Price and competition analysis.",
+          "Review of strengths and likely objections.",
+          "Positioning recommendation.",
+          "Guidance on visual presentation.",
+          "Initial plan for going to market."
+        ],
+        "more": ""
       },
       "catalog": {
         "eyebrow": "Catalogue",
@@ -321,7 +344,10 @@
         "privacy": "Privacy policy",
         "cookies": "Cookie policy",
         "partner": "API / Membership",
-        "license": "Member 13497 / A14452"
+        "license": "Member 13497 / A14452",
+        "agencyTitle": "The agency",
+        "propertiesTitle": "Properties",
+        "areasTitle": "Areas and guides"
       },
       "cookies": {
         "title": "Cookie preferences",
@@ -354,7 +380,8 @@
       "stats": [
         {
           "value": "6 langues",
-          "label": "Service international"
+          "label": "Service international",
+          "popover": "languages"
         }
       ],
       "visual": {
@@ -453,7 +480,16 @@
         "kicker": "Estimation gratuite",
         "title": "Souhaitez-vous une estimation gratuite de votre propriété ?",
         "text": "Nous analysons le positionnement, la demande et le potentiel de votre bien pour vous aider à mieux vendre.",
-        "button": "Demander une estimation gratuite"
+        "button": "Demander une estimation gratuite",
+        "includes_title": "Comprend",
+        "includes": [
+          "Analyse du prix et de la concurrence.",
+          "Points forts et objections probables.",
+          "Recommandation de positionnement.",
+          "Conseils de présentation visuelle.",
+          "Plan initial de mise sur le marché."
+        ],
+        "more": ""
       },
       "catalog": {
         "eyebrow": "Catalogue",
@@ -473,7 +509,10 @@
         "privacy": "Politique de confidentialité",
         "cookies": "Politique de cookies",
         "partner": "API / Adhésion",
-        "license": "Membre 13497 / A14452"
+        "license": "Membre 13497 / A14452",
+        "agencyTitle": "L'agence",
+        "propertiesTitle": "Biens immobiliers",
+        "areasTitle": "Secteurs et guides"
       },
       "cookies": {
         "title": "Préférences de cookies",
@@ -506,7 +545,8 @@
       "stats": [
         {
           "value": "6 Sprachen",
-          "label": "Internationaler Service"
+          "label": "Internationaler Service",
+          "popover": "languages"
         }
       ],
       "visual": {
@@ -605,7 +645,16 @@
         "kicker": "Kostenlose Bewertung",
         "title": "Möchten Sie eine kostenlose Bewertung Ihrer Immobilie?",
         "text": "Wir analysieren Positionierung, Nachfrage und Potenzial Ihrer Immobilie, damit Sie besser verkaufen.",
-        "button": "Kostenlose Bewertung anfragen"
+        "button": "Kostenlose Bewertung anfragen",
+        "includes_title": "Enthält",
+        "includes": [
+          "Preis- und Wettbewerbsanalyse.",
+          "Stärken und mögliche Einwände.",
+          "Empfehlung zur Positionierung.",
+          "Hinweise zur visuellen Präsentation.",
+          "Erster Plan für den Marktstart."
+        ],
+        "more": ""
       },
       "catalog": {
         "eyebrow": "Katalog",
@@ -625,7 +674,10 @@
         "privacy": "Datenschutz",
         "cookies": "Cookie-Richtlinie",
         "partner": "API / Mitgliedschaft",
-        "license": "Mitglied 13497 / A14452"
+        "license": "Mitglied 13497 / A14452",
+        "agencyTitle": "Die Agentur",
+        "propertiesTitle": "Immobilien",
+        "areasTitle": "Regionen und Ratgeber"
       },
       "cookies": {
         "title": "Cookie-Einstellungen",
@@ -658,7 +710,8 @@
       "stats": [
         {
           "value": "6 языков",
-          "label": "Международный сервис"
+          "label": "Международный сервис",
+          "popover": "languages"
         }
       ],
       "visual": {
@@ -757,7 +810,16 @@
         "kicker": "Бесплатная оценка",
         "title": "Хотите бесплатную оценку вашей недвижимости?",
         "text": "Мы анализируем позиционирование, спрос и потенциал объекта, чтобы помочь вам продать лучше.",
-        "button": "Запросить бесплатную оценку"
+        "button": "Запросить бесплатную оценку",
+        "includes_title": "Что входит",
+        "includes": [
+          "Анализ цены и конкурентов.",
+          "Сильные стороны и возможные возражения.",
+          "Рекомендации по позиционированию.",
+          "Советы по визуальной подаче.",
+          "Первичный план выхода на рынок."
+        ],
+        "more": ""
       },
       "catalog": {
         "eyebrow": "Каталог",
@@ -777,7 +839,10 @@
         "privacy": "Политика конфиденциальности",
         "cookies": "Политика cookies",
         "partner": "API / Членство",
-        "license": "Член 13497 / A14452"
+        "license": "Член 13497 / A14452",
+        "agencyTitle": "Агентство",
+        "propertiesTitle": "Недвижимость",
+        "areasTitle": "Районы и статьи"
       },
       "cookies": {
         "title": "Настройки cookies",
@@ -810,7 +875,8 @@
       "stats": [
         {
           "value": "6 idiomes",
-          "label": "Atenció internacional"
+          "label": "Atenció internacional",
+          "popover": "languages"
         }
       ],
       "visual": {
@@ -909,7 +975,16 @@
         "kicker": "Taxació gratuïta",
         "title": "Vols una valoració gratuïta de la teva propietat?",
         "text": "Analitzem el posicionament, la demanda i el potencial del teu immoble per ajudar-te a vendre millor.",
-        "button": "Sol·licita taxació gratuïta"
+        "button": "Sol·licita taxació gratuïta",
+        "includes_title": "Inclou",
+        "includes": [
+          "Anàlisi de preu i competència.",
+          "Revisió de fortaleses i objeccions.",
+          "Recomanació de posicionament.",
+          "Orientació de presentació visual.",
+          "Pla inicial de sortida al mercat."
+        ],
+        "more": "Com fem la taxació"
       },
       "catalog": {
         "eyebrow": "Catàleg",
@@ -929,7 +1004,10 @@
         "privacy": "Política de privacitat",
         "cookies": "Política de cookies",
         "partner": "API / Col·legiació",
-        "license": "Col·legiat 13497 / A14452"
+        "license": "Col·legiat 13497 / A14452",
+        "agencyTitle": "L'agència",
+        "propertiesTitle": "Propietats",
+        "areasTitle": "Zones i guies"
       },
       "cookies": {
         "title": "Preferències de cookies",

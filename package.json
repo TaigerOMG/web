@@ -1,0 +1,14 @@
+{
+  "name": "lacostahaus-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node _build/prerender.mjs",
+    "serve": "npx --yes serve -l 3000 ."
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "playwright-core": "^1.49.0",
+    "sharp": "^0.34.5"
+  }
+}

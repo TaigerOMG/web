@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /ideas/
+Disallow: /inmuebles/ficha/
 
 Sitemap: https://lacostahaus.com/sitemap.xml

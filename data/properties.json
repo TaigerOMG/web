@@ -48,7 +48,7 @@
       "translations": {
         "es": {
           "tag": "Piso",
-          "title": "Piso moderno con piscina, terraza y parking",
+          "title": "Piso reformado con piscina y vistas al mar en venta en Lloret de Mar",
           "location": "Roca Grossa · Lloret de Mar · Selva · Girona",
           "price": "279.000 €",
           "excerpt": "Piso moderno completamente reformado en Roca Grossa, Lloret de Mar, con piscina, terraza, parking, aire acondicionado y vistas al mar.",
@@ -56,7 +56,7 @@
         },
         "ca": {
           "tag": "Pis",
-          "title": "Pis modern amb piscina, terrassa i plaça d'aparcament",
+          "title": "Pis reformat amb piscina i vistes al mar en venda a Lloret de Mar",
           "location": "Roca Grossa · Lloret de Mar · Selva · Girona",
           "price": "279.000 €",
           "excerpt": "Un pis modern i totalment reformat a Roca Grossa, Lloret de Mar, amb piscina, terrassa, aparcament, aire condicionat i vistes al mar.",
@@ -64,7 +64,7 @@
         },
         "en": {
           "tag": "Apartment",
-          "title": "Modern apartment with a pool, terrace, and parking",
+          "title": "Renovated apartment with pool and sea views for sale in Lloret de Mar",
           "location": "Roca Grossa · Lloret de Mar · Selva · Girona",
           "price": "279.000 €",
           "excerpt": "Modern, fully renovated apartment in Roca Grossa, Lloret de Mar, with a pool, terrace, parking, air conditioning, and ocean views.",
@@ -72,7 +72,7 @@
         },
         "fr": {
           "tag": "Appartement",
-          "title": "Appartement moderne avec piscine, terrasse et parking",
+          "title": "Appartement rénové avec piscine et vue mer à vendre à Lloret de Mar",
           "location": "Roca Grossa · Lloret de Mar · Selva · Girona",
           "price": "279.000 €",
           "excerpt": "Appartement moderne entièrement rénové à Roca Grossa, Lloret de Mar, avec piscine, terrasse, parking, climatisation et vue sur la mer.",
@@ -80,7 +80,7 @@
         },
         "de": {
           "tag": "Wohnung",
-          "title": "Moderne Wohnung mit Pool, Terrasse und Parkplatz",
+          "title": "Renovierte Wohnung mit Pool und Meerblick in Lloret de Mar zu verkaufen",
           "location": "Roca Grossa · Lloret de Mar · Selva · Girona",
           "price": "279.000 €",
           "excerpt": "Moderne, komplett renovierte Wohnung in Roca Grossa, Lloret de Mar, mit Swimmingpool, Terrasse, Parkplatz, Klimaanlage und Meerblick.",
@@ -88,7 +88,7 @@
         },
         "ru": {
           "tag": "Квартира",
-          "title": "Современная квартира с бассейном, террасой и парковкой",
+          "title": "Продается квартира с ремонтом, бассейном и видом на море в Льорет-де-Мар",
           "location": "Roca Grossa · Lloret de Mar · Selva · Girona",
           "price": "279.000 €",
           "excerpt": "Современная, полностью отремонтированная квартира в Рока-Гросса, Льорет-де-Мар, с бассейном, террасой, парковкой, кондиционером и видом на море.",
@@ -113,50 +113,50 @@
       "translations": {
         "es": {
           "tag": "Piso",
-          "title": "Apartamento Listo para Entrar con Terraza",
-          "location": "Lloret De Mar · 17310 · Girona",
+          "title": "Piso de 2 dormitorios con terraza en venta en Lloret de Mar",
+          "location": "Lloret de Mar · Selva · Girona",
           "price": "279.000 €",
-          "excerpt": "Descubre este encantador piso de 70 m² en una vibrante ciudad costera de Girona, que te ofrece la combinación perfecta de confort y comodidad.",
+          "excerpt": "Piso de 70 m² en Lloret de Mar con 2 dormitorios, terraza, ascensor y aire acondicionado. Amueblado y listo para entrar. 279.000 €.",
           "cta": "Ver inmueble"
         },
         "ca": {
           "tag": "Pis",
-          "title": "Pis llest per entrar a viure amb terrassa",
-          "location": "Lloret De Mar · 17310 · Girona",
+          "title": "Pis de 2 habitacions amb terrassa en venda a Lloret de Mar",
+          "location": "Lloret de Mar · Selva · Girona",
           "price": "279.000 €",
-          "excerpt": "Descobreix aquest encantador pis de 70 m² en un animat poble costaner de Girona, que ofereix la combinació perfecta de comoditat i conveniència.",
+          "excerpt": "Pis de 70 m² a Lloret de Mar amb 2 habitacions, terrassa, ascensor i aire condicionat. Moblat i a punt per entrar-hi. 279.000 €.",
           "cta": "Veure immoble"
         },
         "en": {
           "tag": "Apartment",
-          "title": "Move-In Ready Apartment with Terrace",
-          "location": "Lloret De Mar · 17310 · Girona",
+          "title": "2-bedroom apartment with terrace for sale in Lloret de Mar",
+          "location": "Lloret de Mar · Selva · Girona",
           "price": "279.000 €",
-          "excerpt": "Discover this charming 70 m² apartment in a vibrant coastal town in Girona, offering the perfect combination of comfort and convenience.",
+          "excerpt": "70 m² apartment in Lloret de Mar with 2 bedrooms, terrace, lift and air conditioning. Furnished and ready to move into. €279,000.",
           "cta": "View property"
         },
         "fr": {
           "tag": "Appartement",
-          "title": "Appartement prêt à emménager avec terrasse",
-          "location": "Lloret De Mar · 17310 · Girona",
+          "title": "Appartement 2 chambres avec terrasse à vendre à Lloret de Mar",
+          "location": "Lloret de Mar · Selva · Girona",
           "price": "279.000 €",
-          "excerpt": "Découvrez ce charmant appartement de 70 m² situé dans une ville côtière animée de la province de Gérone, qui vous offre l'alliance parfaite entre confort et commodité.",
+          "excerpt": "Appartement de 70 m² à Lloret de Mar : 2 chambres, terrasse, ascenseur et climatisation. Meublé et prêt à habiter. 279 000 €.",
           "cta": "Voir la propriété"
         },
         "de": {
           "tag": "Wohnung",
-          "title": "Bezugsfertige Wohnung mit Terrasse",
-          "location": "Lloret De Mar · 17310 · Girona",
+          "title": "Wohnung mit 2 Schlafzimmern und Terrasse in Lloret de Mar zu verkaufen",
+          "location": "Lloret de Mar · Selva · Girona",
           "price": "279.000 €",
-          "excerpt": "Entdecken Sie diese bezaubernde 70 m² große Wohnung in einer pulsierenden Küstenstadt in der Provinz Girona, die Ihnen die perfekte Kombination aus Komfort und Behaglichkeit bietet.",
+          "excerpt": "70 m² Wohnung in Lloret de Mar mit 2 Schlafzimmern, Terrasse, Aufzug und Klimaanlage. Möbliert und bezugsfertig. 279.000 €.",
           "cta": "Immobilie ansehen"
         },
         "ru": {
           "tag": "Квартира",
-          "title": "Квартира, готовая к заселению, с террасой",
-          "location": "Lloret De Mar · 17310 · Girona",
+          "title": "Продается квартира с 2 спальнями и террасой в Льорет-де-Мар",
+          "location": "Lloret de Mar · Selva · Girona",
           "price": "279.000 €",
-          "excerpt": "Откройте для себя эту очаровательную квартиру площадью 70 м² в оживлённом прибрежном городе Жирона, которая предлагает вам идеальное сочетание комфорта и удобства.",
+          "excerpt": "Квартира 70 м² в Льорет-де-Мар: 2 спальни, терраса, лифт и кондиционер. С мебелью, можно сразу заезжать. 279 000 €.",
           "cta": "Смотреть объект"
         }
       },
@@ -180,7 +180,7 @@
       "translations": {
         "es": {
           "tag": "Casa",
-          "title": "Casa adosada de obra nueva en Torroella de Montgrí",
+          "title": "Casa adosada de obra nueva en venta en Torroella de Montgrí",
           "location": "Torroella de Montgrí · Baix Empordà · Girona",
           "price": "525.000 €",
           "excerpt": "Promoción de obra nueva en una ubicación privilegiada de Torroella de Montgrí, con privacidad, vistas abiertas al Empordanet y posibilidad de personalización.",
@@ -188,7 +188,7 @@
         },
         "ca": {
           "tag": "Casa",
-          "title": "Casa adossada de nova construcció a Torroella de Montgrí",
+          "title": "Casa adossada d'obra nova en venda a Torroella de Montgrí",
           "location": "Torroella de Montgrí · Baix Empordà · Girona",
           "price": "525.000 €",
           "excerpt": "Un projecte de nova construcció en una ubicació privilegiada a Torroella de Montgrí, que ofereix privacitat, vistes panoràmiques sense obstacles de l'Empordanet i l'opció de personalitzar la propietat.",
@@ -196,7 +196,7 @@
         },
         "en": {
           "tag": "House",
-          "title": "Newly built townhouse in Torroella de Montgrí",
+          "title": "New-build townhouse for sale in Torroella de Montgrí",
           "location": "Torroella de Montgrí · Baix Empordà · Girona",
           "price": "525.000 €",
           "excerpt": "New construction development in a prime location in Torroella de Montgrí, offering privacy, unobstructed views of the Empordanet, and the option to customize.",
@@ -204,7 +204,7 @@
         },
         "fr": {
           "tag": "Maison",
-          "title": "Maison mitoyenne neuve à Torroella de Montgrí",
+          "title": "Maison mitoyenne neuve à vendre à Torroella de Montgrí",
           "location": "Torroella de Montgrí · Baix Empordà · Girona",
           "price": "525.000 €",
           "excerpt": "Programme immobilier neuf bénéficiant d’un emplacement privilégié à Torroella de Montgrí, offrant intimité, vue dégagée sur l’Empordanet et possibilité de personnalisation.",
@@ -212,7 +212,7 @@
         },
         "de": {
           "tag": "Haus",
-          "title": "Neubau-Reihenhaus in Torroella de Montgrí",
+          "title": "Neubau-Reihenhaus in Torroella de Montgrí zu verkaufen",
           "location": "Torroella de Montgrí · Baix Empordà · Girona",
           "price": "525.000 €",
           "excerpt": "Neubauprojekt in privilegierter Lage in Torroella de Montgrí, mit Privatsphäre, freiem Blick auf das Empordanet und der Möglichkeit zur individuellen Gestaltung.",
@@ -220,7 +220,7 @@
         },
         "ru": {
           "tag": "Дом",
-          "title": "Новый таунхаус в Торроэлья-де-Монгри",
+          "title": "Продается новый таунхаус в Торроэлья-де-Монгри",
           "location": "Torroella de Montgrí · Baix Empordà · Girona",
           "price": "525.000 €",
           "excerpt": "Предложение по новостройке в престижном районе Торроэлья-де-Монгри, отличающееся уединением, панорамным видом на Эмпорданет и возможностью индивидуальной планировки.",
@@ -248,7 +248,7 @@
       "translations": {
         "es": {
           "tag": "Villa",
-          "title": "Villa de obra nueva en Mas Moreu, Torroella de Montgrí",
+          "title": "Villa de obra nueva con vistas al mar en venta en Torroella de Montgrí",
           "location": "Mas Moreu · Torroella de Montgrí · Girona",
           "price": "640.000 €",
           "excerpt": "Villa contemporánea de obra nueva en Mas Moreu, con vistas al mar y al Castillo del Montgrí, alta eficiencia hídrica y acabados de lujo personalizables.",
@@ -256,7 +256,7 @@
         },
         "ca": {
           "tag": "Vil·la",
-          "title": "Vila de nova construcció a Mas Moreu, Torroella de Montgrí",
+          "title": "Vila d'obra nova amb vistes al mar en venda a Torroella de Montgrí",
           "location": "Mas Moreu · Torroella de Montgrí · Girona",
           "price": "640.000 €",
           "excerpt": "Una vila contemporània de nova construcció a Mas Moreu, amb vistes al mar i al castell de Montgrí, alta eficiència hídrica i acabats de luxe personalitzables.",
@@ -264,7 +264,7 @@
         },
         "en": {
           "tag": "Villa",
-          "title": "Newly built villa in Mas Moreu, Torroella de Montgrí",
+          "title": "New-build villa with sea views for sale in Torroella de Montgrí",
           "location": "Mas Moreu · Torroella de Montgrí · Girona",
           "price": "640.000 €",
           "excerpt": "Contemporary new-construction villa in Mas Moreu, with views of the sea and Montgrí Castle, high water efficiency, and customizable luxury finishes.",
@@ -272,7 +272,7 @@
         },
         "fr": {
           "tag": "Villa",
-          "title": "Villa neuve à Mas Moreu, Torroella de Montgrí",
+          "title": "Villa neuve avec vue mer à vendre à Torroella de Montgrí",
           "location": "Mas Moreu · Torroella de Montgrí · Girona",
           "price": "640.000 €",
           "excerpt": "Villa contemporaine neuve située à Mas Moreu, offrant une vue sur la mer et le château du Montgrí, dotée d’un système de gestion de l’eau à haute efficacité et de finitions de luxe personnalisables.",
@@ -280,7 +280,7 @@
         },
         "de": {
           "tag": "Villa",
-          "title": "Neubauvilla in Mas Moreu, Torroella de Montgrí",
+          "title": "Neubauvilla mit Meerblick in Torroella de Montgrí zu verkaufen",
           "location": "Mas Moreu · Torroella de Montgrí · Girona",
           "price": "640.000 €",
           "excerpt": "Moderne Neubauvilla in Mas Moreu mit Blick auf das Meer und die Burg von Montgrí, hoher Wassereffizienz und individuell anpassbaren Luxusausstattungen.",
@@ -288,7 +288,7 @@
         },
         "ru": {
           "tag": "Вилла",
-          "title": "Новостройка в Мас-Мореу, Торроэлья-де-Монгри",
+          "title": "Продается новая вилла с видом на море в Торроэлья-де-Монгри",
           "location": "Mas Moreu · Torroella de Montgrí · Girona",
           "price": "640.000 €",
           "excerpt": "Современная вилла нового строительства в Мас-Мореу с видом на море и замок Монгри, отличающаяся высокой эффективностью водопользования и роскошной отделкой, которую можно адаптировать под индивидуальные предпочтения.",
@@ -316,7 +316,7 @@
       "translations": {
         "es": {
           "tag": "Casa",
-          "title": "Casa esquinera en Puigmal, Castelló d'Empúries",
+          "title": "Casa esquinera con garaje en venta en Castelló d'Empúries",
           "location": "Puigmal - Mas Nou · Castelló d'Empúries · Alt Empordà · Girona",
           "price": "240.000 €",
           "excerpt": "Casa esquinera en el sector Puigmal-Mas Nou, con garaje privado, terraza, barbacoa, zona ajardinada y buena orientación.",
@@ -324,7 +324,7 @@
         },
         "ca": {
           "tag": "Casa",
-          "title": "Casa cantonera a Puigmal, Castelló d'Empúries",
+          "title": "Casa cantonera amb garatge en venda a Castelló d'Empúries",
           "location": "Puigmal - Mas Nou · Castelló d'Empúries · Alt Empordà · Girona",
           "price": "240.000 €",
           "excerpt": "Una casa cantonera a la zona de Puigmal-Mas Nou, amb garatge privat, terrassa, barbacoa, jardí i bona orientació.",
@@ -332,7 +332,7 @@
         },
         "en": {
           "tag": "House",
-          "title": "Corner house in Puigmal, Castelló d'Empúries",
+          "title": "Corner house with garage for sale in Castelló d'Empúries",
           "location": "Puigmal - Mas Nou · Castelló d'Empúries · Alt Empordà · Girona",
           "price": "240.000 €",
           "excerpt": "Corner house in the Puigmal-Mas Nou neighborhood, with a private garage, terrace, barbecue, landscaped area, and good exposure.",
@@ -340,7 +340,7 @@
         },
         "fr": {
           "tag": "Maison",
-          "title": "Maison d'angle à Puigmal, Castelló d'Empúries",
+          "title": "Maison d'angle avec garage à vendre à Castelló d'Empúries",
           "location": "Puigmal - Mas Nou · Castelló d'Empúries · Alt Empordà · Girona",
           "price": "240.000 €",
           "excerpt": "Maison d'angle située dans le quartier de Puigmal-Mas Nou, avec garage privé, terrasse, barbecue, espace vert et bonne exposition.",
@@ -348,7 +348,7 @@
         },
         "de": {
           "tag": "Haus",
-          "title": "Eckhaus in Puigmal, Castelló d'Empúries",
+          "title": "Eckhaus mit Garage in Castelló d'Empúries zu verkaufen",
           "location": "Puigmal - Mas Nou · Castelló d'Empúries · Alt Empordà · Girona",
           "price": "240.000 €",
           "excerpt": "Eckhaus im Stadtteil Puigmal-Mas Nou, mit eigener Garage, Terrasse, Grillplatz, Gartenbereich und guter Ausrichtung.",
@@ -356,7 +356,7 @@
         },
         "ru": {
           "tag": "Дом",
-          "title": "Угловой дом в Пуигмале, Кастельо-д'Эмпуриес",
+          "title": "Продается угловой дом с гаражом в Кастельо-д'Эмпуриес",
           "location": "Puigmal - Mas Nou · Castelló d'Empúries · Alt Empordà · Girona",
           "price": "240.000 €",
           "excerpt": "Угловой дом в районе Пуигмаль-Мас-Ноу с частным гаражом, террасой, площадкой для барбекю, благоустроенным садом и удачной ориентацией.",
@@ -384,50 +384,50 @@
       "translations": {
         "es": {
           "tag": "Villa",
-          "title": "Nuevo Oasis en una codiciada urbanización cerca de Platja d'Aro, en el corazón de la preciosa Costa Brava.",
-          "location": "Castell Daro, Platja Daro I Sagaró · 17249 · Girona",
+          "title": "Villa de obra nueva por terminar en venta cerca de Platja d'Aro",
+          "location": "Castell-Platja d'Aro · Baix Empordà · Girona",
           "price": "460.000 €",
-          "excerpt": "Descubre esta magnífica villa moderna de obra nueva en una codiciada urbanización cerca de Platja d'Aro , en el corazón de la preciosa Costa Brava.",
+          "excerpt": "Villa moderna de obra nueva pendiente de terminar, con 200 m² construidos y parcela de 1.280 m² en una urbanización cerca de Platja d'Aro. 460.000 €.",
           "cta": "Ver inmueble"
         },
         "ca": {
           "tag": "Vil·la",
-          "title": "Un nou oasi en un desenvolupament residencial molt sol·licitat a prop de Platja d'Aro, al cor de la bonica Costa Brava.",
-          "location": "Castell Daro, Platja Daro I Sagaró · 17249 · Girona",
+          "title": "Vila d'obra nova per acabar en venda a prop de Platja d'Aro",
+          "location": "Castell-Platja d'Aro · Baix Empordà · Girona",
           "price": "460.000 €",
-          "excerpt": "Descobriu aquesta magnífica vila moderna i de nova construcció en un recinte residencial molt sol·licitat a prop de Platja d'Aro, al cor de la bonica Costa Brava.",
+          "excerpt": "Vila moderna d'obra nova pendent d'acabar, amb 200 m² construïts i parcel·la de 1.280 m² en una urbanització a prop de Platja d'Aro. 460.000 €.",
           "cta": "Veure immoble"
         },
         "en": {
           "tag": "Villa",
-          "title": "A New Oasis in a Sought-After Community Near Platja d'Aro, in the Heart of the Beautiful Costa Brava.",
-          "location": "Castell Daro, Platja Daro I Sagaró · 17249 · Girona",
+          "title": "Unfinished new-build villa for sale near Platja d'Aro",
+          "location": "Castell-Platja d'Aro · Baix Empordà · Girona",
           "price": "460.000 €",
-          "excerpt": "Discover this magnificent, newly built modern villa in a sought-after residential community near Platja d'Aro, in the heart of the beautiful Costa Brava.",
+          "excerpt": "Modern new-build villa still to be finished: 200 m² built on a 1,280 m² plot in a residential estate near Platja d'Aro. €460,000.",
           "cta": "View property"
         },
         "fr": {
           "tag": "Villa",
-          "title": "Un nouvel oasis dans un lotissement très prisé près de Platja d'Aro, au cœur de la magnifique Costa Brava.",
-          "location": "Castell Daro, Platja Daro I Sagaró · 17249 · Girona",
+          "title": "Villa neuve à terminer à vendre près de Platja d'Aro",
+          "location": "Castell-Platja d'Aro · Baix Empordà · Girona",
           "price": "460.000 €",
-          "excerpt": "Découvrez cette magnifique villa moderne neuve située dans un lotissement très prisé près de Platja d'Aro, au cœur de la magnifique Costa Brava.",
+          "excerpt": "Villa moderne neuve à terminer : 200 m² construits sur un terrain de 1 280 m², dans un lotissement près de Platja d'Aro. 460 000 €.",
           "cta": "Voir la propriété"
         },
         "de": {
           "tag": "Villa",
-          "title": "Eine neue Oase in einer begehrten Wohnanlage in der Nähe von Platja d’Aro, im Herzen der wunderschönen Costa Brava.",
-          "location": "Castell Daro, Platja Daro I Sagaró · 17249 · Girona",
+          "title": "Unfertige Neubauvilla bei Platja d'Aro zu verkaufen",
+          "location": "Castell-Platja d'Aro · Baix Empordà · Girona",
           "price": "460.000 €",
-          "excerpt": "Entdecken Sie diese herrliche, moderne Neubauvilla in einer begehrten Wohnanlage in der Nähe von Platja d’Aro, im Herzen der wunderschönen Costa Brava.",
+          "excerpt": "Moderne, noch nicht fertiggestellte Neubauvilla: 200 m² Wohnfläche auf 1.280 m² Grundstück in einer Siedlung bei Platja d'Aro. 460.000 €.",
           "cta": "Immobilie ansehen"
         },
         "ru": {
           "tag": "Вилла",
-          "title": "Новый «Оазис» в престижном жилом комплексе недалеко от Платжа-д'Аро, в самом сердце прекрасной Коста-Бравы.",
-          "location": "Castell Daro, Platja Daro I Sagaró · 17249 · Girona",
+          "title": "Продается недостроенная вилла рядом с Плайя-д'Аро",
+          "location": "Castell-Platja d'Aro · Baix Empordà · Girona",
           "price": "460.000 €",
-          "excerpt": "Откройте для себя эту великолепную современную виллу, построенную по индивидуальному проекту, в престижном жилом комплексе недалеко от Плайя-д'Аро, в самом сердце прекрасной Коста-Бравы.",
+          "excerpt": "Современная недостроенная вилла: 200 м² на участке 1280 м² в жилом поселке рядом с Плайя-д'Аро. 460 000 €.",
           "cta": "Смотреть объект"
         }
       },
@@ -450,50 +450,50 @@
       "translations": {
         "es": {
           "tag": "Villa",
-          "title": "Encantadora villa con jardín de 5 dormitorios",
-          "location": "Castell-Platja D'aro I S'agaro · 17249 · Girona",
+          "title": "Villa reformada de 5 dormitorios con jardín en venta en Platja d'Aro",
+          "location": "Castell-Platja d'Aro · Baix Empordà · Girona",
           "price": "1.200.000 €",
-          "excerpt": "Se trata de una casa de dos plantas completamente reformada en 2016 con materiales de primera calidad, ideal para quienes buscan el confort de una casa moderna dentro de un entorno de descanso.",
+          "excerpt": "Casa de dos plantas reformada en 2016, con 5 dormitorios, 295 m², jardín privado con frutales y barbacoa, en Castell-Platja d'Aro. 1.200.000 €.",
           "cta": "Ver inmueble"
         },
         "ca": {
           "tag": "Vil·la",
-          "title": "Encantadora vila de 5 dormitoris amb jardí",
-          "location": "Castell-Platja D'aro I S'agaro · 17249 · Girona",
+          "title": "Vila reformada de 5 habitacions amb jardí en venda a Platja d'Aro",
+          "location": "Castell-Platja d'Aro · Baix Empordà · Girona",
           "price": "1.200.000 €",
-          "excerpt": "Es tracta d'una casa de dues plantes que es va reformar completament el 2016 amb materials de primera qualitat, ideal per a aquells que busquen la comoditat d'un habitatge modern en un entorn tranquil.",
+          "excerpt": "Casa de dues plantes reformada el 2016, amb 5 habitacions, 295 m², jardí privat amb fruiters i barbacoa, a Castell-Platja d'Aro. 1.200.000 €.",
           "cta": "Veure immoble"
         },
         "en": {
           "tag": "Villa",
-          "title": "Charming 5-bedroom villa with a garden",
-          "location": "Castell-Platja D'aro I S'agaro · 17249 · Girona",
+          "title": "Renovated 5-bedroom villa with garden for sale in Platja d'Aro",
+          "location": "Castell-Platja d'Aro · Baix Empordà · Girona",
           "price": "1.200.000 €",
-          "excerpt": "This is a two-story home that was completely renovated in 2016 using top-quality materials, ideal for those seeking the comfort of a modern home in a relaxing setting.",
+          "excerpt": "Two-storey house renovated in 2016: 5 bedrooms, 295 m², private garden with fruit trees and barbecue in Castell-Platja d'Aro. €1,200,000.",
           "cta": "View property"
         },
         "fr": {
           "tag": "Villa",
-          "title": "Charmante villa avec jardin, comprenant 5 chambres",
-          "location": "Castell-Platja D'aro I S'agaro · 17249 · Girona",
+          "title": "Villa rénovée de 5 chambres avec jardin à vendre à Platja d'Aro",
+          "location": "Castell-Platja d'Aro · Baix Empordà · Girona",
           "price": "1.200.000 €",
-          "excerpt": "Il s'agit d'une maison à deux étages entièrement rénovée en 2016 avec des matériaux de première qualité, idéale pour ceux qui recherchent le confort d'une maison moderne dans un cadre propice à la détente.",
+          "excerpt": "Maison de deux niveaux rénovée en 2016 : 5 chambres, 295 m², jardin privé avec arbres fruitiers et barbecue, à Castell-Platja d'Aro. 1 200 000 €.",
           "cta": "Voir la propriété"
         },
         "de": {
           "tag": "Villa",
-          "title": "Bezaubernde Villa mit Garten und 5 Schlafzimmern",
-          "location": "Castell-Platja D'aro I S'agaro · 17249 · Girona",
+          "title": "Renovierte Villa mit 5 Schlafzimmern und Garten in Platja d'Aro zu verkaufen",
+          "location": "Castell-Platja d'Aro · Baix Empordà · Girona",
           "price": "1.200.000 €",
-          "excerpt": "Es handelt sich um ein zweistöckiges Haus, das 2016 mit hochwertigen Materialien komplett renoviert wurde und sich ideal für diejenigen eignet, die den Komfort eines modernen Hauses in einer erholsamen Umgebung suchen.",
+          "excerpt": "2016 renoviertes zweistöckiges Haus: 5 Schlafzimmer, 295 m², privater Garten mit Obstbäumen und Grillplatz in Castell-Platja d'Aro. 1.200.000 €.",
           "cta": "Immobilie ansehen"
         },
         "ru": {
           "tag": "Вилла",
-          "title": "Очаровательная вилла с садом и 5 спальнями",
-          "location": "Castell-Platja D'aro I S'agaro · 17249 · Girona",
+          "title": "Продается вилла с ремонтом, 5 спальнями и садом в Плайя-д'Аро",
+          "location": "Castell-Platja d'Aro · Baix Empordà · Girona",
           "price": "1.200.000 €",
-          "excerpt": "Речь идет о двухэтажном доме, полностью отремонтированном в 2016 году с использованием материалов высшего качества, который идеально подходит для тех, кто ищет комфорт современного дома в спокойной обстановке.",
+          "excerpt": "Двухэтажный дом с ремонтом 2016 года: 5 спален, 295 м², сад с фруктовыми деревьями и барбекю в Кастель-Плайя-д'Аро. 1 200 000 €.",
           "cta": "Смотреть объект"
         }
       },
@@ -516,50 +516,50 @@
       "translations": {
         "es": {
           "tag": "Casa",
-          "title": "Exclusiva Casa Independiente con Amplio Jardín",
-          "location": "Castell-Platja D'aro I S'agaro · 17249 · Girona",
+          "title": "Casa independiente de 8 dormitorios con jardín en venta en Platja d'Aro",
+          "location": "Castell-Platja d'Aro · Baix Empordà · Girona",
           "price": "1.500.000 €",
-          "excerpt": "Tu Sueño Mediterráneo en la Costa Brava Como tu experto inmobiliario de confianza, estoy encantado de presentarte esta magnífica casa independiente , ubicada idealmente en la cotizada zona de Playa de Aro , en la impresi...",
+          "excerpt": "Casa independiente de 346 m² con 8 dormitorios, jardín maduro y amplias terrazas en una parcela de 929 m² en Platja d'Aro. 1.500.000 €.",
           "cta": "Ver inmueble"
         },
         "ca": {
           "tag": "Casa",
-          "title": "Casa adossada exclusiva amb jardí espaiós",
-          "location": "Castell-Platja D'aro I S'agaro · 17249 · Girona",
+          "title": "Casa independent de 8 habitacions amb jardí en venda a Platja d'Aro",
+          "location": "Castell-Platja d'Aro · Baix Empordà · Girona",
           "price": "1.500.000 €",
-          "excerpt": "El teu somni mediterrani a la Costa Brava Com a expert immobiliari de confiança, em complau presentar aquesta magnífica casa independent, idealment situada a la zona molt cotitzada de Platja d'Aro, en l'impressionant...",
+          "excerpt": "Casa independent de 346 m² amb 8 habitacions, jardí madur i àmplies terrasses en una parcel·la de 929 m² a Platja d'Aro. 1.500.000 €.",
           "cta": "Veure immoble"
         },
         "en": {
           "tag": "House",
-          "title": "Exclusive Detached House with Spacious Garden",
-          "location": "Castell-Platja D'aro I S'agaro · 17249 · Girona",
+          "title": "8-bedroom detached house with garden for sale in Platja d'Aro",
+          "location": "Castell-Platja d'Aro · Baix Empordà · Girona",
           "price": "1.500.000 €",
-          "excerpt": "Your Mediterranean Dream on the Costa Brava As your trusted real estate expert, I am delighted to present this magnificent single-family home, ideally located in the sought-after area of Playa de Aro, in the impressive...",
+          "excerpt": "346 m² detached house with 8 bedrooms, mature garden and large terraces on a 929 m² plot in Platja d'Aro. €1,500,000.",
           "cta": "View property"
         },
         "fr": {
           "tag": "Maison",
-          "title": "Maison individuelle exclusive avec grand jardin",
-          "location": "Castell-Platja D'aro I S'agaro · 17249 · Girona",
+          "title": "Maison individuelle de 8 chambres avec jardin à vendre à Platja d'Aro",
+          "location": "Castell-Platja d'Aro · Baix Empordà · Girona",
           "price": "1.500.000 €",
-          "excerpt": "Votre rêve méditerranéen sur la Costa Brava. En tant qu’expert immobilier de confiance, je suis ravi de vous présenter cette magnifique maison individuelle, idéalement située dans le quartier très prisé de Playa de Aro, dans le cadre impressionnant...",
+          "excerpt": "Maison individuelle de 346 m² avec 8 chambres, jardin arboré et grandes terrasses sur un terrain de 929 m² à Platja d'Aro. 1 500 000 €.",
           "cta": "Voir la propriété"
         },
         "de": {
           "tag": "Haus",
-          "title": "Exklusives Einfamilienhaus mit großzügigem Garten",
-          "location": "Castell-Platja D'aro I S'agaro · 17249 · Girona",
+          "title": "Freistehendes Haus mit 8 Schlafzimmern und Garten in Platja d'Aro zu verkaufen",
+          "location": "Castell-Platja d'Aro · Baix Empordà · Girona",
           "price": "1.500.000 €",
-          "excerpt": "Ihr mediterraner Traum an der Costa Brava Als Ihr vertrauenswürdiger Immobilienexperte freue ich mich, Ihnen dieses herrliche Einfamilienhaus vorstellen zu dürfen, das ideal in der begehrten Gegend von Playa de Aro gelegen ist, in der beeindruckenden...",
+          "excerpt": "Freistehendes Haus mit 346 m², 8 Schlafzimmern, eingewachsenem Garten und großen Terrassen auf 929 m² Grundstück in Platja d'Aro. 1.500.000 €.",
           "cta": "Immobilie ansehen"
         },
         "ru": {
           "tag": "Дом",
-          "title": "Эксклюзивный отдельно стоящий дом с просторным садом",
-          "location": "Castell-Platja D'aro I S'agaro · 17249 · Girona",
+          "title": "Продается дом с 8 спальнями и садом в Плайя-д'Аро",
+          "location": "Castell-Platja d'Aro · Baix Empordà · Girona",
           "price": "1.500.000 €",
-          "excerpt": "Ваша средиземноморская мечта на побережье Коста-Брава. Как ваш надежный эксперт по недвижимости, я с удовольствием представляю вам этот великолепный отдельно стоящий дом, идеально расположенный в престижном районе Плайя-де-Аро, в впечатляющем...",
+          "excerpt": "Отдельный дом 346 м² с 8 спальнями, ухоженным садом и просторными террасами на участке 929 м² в Плайя-д'Аро. 1 500 000 €.",
           "cta": "Смотреть объект"
         }
       },
@@ -583,50 +583,50 @@
       "translations": {
         "es": {
           "tag": "Casa",
-          "title": "Una Casa de Sueño en la Costa Brava: Modernidad y Confort en San Antonio de Calonge, Mas Vilar, en Torre Valentina",
-          "location": "Calonge I Sant Antoni · 17252 · Girona",
+          "title": "Casa con piscina en venta en Torre Valentina, Calonge",
+          "location": "Torre Valentina · Calonge i Sant Antoni · Baix Empordà · Girona",
           "price": "895.000 €",
-          "excerpt": "Una Casa de Sueño en la Costa Brava: Modernidad y Confort en Calonge y Sant Antoni Te presento una oportunidad excepcional en la deseada localidad de San Antonio de Calonge , concretamente en la tranquila zona de Mas Vil...",
+          "excerpt": "Casa independiente de 2007 en Mas Vilar, Torre Valentina (Calonge): 304 m², 4 dormitorios, piscina y jardín en parcela de 508 m². 895.000 €.",
           "cta": "Ver inmueble"
         },
         "ca": {
           "tag": "Casa",
-          "title": "Una casa de somni a la Costa Brava: modernitat i confort a San Antonio de Calonge, Mas Vilar, a Torre Valentina",
-          "location": "Calonge I Sant Antoni · 17252 · Girona",
+          "title": "Casa amb piscina en venda a Torre Valentina, Calonge",
+          "location": "Torre Valentina · Calonge i Sant Antoni · Baix Empordà · Girona",
           "price": "895.000 €",
-          "excerpt": "Una casa de somni a la Costa Brava: modernitat i confort a Calonge i Sant Antoni. Em complau presentar una oportunitat excepcional al molt cobejat municipi de Sant Antoni de Calonge, concretament a la tranquil·la zona de Mas Vil...",
+          "excerpt": "Casa independent del 2007 a Mas Vilar, Torre Valentina (Calonge): 304 m², 4 habitacions, piscina i jardí en parcel·la de 508 m². 895.000 €.",
           "cta": "Veure immoble"
         },
         "en": {
           "tag": "House",
-          "title": "A Dream Home on the Costa Brava: Modernity and Comfort in San Antonio de Calonge, Mas Vilar, in Torre Valentina",
-          "location": "Calonge I Sant Antoni · 17252 · Girona",
+          "title": "House with pool for sale in Torre Valentina, Calonge",
+          "location": "Torre Valentina · Calonge i Sant Antoni · Baix Empordà · Girona",
           "price": "895.000 €",
-          "excerpt": "A Dream Home on the Costa Brava: Modernity and Comfort in Calonge and Sant Antoni I’d like to present you with an exceptional opportunity in the sought-after town of Sant Antoni de Calonge, specifically in the quiet neighborhood of Mas Vil...",
+          "excerpt": "Detached house built in 2007 in Mas Vilar, Torre Valentina (Calonge): 304 m², 4 bedrooms, pool and garden on a 508 m² plot. €895,000.",
           "cta": "View property"
         },
         "fr": {
           "tag": "Maison",
-          "title": "Une maison de rêve sur la Costa Brava : modernité et confort à San Antonio de Calonge, Mas Vilar, à Torre Valentina",
-          "location": "Calonge I Sant Antoni · 17252 · Girona",
+          "title": "Maison avec piscine à vendre à Torre Valentina, Calonge",
+          "location": "Torre Valentina · Calonge i Sant Antoni · Baix Empordà · Girona",
           "price": "895.000 €",
-          "excerpt": "Une maison de rêve sur la Costa Brava : modernité et confort à Calonge et Sant Antoni. Je vous présente une opportunité exceptionnelle dans la localité très prisée de Sant Antoni de Calonge, plus précisément dans le quartier paisible de Mas Vil...",
+          "excerpt": "Maison individuelle de 2007 à Mas Vilar, Torre Valentina (Calonge) : 304 m², 4 chambres, piscine et jardin sur 508 m² de terrain. 895 000 €.",
           "cta": "Voir la propriété"
         },
         "de": {
           "tag": "Haus",
-          "title": "Ein Traumhaus an der Costa Brava: Modernität und Komfort in San Antonio de Calonge, Mas Vilar, in Torre Valentina",
-          "location": "Calonge I Sant Antoni · 17252 · Girona",
+          "title": "Haus mit Pool in Torre Valentina, Calonge zu verkaufen",
+          "location": "Torre Valentina · Calonge i Sant Antoni · Baix Empordà · Girona",
           "price": "895.000 €",
-          "excerpt": "Ein Traumhaus an der Costa Brava: Modernität und Komfort in Calonge und Sant Antoni Ich präsentiere Ihnen eine außergewöhnliche Gelegenheit in der begehrten Ortschaft San Antonio de Calonge, genauer gesagt in der ruhigen Gegend von Mas Vil...",
+          "excerpt": "Freistehendes Haus (Baujahr 2007) in Mas Vilar, Torre Valentina (Calonge): 304 m², 4 Schlafzimmer, Pool und Garten auf 508 m². 895.000 €.",
           "cta": "Immobilie ansehen"
         },
         "ru": {
           "tag": "Дом",
-          "title": "Дом вашей мечты на побережье Коста-Брава: современность и комфорт в Сан-Антонио-де-Калонге, Мас-Вилар, в Торре-Валентина",
-          "location": "Calonge I Sant Antoni · 17252 · Girona",
+          "title": "Продается дом с бассейном в Торре-Валентина, Калонже",
+          "location": "Torre Valentina · Calonge i Sant Antoni · Baix Empordà · Girona",
           "price": "895.000 €",
-          "excerpt": "Дом вашей мечты на побережье Коста-Брава: современность и комфорт в Калонге и Сан-Антонио. Предлагаю вашему вниманию исключительную возможность в популярном курортном городке Сан-Антонио-де-Калонге, а именно в тихом районе Мас-Виль...",
+          "excerpt": "Отдельный дом 2007 года в Мас-Вилар, Торре-Валентина (Калонже): 304 м², 4 спальни, бассейн и сад на участке 508 м². 895 000 €.",
           "cta": "Смотреть объект"
         }
       },
@@ -649,50 +649,50 @@
       "translations": {
         "es": {
           "tag": "Inmueble",
-          "title": "Oportunidad Estratégica para Inversores: Nuda propiedad de Obra Nueva en el Alt Empordà",
-          "location": "L'armentera · 17472 · Girona",
+          "title": "Nuda propiedad en venta: casa de obra nueva con piscina en L'Armentera",
+          "location": "L'Armentera · Alt Empordà · Girona",
           "price": "260.000 €",
-          "excerpt": "Presentamos esta espectacular propiedad de diseño contemporáneo situada en L'Armentera , un municipio que combina la serenidad del Empordà con una ubicación logística inmejorable.",
+          "excerpt": "Nuda propiedad de una casa de obra nueva (2020) de 242 m² con piscina y parcela de 466 m² en L'Armentera, Alt Empordà. 260.000 €.",
           "cta": "Ver inmueble"
         },
         "ca": {
           "tag": "Immoble",
-          "title": "Oportunitat estratègica per a inversors: propietat en nuda propietat d'un immoble de nova construcció a l'Alt Empordà",
-          "location": "L'armentera · 17472 · Girona",
+          "title": "Nua propietat en venda: casa d'obra nova amb piscina a l'Armentera",
+          "location": "L'Armentera · Alt Empordà · Girona",
           "price": "260.000 €",
-          "excerpt": "Ens complau presentar aquesta espectacular propietat d'estil contemporani situada a L'Armentera, un poble que combina la tranquil·litat de l'Empordà amb una ubicació inigualable.",
+          "excerpt": "Nua propietat d'una casa d'obra nova (2020) de 242 m² amb piscina i parcel·la de 466 m² a l'Armentera, Alt Empordà. 260.000 €.",
           "cta": "Veure immoble"
         },
         "en": {
           "tag": "Property",
-          "title": "Strategic Opportunity for Investors: Bare Ownership of a New Construction Property in the Alt Empordà",
-          "location": "L'armentera · 17472 · Girona",
+          "title": "Bare ownership for sale: new-build house with pool in L'Armentera",
+          "location": "L'Armentera · Alt Empordà · Girona",
           "price": "260.000 €",
-          "excerpt": "We are pleased to present this spectacular contemporary-style property located in L'Armentera, a town that combines the serenity of the Empordà region with an unbeatable location.",
+          "excerpt": "Bare ownership of a 242 m² new-build house (2020) with pool on a 466 m² plot in L'Armentera, Alt Empordà. €260,000.",
           "cta": "View property"
         },
         "fr": {
           "tag": "Bien immobilier",
-          "title": "Opportunité stratégique pour les investisseurs : propriété nue d’un bien neuf dans l’Alt Empordà",
-          "location": "L'armentera · 17472 · Girona",
+          "title": "Nue-propriété à vendre : maison neuve avec piscine à L'Armentera",
+          "location": "L'Armentera · Alt Empordà · Girona",
           "price": "260.000 €",
-          "excerpt": "Nous vous présentons cette spectaculaire propriété au design contemporain située à L'Armentera, une commune qui allie la sérénité de l'Empordà à un emplacement stratégique imbattable.",
+          "excerpt": "Nue-propriété d'une maison neuve (2020) de 242 m² avec piscine sur un terrain de 466 m² à L'Armentera, Alt Empordà. 260 000 €.",
           "cta": "Voir la propriété"
         },
         "de": {
           "tag": "Immobilie",
-          "title": "Strategische Investitionschance: Eigentumsanteil an einem Neubau im Alt Empordà",
-          "location": "L'armentera · 17472 · Girona",
+          "title": "Eigentum ohne Nießbrauch: Neubauhaus mit Pool in L'Armentera",
+          "location": "L'Armentera · Alt Empordà · Girona",
           "price": "260.000 €",
-          "excerpt": "Wir präsentieren Ihnen diese spektakuläre Immobilie in zeitgenössischem Design in L’Armentera, einer Gemeinde, die die Ruhe des Empordà mit einer unübertrefflichen Lage verbindet.",
+          "excerpt": "Eigentum ohne Nießbrauch an einem Neubauhaus (2020) mit 242 m², Pool und 466 m² Grundstück in L'Armentera, Alt Empordà. 260.000 €.",
           "cta": "Immobilie ansehen"
         },
         "ru": {
           "tag": "Недвижимость",
-          "title": "Стратегическая возможность для инвесторов: право собственности на новостройку в регионе Альт-Эмпорда",
-          "location": "L'armentera · 17472 · Girona",
+          "title": "Продается голая собственность: новый дом с бассейном в Л'Арментере",
+          "location": "L'Armentera · Alt Empordà · Girona",
           "price": "260.000 €",
-          "excerpt": "Представляем вам эту впечатляющую недвижимость в современном стиле, расположенную в Л’Арментера — муниципалитете, который сочетает в себе спокойствие региона Эмпорда с непревзойденным транспортным расположением.",
+          "excerpt": "Голая собственность на новый дом 2020 года площадью 242 м² с бассейном и участком 466 м² в Л'Арментере, Альт-Эмпорда. 260 000 €.",
           "cta": "Смотреть объект"
         }
       },
@@ -718,7 +718,7 @@
       "translations": {
         "es": {
           "tag": "Casa",
-          "title": "Casa soleada al canal con piscina en Empuriabrava",
+          "title": "Casa en el canal con piscina en venta en Empuriabrava",
           "location": "Empuriabrava · Castelló d'Empúries · Alt Empordà · Girona",
           "price": "1.085.000 €",
           "excerpt": "Casa independiente en primera línea de canal en Empuriabrava, reformada y lista para entrar a vivir, con piscina privada, terrazas exteriores, 4 dormitorios y 3 baños.",
@@ -726,7 +726,7 @@
         },
         "ca": {
           "tag": "Casa",
-          "title": "Casa assolellada al costat del canal amb piscina a Empuriabrava",
+          "title": "Casa al canal amb piscina en venda a Empuriabrava",
           "location": "Empuriabrava · Castelló d'Empúries · Alt Empordà · Girona",
           "price": "1.085.000 €",
           "excerpt": "Casa adossada davant del canal a Empuriabrava, reformada i llesta per entrar-hi a viure, amb piscina privada, terrasses exteriors, 4 dormitoris i 3 banys.",
@@ -734,7 +734,7 @@
         },
         "en": {
           "tag": "House",
-          "title": "Sunny canal-side home with a pool in Empuriabrava",
+          "title": "Canal-front house with pool for sale in Empuriabrava",
           "location": "Empuriabrava · Castelló d'Empúries · Alt Empordà · Girona",
           "price": "1.085.000 €",
           "excerpt": "Detached house on the canalfront in Empuriabrava, renovated and ready to move in, with a private pool, outdoor terraces, 4 bedrooms, and 3 bathrooms.",
@@ -742,7 +742,7 @@
         },
         "fr": {
           "tag": "Maison",
-          "title": "Maison ensoleillée au bord du canal avec piscine à Empuriabrava",
+          "title": "Maison sur canal avec piscine à vendre à Empuriabrava",
           "location": "Empuriabrava · Castelló d'Empúries · Alt Empordà · Girona",
           "price": "1.085.000 €",
           "excerpt": "Maison individuelle en bordure de canal à Empuriabrava, rénovée et prête à emménager, avec piscine privée, terrasses extérieures, 4 chambres et 3 salles de bains.",
@@ -750,7 +750,7 @@
         },
         "de": {
           "tag": "Haus",
-          "title": "Sonniges Haus am Kanal mit Pool in Empuriabrava",
+          "title": "Haus am Kanal mit Pool in Empuriabrava zu verkaufen",
           "location": "Empuriabrava · Castelló d'Empúries · Alt Empordà · Girona",
           "price": "1.085.000 €",
           "excerpt": "Freistehendes Haus in erster Kanalreihe in Empuriabrava, renoviert und bezugsfertig, mit privatem Pool, Außenterrassen, 4 Schlafzimmern und 3 Badezimmern.",
@@ -758,7 +758,7 @@
         },
         "ru": {
           "tag": "Дом",
-          "title": "Солнечный дом с видом на канал и бассейном в Эмпуриабраве",
+          "title": "Продается дом на канале с бассейном в Эмпуриабраве",
           "location": "Empuriabrava · Castelló d'Empúries · Alt Empordà · Girona",
           "price": "1.085.000 €",
           "excerpt": "Отдельно стоящий дом на первой линии канала в Эмпуриабраве, отремонтированный и готовый к заселению, с частным бассейном, открытыми террасами, 4 спальнями и 3 ванными комнатами.",
@@ -791,7 +791,7 @@
       "translations": {
         "es": {
           "tag": "Villa",
-          "title": "Villa zen con piscina, spa y vistas al mar en Lloret de Mar",
+          "title": "Villa con piscina, sauna y vistas al mar en venta en Lloret de Mar",
           "location": "Lloret de Mar · Selva · Girona",
           "price": "920.000 €",
           "excerpt": "Villa unifamiliar de inspiración zen y rústica en Lloret de Mar, con parcela de 806 m², piscina privada, pabellón wellness con sauna, garaje amplio y vistas panorámicas al mar.",
@@ -799,7 +799,7 @@
         },
         "ca": {
           "tag": "Vil·la",
-          "title": "Vila d'estil zen amb piscina, spa i vistes al mar a Lloret de Mar",
+          "title": "Vila amb piscina, sauna i vistes al mar en venda a Lloret de Mar",
           "location": "Lloret de Mar · Selva · Girona",
           "price": "920.000 €",
           "excerpt": "Una vila adossada d'inspiració zen i rústica a Lloret de Mar, amb una parcel·la de 806 m², piscina privada, pavelló de benestar amb sauna, garatge espaiós i vistes panoràmiques al mar.",
@@ -807,7 +807,7 @@
         },
         "en": {
           "tag": "Villa",
-          "title": "Zen-style villa with a pool, spa, and ocean views in Lloret de Mar",
+          "title": "Villa with pool, sauna and sea views for sale in Lloret de Mar",
           "location": "Lloret de Mar · Selva · Girona",
           "price": "920.000 €",
           "excerpt": "A Zen- and rustic-inspired single-family villa in Lloret de Mar, featuring an 806 m² lot, a private pool, a wellness pavilion with a sauna, a spacious garage, and panoramic ocean views.",
@@ -815,7 +815,7 @@
         },
         "fr": {
           "tag": "Villa",
-          "title": "Villa zen avec piscine, spa et vue sur la mer à Lloret de Mar",
+          "title": "Villa avec piscine, sauna et vue mer à vendre à Lloret de Mar",
           "location": "Lloret de Mar · Selva · Girona",
           "price": "920.000 €",
           "excerpt": "Villa individuelle d'inspiration zen et rustique à Lloret de Mar, avec un terrain de 806 m², une piscine privée, un pavillon de bien-être avec sauna, un grand garage et une vue panoramique sur la mer.",
@@ -823,7 +823,7 @@
         },
         "de": {
           "tag": "Villa",
-          "title": "Zen-Villa mit Pool, Spa und Meerblick in Lloret de Mar",
+          "title": "Villa mit Pool, Sauna und Meerblick in Lloret de Mar zu verkaufen",
           "location": "Lloret de Mar · Selva · Girona",
           "price": "920.000 €",
           "excerpt": "Einfamilienvilla im Zen- und Landhausstil in Lloret de Mar, mit einem 806 m² großen Grundstück, privatem Pool, Wellnessbereich mit Sauna, geräumiger Garage und Panoramablick auf das Meer.",
@@ -831,7 +831,7 @@
         },
         "ru": {
           "tag": "Вилла",
-          "title": "Вилла в стиле дзен с бассейном, спа-центром и видом на море в Льорет-де-Мар",
+          "title": "Продается вилла с бассейном, сауной и видом на море в Льорет-де-Мар",
           "location": "Lloret de Mar · Selva · Girona",
           "price": "920.000 €",
           "excerpt": "Односемейная вилла в стиле дзен и рустик в Ллорет-де-Мар, с участком площадью 806 м², частным бассейном, оздоровительным павильоном с сауной, просторным гаражом и панорамным видом на море.",
@@ -859,7 +859,7 @@
       "translations": {
         "es": {
           "tag": "Hotel",
-          "title": "Hotel Montaña Mar: inversión hotelera en Lloret de Mar",
+          "title": "Hotel en venta en Lloret de Mar con piscina y vistas al mar",
           "location": "Lloret de Mar · Selva · Girona",
           "price": "2.700.000 €",
           "excerpt": "Oportunidad de inversión hotelera en Lloret de Mar, con piscina, zonas de restauración, habitaciones con balcón, vistas al mar y material gráfico para valorar su reposicionamiento.",
@@ -867,7 +867,7 @@
         },
         "ca": {
           "tag": "Hotel",
-          "title": "Hotel Montanamar: inversió en un hotel a Lloret de Mar",
+          "title": "Hotel en venda a Lloret de Mar amb piscina i vistes al mar",
           "location": "Lloret de Mar · Selva · Girona",
           "price": "2.700.000 €",
           "excerpt": "Una oportunitat d'inversió hotelera a Lloret de Mar, que inclou una piscina, zones de restauració, habitacions amb balcó, vistes al mar i material visual per avaluar-ne el reposicionament.",
@@ -875,7 +875,7 @@
         },
         "en": {
           "tag": "Hotel",
-          "title": "Hotel Montanamar: Hotel Investment in Lloret de Mar",
+          "title": "Hotel for sale in Lloret de Mar with pool and sea views",
           "location": "Lloret de Mar · Selva · Girona",
           "price": "2.700.000 €",
           "excerpt": "Hotel investment opportunity in Lloret de Mar, featuring a pool, dining areas, rooms with balconies, ocean views, and visual materials to assess its repositioning.",
@@ -883,7 +883,7 @@
         },
         "fr": {
           "tag": "Hôtel",
-          "title": "Hôtel Montanamar : investissement hôtelier à Lloret de Mar",
+          "title": "Hôtel à vendre à Lloret de Mar avec piscine et vue mer",
           "location": "Lloret de Mar · Selva · Girona",
           "price": "2.700.000 €",
           "excerpt": "Opportunité d'investissement hôtelier à Lloret de Mar, avec piscine, espaces de restauration, chambres dotées d'un balcon, vue sur la mer et supports visuels permettant d'évaluer son repositionnement.",
@@ -891,7 +891,7 @@
         },
         "de": {
           "tag": "Hotel",
-          "title": "Hotel Montanamar: Hotelinvestition in Lloret de Mar",
+          "title": "Hotel mit Pool und Meerblick in Lloret de Mar zu verkaufen",
           "location": "Lloret de Mar · Selva · Girona",
           "price": "2.700.000 €",
           "excerpt": "Investitionsmöglichkeit im Hotelbereich in Lloret de Mar, mit Swimmingpool, Gastronomiebereichen, Zimmern mit Balkon, Meerblick und Bildmaterial zur Bewertung einer Neupositionierung.",
@@ -899,7 +899,7 @@
         },
         "ru": {
           "tag": "Отель",
-          "title": "Отель «Монтанамар»: инвестиции в гостиничный бизнес в Льорет-де-Мар",
+          "title": "Продается отель с бассейном и видом на море в Льорет-де-Мар",
           "location": "Lloret de Mar · Selva · Girona",
           "price": "2.700.000 €",
           "excerpt": "Инвестиционная возможность в сфере гостиничного бизнеса в Льорет-де-Мар: объект с бассейном, ресторанными зонами, номерами с балконами, видом на море и графическими материалами для оценки возможности его репозиционирования.",
@@ -923,7 +923,7 @@
       "translations": {
         "es": {
           "tag": "Proyecto hotelero",
-          "title": "Masía histórica fortificada del siglo XVI",
+          "title": "Masía fortificada del siglo XVI en venta en Castell-Platja d'Aro",
           "location": "Port d'Aro · Platja d'Aro · Castell-Platja d'Aro · Carrer d'Aro 5",
           "price": "2.600.000 €",
           "excerpt": "Masía fortificada patrimonial del siglo XVI en Port d'Aro, con parcela de 10.860 m².",
@@ -931,7 +931,7 @@
         },
         "ca": {
           "tag": "Projecte hoteler",
-          "title": "Mas històric fortificat del segle XVI",
+          "title": "Mas fortificat del segle XVI en venda a Castell-Platja d'Aro",
           "location": "Port d'Aro · Platja d'Aro · Castell-Platja d'Aro · Carrer d'Aro 5",
           "price": "2.600.000 €",
           "excerpt": "Una masia fortificada del segle XVI catalogada com a patrimoni a Port d'Aro, amb una parcel·la de 10.860 m².",
@@ -939,7 +939,7 @@
         },
         "en": {
           "tag": "Hotel project",
-          "title": "Historic fortified farmhouse from the 16th century",
+          "title": "16th-century fortified farmhouse for sale in Castell-Platja d'Aro",
           "location": "Port d'Aro · Platja d'Aro · Castell-Platja d'Aro · Carrer d'Aro 5",
           "price": "2.600.000 €",
           "excerpt": "A 16th-century heritage-listed fortified farmhouse in Port d'Aro, with a 10,860 m² lot.",
@@ -947,7 +947,7 @@
         },
         "fr": {
           "tag": "Projet hôtelier",
-          "title": "Maison de campagne historique fortifiée du XVIe siècle",
+          "title": "Mas fortifié du XVIe siècle à vendre à Castell-Platja d'Aro",
           "location": "Port d'Aro · Platja d'Aro · Castell-Platja d'Aro · Carrer d'Aro 5",
           "price": "2.600.000 €",
           "excerpt": "Maison de campagne fortifiée classée au patrimoine, datant du XVIe siècle, située à Port d'Aro, avec un terrain de 10 860 m².",
@@ -955,7 +955,7 @@
         },
         "de": {
           "tag": "Hotelprojekt",
-          "title": "Historisches, befestigtes Landhaus aus dem 16. Jahrhundert",
+          "title": "Befestigtes Landgut aus dem 16. Jahrhundert in Castell-Platja d'Aro zu verkaufen",
           "location": "Port d'Aro · Platja d'Aro · Castell-Platja d'Aro · Carrer d'Aro 5",
           "price": "2.600.000 €",
           "excerpt": "Befestigtes, denkmalgeschütztes Landhaus aus dem 16. Jahrhundert in Port d’Aro mit einem Grundstück von 10.860 m².",
@@ -963,7 +963,7 @@
         },
         "ru": {
           "tag": "Гостиничный проект",
-          "title": "Историческая укреплённая усадьба XVI века",
+          "title": "Продается укрепленная усадьба XVI века в Кастель-Плайя-д'Аро",
           "location": "Port d'Aro · Platja d'Aro · Castell-Platja d'Aro · Carrer d'Aro 5",
           "price": "2.600.000 €",
           "excerpt": "Укреплённая усадьба XVI века, являющаяся объектом культурного наследия, в Порт-д'Аро с участком площадью 10 860 м².",

@@ -1,0 +1,263 @@
+{
+  "note": "Datos del titular para el aviso legal. Los campos vacíos no se muestran. Rellena NIF, domicilio y número AICAT antes de publicar.",
+  "owner": {
+    "titular": "Sergiu Crudu (LacostaHaus)",
+    "nif": "",
+    "domicilio": "",
+    "aicat": "",
+    "email": "lacostahaus@gmail.com",
+    "telefono": "+34 722 279 795",
+    "web": "lacostahaus.com"
+  },
+  "translations": {
+    "es": {
+      "seo_title": "Aviso legal | LacostaHaus",
+      "seo_description": "Aviso legal de lacostahaus.com: titular del sitio web, condiciones de uso, propiedad intelectual y legislación aplicable.",
+      "title": "Aviso legal",
+      "updated": "Última actualización: diciembre de 2026",
+      "back_home": "Volver al inicio",
+      "identity_title": "Titular del sitio web",
+      "identity_fields": [
+        {
+          "key": "titular",
+          "label": "Titular"
+        },
+        {
+          "key": "nif",
+          "label": "NIF"
+        },
+        {
+          "key": "domicilio",
+          "label": "Domicilio"
+        },
+        {
+          "key": "aicat",
+          "label": "Registro de Agentes Inmobiliarios de Cataluña (AICAT)"
+        },
+        {
+          "key": "email",
+          "label": "Email"
+        },
+        {
+          "key": "telefono",
+          "label": "Teléfono"
+        },
+        {
+          "key": "web",
+          "label": "Sitio web"
+        }
+      ],
+      "sections": [
+        {
+          "title": "Objeto",
+          "paragraphs": [
+            "Este aviso legal regula el acceso y el uso de lacostahaus.com, web informativa sobre servicios de intermediación inmobiliaria y sobre inmuebles en venta en la Costa Brava."
+          ]
+        },
+        {
+          "title": "Condiciones de uso",
+          "paragraphs": [
+            "El acceso a la web es gratuito. Quien la visita se compromete a usar sus contenidos de forma lícita y a no dañar el funcionamiento del sitio ni los derechos de terceros."
+          ]
+        },
+        {
+          "title": "Información de los inmuebles",
+          "paragraphs": [
+            "Las fichas de inmuebles tienen carácter informativo y no constituyen una oferta contractual. Precio, superficies, disponibilidad y demás datos pueden cambiar y deben confirmarse antes de cualquier operación.",
+            "Algunos inmuebles se comercializan en colaboración con otras agencias; cuando es así, se indica en la ficha correspondiente."
+          ]
+        },
+        {
+          "title": "Propiedad intelectual",
+          "paragraphs": [
+            "Los textos, fotografías, planos, logotipos y el diseño de la web pertenecen a LacostaHaus o a terceros que han autorizado su uso. No está permitida su reproducción o distribución sin autorización previa."
+          ]
+        },
+        {
+          "title": "Responsabilidad y enlaces",
+          "paragraphs": [
+            "La web enlaza con servicios de terceros como WhatsApp, Telegram o Google Maps. LacostaHaus no se hace responsable de los contenidos ni del funcionamiento de esos servicios, ni de las interrupciones técnicas ajenas a su control."
+          ]
+        },
+        {
+          "title": "Protección de datos y cookies",
+          "paragraphs": [
+            "El tratamiento de datos personales y el uso de cookies se explican en la política de privacidad y en la política de cookies de esta web."
+          ]
+        },
+        {
+          "title": "Legislación aplicable",
+          "paragraphs": [
+            "Este aviso se rige por la legislación española, en particular por la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE)."
+          ]
+        }
+      ]
+    },
+    "ca": {
+      "seo_title": "Avís legal | LacostaHaus",
+      "seo_description": "Avís legal de lacostahaus.com: titular del lloc web, condicions d'ús, propietat intel·lectual i legislació aplicable.",
+      "title": "Avís legal",
+      "updated": "Darrera actualització: desembre de 2026",
+      "back_home": "Tornar a l'inici",
+      "identity_title": "Titular del lloc web",
+      "identity_fields": [
+        {
+          "key": "titular",
+          "label": "Titular"
+        },
+        {
+          "key": "nif",
+          "label": "NIF"
+        },
+        {
+          "key": "domicilio",
+          "label": "Domicili"
+        },
+        {
+          "key": "aicat",
+          "label": "Registre d'Agents Immobiliaris de Catalunya (AICAT)"
+        },
+        {
+          "key": "email",
+          "label": "Correu"
+        },
+        {
+          "key": "telefono",
+          "label": "Telèfon"
+        },
+        {
+          "key": "web",
+          "label": "Lloc web"
+        }
+      ],
+      "sections": [
+        {
+          "title": "Objecte",
+          "paragraphs": [
+            "Aquest avís legal regula l'accés i l'ús de lacostahaus.com, web informativa sobre serveis d'intermediació immobiliària i sobre immobles en venda a la Costa Brava."
+          ]
+        },
+        {
+          "title": "Condicions d'ús",
+          "paragraphs": [
+            "L'accés al web és gratuït. Qui el visita es compromet a fer un ús lícit dels continguts i a no perjudicar el funcionament del lloc ni els drets de tercers."
+          ]
+        },
+        {
+          "title": "Informació dels immobles",
+          "paragraphs": [
+            "Les fitxes d'immobles tenen caràcter informatiu i no constitueixen una oferta contractual. Preu, superfícies, disponibilitat i altres dades poden canviar i s'han de confirmar abans de qualsevol operació.",
+            "Alguns immobles es comercialitzen en col·laboració amb altres agències; quan és així, s'indica a la fitxa corresponent."
+          ]
+        },
+        {
+          "title": "Propietat intel·lectual",
+          "paragraphs": [
+            "Els textos, fotografies, plànols, logotips i el disseny del web pertanyen a LacostaHaus o a tercers que n'han autoritzat l'ús. No se'n permet la reproducció o distribució sense autorització prèvia."
+          ]
+        },
+        {
+          "title": "Responsabilitat i enllaços",
+          "paragraphs": [
+            "El web enllaça amb serveis de tercers com WhatsApp, Telegram o Google Maps. LacostaHaus no es fa responsable dels continguts ni del funcionament d'aquests serveis, ni de les interrupcions tècniques alienes al seu control."
+          ]
+        },
+        {
+          "title": "Protecció de dades i galetes",
+          "paragraphs": [
+            "El tractament de dades personals i l'ús de galetes s'expliquen a la política de privacitat i a la política de galetes d'aquest web."
+          ]
+        },
+        {
+          "title": "Legislació aplicable",
+          "paragraphs": [
+            "Aquest avís es regeix per la legislació espanyola, en particular per la Llei 34/2002, de serveis de la societat de la informació i de comerç electrònic (LSSI-CE)."
+          ]
+        }
+      ]
+    },
+    "en": {
+      "seo_title": "Legal notice | LacostaHaus",
+      "seo_description": "Legal notice for lacostahaus.com: website owner, terms of use, intellectual property and applicable law.",
+      "title": "Legal notice",
+      "updated": "Last updated: December 2026",
+      "back_home": "Back to home",
+      "identity_title": "Website owner",
+      "identity_fields": [
+        {
+          "key": "titular",
+          "label": "Owner"
+        },
+        {
+          "key": "nif",
+          "label": "Tax ID (NIF)"
+        },
+        {
+          "key": "domicilio",
+          "label": "Address"
+        },
+        {
+          "key": "aicat",
+          "label": "Catalan Register of Real Estate Agents (AICAT)"
+        },
+        {
+          "key": "email",
+          "label": "Email"
+        },
+        {
+          "key": "telefono",
+          "label": "Phone"
+        },
+        {
+          "key": "web",
+          "label": "Website"
+        }
+      ],
+      "sections": [
+        {
+          "title": "Purpose",
+          "paragraphs": [
+            "This legal notice governs access to and use of lacostahaus.com, an information website about real estate brokerage services and properties for sale on the Costa Brava."
+          ]
+        },
+        {
+          "title": "Terms of use",
+          "paragraphs": [
+            "Access to the website is free of charge. Visitors agree to use its content lawfully and not to harm the operation of the site or the rights of third parties."
+          ]
+        },
+        {
+          "title": "Property information",
+          "paragraphs": [
+            "Property listings are for information only and do not constitute a contractual offer. Price, floor areas, availability and other details may change and must be confirmed before any transaction.",
+            "Some properties are marketed in collaboration with other agencies; where this applies, it is stated on the listing."
+          ]
+        },
+        {
+          "title": "Intellectual property",
+          "paragraphs": [
+            "The texts, photographs, plans, logos and design of this website belong to LacostaHaus or to third parties who have authorised their use. They may not be reproduced or distributed without prior permission."
+          ]
+        },
+        {
+          "title": "Liability and links",
+          "paragraphs": [
+            "The website links to third-party services such as WhatsApp, Telegram and Google Maps. LacostaHaus is not responsible for the content or operation of those services, nor for technical interruptions beyond its control."
+          ]
+        },
+        {
+          "title": "Data protection and cookies",
+          "paragraphs": [
+            "The processing of personal data and the use of cookies are explained in this website's privacy policy and cookie policy."
+          ]
+        },
+        {
+          "title": "Applicable law",
+          "paragraphs": [
+            "This notice is governed by Spanish law, in particular Law 34/2002 on information society services and electronic commerce (LSSI-CE)."
+          ]
+        }
+      ]
+    }
+  }
+}

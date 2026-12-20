@@ -1,0 +1,153 @@
+{
+  "note": "Municipios que el mapa de la portada enlaza con el catálogo. 'match' son palabras que se buscan en la ubicación, el título o el id del inmueble (sin tildes ni mayúsculas). Si publicas un inmueble en otro municipio de la lista, aparecerá resaltado solo.",
+  "municipalities": [
+    {
+      "code": "17095",
+      "name": "Lloret de Mar",
+      "match": [
+        "lloret"
+      ]
+    },
+    {
+      "code": "17048",
+      "name": "Castell-Platja d'Aro",
+      "match": [
+        "platja d'aro",
+        "castell d'aro",
+        "port d'aro",
+        "s'agaro",
+        "playa de aro"
+      ]
+    },
+    {
+      "code": "17034",
+      "name": "Calonge i Sant Antoni",
+      "match": [
+        "calonge",
+        "torre valentina"
+      ]
+    },
+    {
+      "code": "17199",
+      "name": "Torroella de Montgrí",
+      "match": [
+        "torroella",
+        "estartit",
+        "mas moreu"
+      ],
+      "anchor": "end"
+    },
+    {
+      "code": "17047",
+      "name": "Castelló d'Empúries",
+      "match": [
+        "castello d'empuries",
+        "empuriabrava"
+      ]
+    },
+    {
+      "code": "17011",
+      "name": "L'Armentera",
+      "match": [
+        "armentera"
+      ]
+    },
+    {
+      "code": "17023",
+      "name": "Blanes",
+      "match": [
+        "blanes"
+      ]
+    },
+    {
+      "code": "17202",
+      "name": "Tossa de Mar",
+      "match": [
+        "tossa de mar"
+      ]
+    },
+    {
+      "code": "17160",
+      "name": "Sant Feliu de Guíxols",
+      "match": [
+        "guixols"
+      ]
+    },
+    {
+      "code": "17181",
+      "name": "Santa Cristina d'Aro",
+      "match": [
+        "santa cristina"
+      ]
+    },
+    {
+      "code": "17118",
+      "name": "Palamós",
+      "match": [
+        "palamos"
+      ]
+    },
+    {
+      "code": "17110",
+      "name": "Mont-ras",
+      "match": [
+        "mont-ras"
+      ]
+    },
+    {
+      "code": "17117",
+      "name": "Palafrugell",
+      "match": [
+        "palafrugell",
+        "llafranc",
+        "tamariu"
+      ]
+    },
+    {
+      "code": "17013",
+      "name": "Begur",
+      "match": [
+        "begur",
+        "aiguablava",
+        "sa riera"
+      ]
+    },
+    {
+      "code": "17124",
+      "name": "Pals",
+      "match": [
+        "pals ·",
+        "platja de pals"
+      ]
+    },
+    {
+      "code": "17062",
+      "name": "L'Escala",
+      "match": [
+        "l'escala"
+      ]
+    },
+    {
+      "code": "17178",
+      "name": "Sant Pere Pescador",
+      "match": [
+        "sant pere pescador"
+      ]
+    },
+    {
+      "code": "17152",
+      "name": "Roses",
+      "match": [
+        "roses ·",
+        "santa margarida"
+      ]
+    },
+    {
+      "code": "17032",
+      "name": "Cadaqués",
+      "match": [
+        "cadaques"
+      ]
+    }
+  ]
+}
