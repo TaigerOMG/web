@@ -4,7 +4,7 @@
   const SCROLL_RESTORE_KEY = "lacostahaus_restore_scroll";
   const scriptUrl = document.currentScript ? document.currentScript.src : window.location.href;
   const baseUrl = new URL(".", scriptUrl);
-  const DATA_VERSION = "20261220-mixto4";
+  const DATA_VERSION = "20261220-mixto5";
   const page = document.body.dataset.page || "home";
 
   function repairTextValue(value) {
@@ -1358,7 +1358,7 @@
             ${socialLinks.filter((item) => item.href).map((item) => `<a href="${item.href}" aria-label="${item.label}" title="${item.label}">${item.svg}</a>`).join("")}
           </div>
           <a class="footer-agent-qr" href="${absoluteRoute("agent")}" aria-label="Agente inmobiliario Sergiu Crudu">
-            <img src="${resolveAsset("assets/qr-agente-inmobiliario.svg")}" width="150" height="150" alt="QR agente inmobiliario Sergiu Crudu" loading="lazy">
+            ${AGENT_QR_SVG}
             <span>Sergiu Crudu</span>
           </a>
         </div>
@@ -1677,11 +1677,15 @@
     };
   }
 
+  // QR del agente incrustado: no depende de cargar un archivo aparte
+  const AGENT_QR_SVG = '<svg class="footer-agent-qr__code" viewBox="0 0 41 41" width="150" height="150" role="img" aria-label="QR agente inmobiliario Sergiu Crudu" shape-rendering="crispEdges"><rect width="41" height="41" fill="#fff"/><path fill="#0b1a2d" d="M4 4h7v1H4zM16 4h2v1H16zM20 4h5v1H20zM26 4h2v1H26zM30 4h7v1H30zM4 5h1v1H4zM10 5h1v1H10zM13 5h2v1H13zM17 5h3v1H17zM21 5h1v1H21zM24 5h1v1H24zM26 5h1v1H26zM30 5h1v1H30zM36 5h1v1H36zM4 6h1v1H4zM6 6h3v1H6zM10 6h1v1H10zM12 6h6v1H12zM19 6h5v1H19zM27 6h2v1H27zM30 6h1v1H30zM32 6h3v1H32zM36 6h1v1H36zM4 7h1v1H4zM6 7h3v1H6zM10 7h1v1H10zM12 7h1v1H12zM14 7h1v1H14zM16 7h1v1H16zM18 7h3v1H18zM24 7h3v1H24zM28 7h1v1H28zM30 7h1v1H30zM32 7h3v1H32zM36 7h1v1H36zM4 8h1v1H4zM6 8h3v1H6zM10 8h1v1H10zM12 8h5v1H12zM19 8h1v1H19zM21 8h2v1H21zM25 8h1v1H25zM28 8h1v1H28zM30 8h1v1H30zM32 8h3v1H32zM36 8h1v1H36zM4 9h1v1H4zM10 9h1v1H10zM12 9h1v1H12zM14 9h3v1H14zM18 9h4v1H18zM24 9h3v1H24zM30 9h1v1H30zM36 9h1v1H36zM4 10h7v1H4zM12 10h1v1H12zM14 10h1v1H14zM16 10h1v1H16zM18 10h1v1H18zM20 10h1v1H20zM22 10h1v1H22zM24 10h1v1H24zM26 10h1v1H26zM28 10h1v1H28zM30 10h7v1H30zM12 11h1v1H12zM14 11h1v1H14zM18 11h2v1H18zM25 11h1v1H25zM27 11h1v1H27zM4 12h1v1H4zM6 12h5v1H6zM13 12h1v1H13zM16 12h2v1H16zM19 12h3v1H19zM26 12h2v1H26zM30 12h5v1H30zM6 13h4v1H6zM11 13h1v1H11zM15 13h2v1H15zM20 13h1v1H20zM22 13h4v1H22zM27 13h1v1H27zM30 13h2v1H30zM33 13h2v1H33zM36 13h1v1H36zM4 14h2v1H4zM9 14h2v1H9zM12 14h1v1H12zM14 14h1v1H14zM19 14h1v1H19zM22 14h1v1H22zM25 14h1v1H25zM30 14h1v1H30zM32 14h1v1H32zM34 14h2v1H34zM4 15h3v1H4zM9 15h1v1H9zM13 15h1v1H13zM15 15h2v1H15zM18 15h1v1H18zM20 15h1v1H20zM23 15h5v1H23zM29 15h1v1H29zM32 15h3v1H32zM36 15h1v1H36zM4 16h3v1H4zM9 16h4v1H9zM14 16h1v1H14zM22 16h2v1H22zM25 16h1v1H25zM27 16h3v1H27zM31 16h3v1H31zM35 16h2v1H35zM5 17h2v1H5zM9 17h1v1H9zM14 17h8v1H14zM24 17h5v1H24zM30 17h1v1H30zM33 17h1v1H33zM35 17h2v1H35zM4 18h1v1H4zM7 18h1v1H7zM10 18h1v1H10zM18 18h1v1H18zM23 18h1v1H23zM25 18h1v1H25zM29 18h3v1H29zM33 18h3v1H33zM9 19h1v1H9zM11 19h1v1H11zM13 19h1v1H13zM17 19h1v1H17zM20 19h1v1H20zM23 19h5v1H23zM29 19h2v1H29zM32 19h3v1H32zM4 20h1v1H4zM6 20h1v1H6zM10 20h1v1H10zM12 20h2v1H12zM17 20h2v1H17zM21 20h3v1H21zM26 20h4v1H26zM31 20h2v1H31zM36 20h1v1H36zM4 21h3v1H4zM8 21h2v1H8zM12 21h4v1H12zM20 21h4v1H20zM27 21h1v1H27zM30 21h2v1H30zM33 21h2v1H33zM36 21h1v1H36zM4 22h2v1H4zM7 22h1v1H7zM9 22h2v1H9zM12 22h2v1H12zM15 22h3v1H15zM19 22h3v1H19zM24 22h1v1H24zM26 22h1v1H26zM31 22h2v1H31zM34 22h2v1H34zM6 23h1v1H6zM8 23h1v1H8zM13 23h2v1H13zM16 23h1v1H16zM18 23h6v1H18zM27 23h3v1H27zM31 23h5v1H31zM4 24h1v1H4zM8 24h1v1H8zM10 24h2v1H10zM14 24h2v1H14zM17 24h4v1H17zM24 24h3v1H24zM28 24h2v1H28zM31 24h3v1H31zM36 24h1v1H36zM4 25h1v1H4zM6 25h2v1H6zM13 25h1v1H13zM16 25h1v1H16zM18 25h2v1H18zM21 25h2v1H21zM27 25h1v1H27zM29 25h2v1H29zM33 25h1v1H33zM36 25h1v1H36zM4 26h1v1H4zM10 26h2v1H10zM14 26h3v1H14zM19 26h3v1H19zM24 26h2v1H24zM29 26h2v1H29zM33 26h1v1H33zM35 26h1v1H35zM4 27h1v1H4zM12 27h1v1H12zM14 27h2v1H14zM17 27h1v1H17zM19 27h1v1H19zM25 27h1v1H25zM28 27h1v1H28zM31 27h4v1H31zM4 28h1v1H4zM8 28h1v1H8zM10 28h1v1H10zM12 28h2v1H12zM15 28h3v1H15zM19 28h1v1H19zM21 28h1v1H21zM24 28h1v1H24zM26 28h7v1H26zM35 28h2v1H35zM12 29h2v1H12zM16 29h3v1H16zM20 29h1v1H20zM22 29h4v1H22zM28 29h1v1H28zM32 29h1v1H32zM34 29h1v1H34zM36 29h1v1H36zM4 30h7v1H4zM13 30h1v1H13zM15 30h1v1H15zM17 30h1v1H17zM19 30h2v1H19zM22 30h1v1H22zM24 30h2v1H24zM27 30h2v1H27zM30 30h1v1H30zM32 30h1v1H32zM34 30h2v1H34zM4 31h1v1H4zM10 31h1v1H10zM12 31h1v1H12zM15 31h2v1H15zM18 31h1v1H18zM20 31h1v1H20zM24 31h5v1H24zM32 31h4v1H32zM4 32h1v1H4zM6 32h3v1H6zM10 32h1v1H10zM12 32h3v1H12zM16 32h1v1H16zM18 32h2v1H18zM22 32h1v1H22zM25 32h1v1H25zM28 32h6v1H28zM35 32h2v1H35zM4 33h1v1H4zM6 33h3v1H6zM10 33h1v1H10zM12 33h2v1H12zM16 33h1v1H16zM19 33h2v1H19zM24 33h6v1H24zM32 33h1v1H32zM34 33h1v1H34zM36 33h1v1H36zM4 34h1v1H4zM6 34h3v1H6zM10 34h1v1H10zM12 34h4v1H12zM18 34h1v1H18zM22 34h2v1H22zM25 34h1v1H25zM28 34h1v1H28zM30 34h2v1H30zM4 35h1v1H4zM10 35h1v1H10zM13 35h2v1H13zM16 35h3v1H16zM20 35h1v1H20zM23 35h4v1H23zM32 35h3v1H32zM4 36h7v1H4zM12 36h1v1H12zM16 36h3v1H16zM21 36h1v1H21zM23 36h2v1H23zM26 36h3v1H26zM30 36h2v1H30zM35 36h1v1H35z"/></svg>';
+
   function renderAgentLanguages(container, languages) {
     if (!container) return;
+    const withLabels = container.classList.contains("agent-language-list--labels");
     container.innerHTML = (languages || []).map((language) => `
-      <span class="agent-language-flag-card" title="${language.label}" aria-label="${language.label}">
-        <span class="agent-language-flag agent-language-flag--${language.flag}" aria-hidden="true"></span>
+      <span class="agent-language-flag-card" title="${language.label}"${withLabels ? "" : ` aria-label="${language.label}"`}>
+        <span class="agent-language-flag agent-language-flag--${language.flag}" aria-hidden="true"></span>${withLabels ? `<span class="agent-language-name">${language.label}</span>` : ""}
       </span>
     `).join("");
   }
@@ -1709,6 +1713,23 @@
       data: agentData,
       text: pickTranslation(agentData.translations, currentLanguage)
     };
+  }
+
+  function renderHomeValuation() {
+    const valuation = currentText.valuation || {};
+    const list = document.querySelector("[data-home-valuation-includes]");
+    if (list) list.innerHTML = (valuation.includes || []).map((item) => `<li>${item}</li>`).join("");
+    const title = document.querySelector("[data-home-valuation-includes-title]");
+    if (title && valuation.includes_title) title.textContent = valuation.includes_title;
+    const more = document.querySelector("[data-home-valuation-more]");
+    if (more) {
+      if (valuation.more) {
+        more.textContent = valuation.more;
+        more.href = urlForPath("servicios/tasacion-estrategica/");
+      } else {
+        more.remove();
+      }
+    }
   }
 
   async function renderHomeAgentSection() {
@@ -4312,6 +4333,121 @@
 
   window.addEventListener("pageshow", () => document.documentElement.classList.remove("is-leaving"));
 
+  // ---- Movimiento al desplazarse ---------------------------------------------
+  // Los bloques aparecen al entrar en pantalla: desde abajo al bajar y desde arriba
+  // al subir. Lo que ya se ve al cargar no se oculta, y nada se toca en el HTML
+  // estático (Google y quien no tenga JavaScript ven todo el contenido).
+  const REVEAL_GROUPS = [
+    { selector: ".home-theme-block .section-heading-home" },
+    { selector: ".services-grid-home > .service-card-home", stagger: 110 },
+    { selector: ".coverflow-property-slider" },
+    { selector: ".coast-map__side" },
+    { selector: ".coast-map__frame", delay: 120 },
+    { selector: ".process-timeline-home > .process-step-home", stagger: 110 },
+    { selector: ".agent-card-home" },
+    { selector: ".valuation-panel-home__text" },
+    { selector: ".valuation-report", delay: 140 },
+    { selector: ".valuation-report__list > li", stagger: 70, delay: 260, nested: true },
+    { selector: ".catalog-filters" },
+    { selector: ".catalog-grid > .catalog-card", stagger: 90, perRow: 3 },
+    { selector: ".articles-grid > *", stagger: 90, perRow: 3 },
+    { selector: "[data-article-content] > *" },
+    { selector: ".property-content-section" },
+    { selector: ".property-details-panel" },
+    { selector: ".service-detail-grid > *", stagger: 90 },
+    { selector: ".contact-direct__channels > *", stagger: 80 },
+    { selector: ".agent-profile-v2 > *", stagger: 90 },
+    { selector: ".article-body-wrap > section" },
+    { selector: ".footer-home-v2__grid > *", stagger: 90 }
+  ];
+
+  function initScrollMotion() {
+    if (window.__LCH_PRERENDER__ || !("IntersectionObserver" in window)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const root = document.documentElement;
+    const seen = new Set();
+    const items = [];
+    const insideItem = (element) => {
+      for (let parent = element.parentElement; parent; parent = parent.parentElement) {
+        if (seen.has(parent)) return true;
+      }
+      return false;
+    };
+    REVEAL_GROUPS.forEach((group) => {
+      document.querySelectorAll(group.selector).forEach((element, index) => {
+        if (seen.has(element) || !element.offsetParent || (!group.nested && insideItem(element))) return;
+        seen.add(element);
+        const position = group.perRow ? index % group.perRow : index;
+        element.style.setProperty("--reveal-delay", `${(group.delay || 0) + (group.stagger ? Math.min(position, 6) * group.stagger : 0)}ms`);
+        items.push(element);
+      });
+    });
+    if (!items.length) return;
+
+    // Lo que ya está en pantalla se queda visible, sin animación
+    const viewportHeight = window.innerHeight;
+    items.forEach((element) => {
+      const box = element.getBoundingClientRect();
+      element.dataset.reveal = box.top < viewportHeight * 0.92 && box.bottom > 0 ? "shown" : "hidden";
+    });
+    root.classList.add("motion-ready");
+
+    let lastY = window.scrollY;
+    let direction = "down";
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) > 2) direction = y > lastY ? "down" : "up";
+      lastY = y;
+    }, { passive: true });
+
+    // Aparece al entrar en la zona visible (un poco antes del borde inferior)
+    const showObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const element = entry.target;
+        if (entry.isIntersecting && element.dataset.reveal !== "shown") {
+          element.dataset.revealFrom = direction === "up" ? "above" : "below";
+          element.dataset.reveal = "shown";
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
+    // Cuando sale del todo de la pantalla, se prepara para volver a aparecer
+    const hideObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) return;
+        entry.target.dataset.revealFrom = entry.boundingClientRect.top > 0 ? "below" : "above";
+        entry.target.dataset.reveal = "hidden";
+      });
+    }, { threshold: 0 });
+    items.forEach((element) => {
+      showObserver.observe(element);
+      hideObserver.observe(element);
+    });
+
+    // Fondos decorativos con un ligero desfase (parallax)
+    const layers = Array.from(document.querySelectorAll("[data-parallax]"));
+    if (!layers.length) return;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      layers.forEach((layer) => {
+        const box = layer.getBoundingClientRect();
+        if (box.bottom < -200 || box.top > vh + 200) return;
+        const progress = (box.top + box.height / 2 - vh / 2) / (vh + box.height);
+        const strength = Number(layer.dataset.parallax) || 60;
+        layer.style.setProperty("--parallax", `${(progress * strength).toFixed(1)}px`);
+      });
+    };
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+
   async function init() {
     try {
       [site, homeData] = await Promise.all([
@@ -4339,6 +4475,7 @@
         renderHeroPropertyCard();
         renderFeaturedCoverflow();
         renderProcess();
+        renderHomeValuation();
         await renderHomeAgentSection();
         await enhanceLanguageStat();
         initCoverflow();
@@ -4366,6 +4503,7 @@
         sessionStorage.removeItem(SCROLL_RESTORE_KEY);
         requestAnimationFrame(() => window.scrollTo({ top: Number(restoreScroll) || 0, behavior: "auto" }));
       }
+      requestAnimationFrame(() => requestAnimationFrame(initScrollMotion));
     } catch (error) {
       console.error(error);
       document.body.classList.add("is-ready");
