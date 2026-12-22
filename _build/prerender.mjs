@@ -290,7 +290,7 @@ server.close();
 
 if (!only) {
   await writeFile(join(ROOT, "sitemap.xml"), sitemapXml(entries));
-  await writeFile(join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /ideas/\nDisallow: /inmuebles/ficha/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+  await writeFile(join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /ideas/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 }
 console.log(`\nListo: ${done} páginas.${only ? "" : " sitemap.xml y robots.txt actualizados."}`);
 if (problems.length) console.log("Avisos:\n" + problems.map((line) => "  - " + line).join("\n"));
