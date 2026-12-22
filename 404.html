@@ -6,17 +6,18 @@
   <title>Página no encontrada | LacostaHaus</title>
   <meta name="robots" content="noindex">
   <link rel="icon" type="image/png" href="/assets/favicon-32x32.png">
-  <link rel="stylesheet" href="/style.min.css?v=20261220-mixto13">
+  <link rel="stylesheet" href="/style.min.css?v=20261222-mixto14">
   <script>
-    // Una página en otro idioma que aún no se ha generado (/en/..., /fr/...):
-    // se abre la versión en español con ese idioma aplicado.
+    // Enlaces antiguos de fichas con el «?» codificado (/inmuebles/ficha/%3Fid=...) o con prefijo
+    // de idioma: se llevan a la ficha, que a su vez abre la página propia del inmueble.
     (function () {
-      var match = location.pathname.match(/^\/(ca|en|fr|de|ru)(\/.*)?$/);
-      if (match && !/[?&]lang=/.test(location.search)) {
-        var rest = match[2] || "/";
-        var query = location.search ? location.search + "&" : "?";
-        location.replace(rest + query + "lang=" + match[1] + location.hash);
-      }
+      var path = location.pathname;
+      try { path = decodeURIComponent(path); } catch (error) {}
+      var match = path.match(/^\/(?:(ca|en|fr|de|ru)\/)?inmuebles\/ficha\/?(?:\?(.*))?$/);
+      if (!match || (!match[1] && !match[2])) return;
+      var query = [match[2], location.search.slice(1)].filter(Boolean).join("&");
+      if (match[1] && !/(^|&)lang=/.test(query)) query += (query ? "&" : "") + "lang=" + match[1];
+      location.replace("/inmuebles/ficha/" + (query ? "?" + query : "") + location.hash);
     })();
   </script>
 </head>

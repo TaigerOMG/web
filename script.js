@@ -4,8 +4,24 @@
   const SCROLL_RESTORE_KEY = "lacostahaus_restore_scroll";
   const scriptUrl = document.currentScript ? document.currentScript.src : window.location.href;
   const baseUrl = new URL(".", scriptUrl);
-  const DATA_VERSION = "20261220-mixto13";
+  const DATA_VERSION = "20261222-mixto14";
   const page = document.body.dataset.page || "home";
+
+  // Direcciones de la web anterior con ?lang=xx (el idioma se cambiaba así): se llevan a la página
+  // nueva de ese idioma (/en/..., /fr/...) para que Google traslade lo que ya tenía indexado.
+  (function redirectLegacyLanguageQuery() {
+    if (window.__LCH_PRERENDER__) return;
+    const params = new URLSearchParams(window.location.search);
+    const lang = params.get("lang");
+    if (!["es", "ca", "en", "fr", "de", "ru"].includes(lang)) return;
+    const basePath = new URL(".", baseUrl).pathname;
+    const relative = window.location.pathname.slice(basePath.length);
+    // Las fichas antiguas, borradores y páginas sin versión por idioma lo resuelven por su cuenta
+    if (/^(ca|en|fr|de|ru)(\/|$)/.test(relative) || /^(inmuebles\/ficha|ideas|masia)(\/|$)/.test(relative)) return;
+    params.delete("lang");
+    const query = params.toString();
+    window.location.replace(basePath + (lang === "es" ? "" : lang + "/") + relative + (query ? "?" + query : "") + window.location.hash);
+  })();
 
   function repairTextValue(value) {
     if (typeof value !== "string" || !value) return value;
@@ -876,6 +892,32 @@
     );
   }
 
+  // Fichas de la web anterior (/inmuebles/ficha/?id=...&lang=...): si el inmueble ya tiene su
+  // página propia, se lleva allí, en el idioma que pedía el enlace. Los inmuebles sin página propia
+  // (por ejemplo, recién publicados desde la app) se siguen mostrando en la ficha.
+  const LEGACY_PROPERTY_IDS = { "masia-port-daro": "mas-candell-hotel-4-estrellas-platja-daro" };
+
+  function redirectLegacyPropertyPage() {
+    if (window.__LCH_PRERENDER__ || page !== "property") return false;
+    const params = new URLSearchParams(window.location.search);
+    const rawId = params.get("id");
+    if (!rawId) return false;
+    const property = propertyById(LEGACY_PROPERTY_IDS[rawId] || rawId);
+    if (!property || !property.route || /(^|\/)ficha\//.test(property.route)) return false;
+    params.delete("id");
+    params.delete("lang");
+    const target = new URL(propertyUrl(property, currentLanguage));
+    params.forEach((value, key) => target.searchParams.set(key, value));
+    target.hash = window.location.hash;
+    if (target.href === window.location.href) return false;
+    window.location.replace(target.href);
+    return true;
+  }
+
+  function agencyEntityId() {
+    return (site.siteUrl || "https://lacostahaus.com").replace(/\/+$/, "") + "/#agencia";
+  }
+
   function currentPropertyId() {
     const params = new URLSearchParams(window.location.search);
     return params.get("id") || document.body.dataset.propertyId || propertiesData?.homeHeroProperty || "";
@@ -1049,6 +1091,7 @@
     setJsonLd("lacostaOrganizationStructuredData", {
       "@context": "https://schema.org",
       "@type": "RealEstateAgent",
+      "@id": agencyEntityId(),
       name: site.brand || "LacostaHaus",
       url: siteUrl,
       logo: logoUrl,
@@ -1146,13 +1189,8 @@
       url: canonical,
       availability: "https://schema.org/InStock",
       priceCurrency: "EUR",
-      seller: {
-        "@type": "RealEstateAgent",
-        name: site.brand || "LacostaHaus",
-        telephone: site.contact?.phone || "+34 722 279 795",
-        email: site.contact?.email || "lacostahaus@gmail.com",
-        url: productionUrlForPath(site.routes.home, site.defaultLanguage || "es")
-      },
+      // La agencia ya está descrita en la página: aquí solo se enlaza (evita una segunda ficha incompleta)
+      seller: { "@id": agencyEntityId() },
       itemOffered
     };
     if (price) offer.price = price;
@@ -2991,11 +3029,7 @@
         name: site.brand || "LacostaHaus",
         url: productionUrlForPath(site.routes.home, currentLanguage)
       },
-      about: {
-        "@type": "RealEstateAgent",
-        name: site.brand || "LacostaHaus",
-        areaServed: landing.area || "Costa Brava"
-      }
+      about: { "@id": agencyEntityId() }
     });
   }
 
@@ -4726,6 +4760,7 @@
       ]);
       propertiesData = await loadBackendProperties(localProperties, onlineProperties);
       currentLanguage = detectLanguage();
+      if (redirectLegacyPropertyPage()) return;
       currentText = pickTranslation(homeData.translations, currentLanguage);
 
       updateLanguageState();
