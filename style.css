@@ -4139,6 +4139,17 @@ a.language-option {
   text-decoration: none;
 }
 
+.footer-legal-bar .footer-cookie-settings {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.footer-legal-bar .footer-cookie-settings:hover,
+.footer-legal-bar .footer-cookie-settings:focus-visible,
 .footer-legal-bar a:hover,
 .footer-legal-bar a:focus-visible {
   color: #fff;
