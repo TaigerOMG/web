@@ -258,6 +258,255 @@
           ]
         }
       ]
+    },
+    "fr": {
+      "seo_title": "Mentions légales | LacostaHaus",
+      "seo_description": "Mentions légales de lacostahaus.com : titulaire du site, conditions d'utilisation, propriété intellectuelle et droit applicable.",
+      "title": "Mentions légales",
+      "updated": "Dernière mise à jour : décembre 2026",
+      "back_home": "Retour à l'accueil",
+      "identity_title": "Titulaire du site",
+      "identity_fields": [
+        {
+          "key": "titular",
+          "label": "Titulaire"
+        },
+        {
+          "key": "nif",
+          "label": "NIF (identifiant fiscal)"
+        },
+        {
+          "key": "domicilio",
+          "label": "Adresse"
+        },
+        {
+          "key": "aicat",
+          "label": "Registre des agents immobiliers de Catalogne (AICAT)"
+        },
+        {
+          "key": "email",
+          "label": "E-mail"
+        },
+        {
+          "key": "telefono",
+          "label": "Téléphone"
+        },
+        {
+          "key": "web",
+          "label": "Site web"
+        }
+      ],
+      "sections": [
+        {
+          "title": "Objet",
+          "paragraphs": [
+            "Les présentes mentions légales régissent l'accès et l'utilisation de lacostahaus.com, site d'information sur des services d'intermédiation immobilière et sur des biens en vente sur la Costa Brava."
+          ]
+        },
+        {
+          "title": "Conditions d'utilisation",
+          "paragraphs": [
+            "L'accès au site est gratuit. Le visiteur s'engage à utiliser son contenu de manière licite et à ne pas nuire au fonctionnement du site ni aux droits de tiers."
+          ]
+        },
+        {
+          "title": "Informations sur les biens",
+          "paragraphs": [
+            "Les fiches des biens sont fournies à titre informatif et ne constituent pas une offre contractuelle. Le prix, les surfaces, la disponibilité et les autres données peuvent changer et doivent être confirmés avant toute opération.",
+            "Certains biens sont commercialisés en collaboration avec d'autres agences ; dans ce cas, c'est indiqué sur la fiche."
+          ]
+        },
+        {
+          "title": "Propriété intellectuelle",
+          "paragraphs": [
+            "Les textes, photographies, plans, logos et la conception du site appartiennent à LacostaHaus ou à des tiers qui en ont autorisé l'utilisation. Leur reproduction ou diffusion sans autorisation préalable est interdite."
+          ]
+        },
+        {
+          "title": "Responsabilité et liens",
+          "paragraphs": [
+            "Le site renvoie vers des services tiers comme WhatsApp, Telegram et Google Maps. LacostaHaus n'est pas responsable du contenu ni du fonctionnement de ces services, ni des interruptions techniques indépendantes de sa volonté."
+          ]
+        },
+        {
+          "title": "Protection des données et cookies",
+          "paragraphs": [
+            "Le traitement des données personnelles et l'utilisation des cookies sont expliqués dans la politique de confidentialité et la politique de cookies de ce site."
+          ]
+        },
+        {
+          "title": "Droit applicable",
+          "paragraphs": [
+            "Les présentes mentions sont régies par le droit espagnol, notamment la loi 34/2002 sur les services de la société de l'information et le commerce électronique (LSSI-CE)."
+          ]
+        }
+      ]
+    },
+    "de": {
+      "seo_title": "Impressum | LacostaHaus",
+      "seo_description": "Impressum von lacostahaus.com: Betreiber der Website, Nutzungsbedingungen, geistiges Eigentum und anwendbares Recht.",
+      "title": "Impressum",
+      "updated": "Letzte Aktualisierung: Dezember 2026",
+      "back_home": "Zur Startseite",
+      "identity_title": "Betreiber der Website",
+      "identity_fields": [
+        {
+          "key": "titular",
+          "label": "Inhaber"
+        },
+        {
+          "key": "nif",
+          "label": "Steuernummer (NIF)"
+        },
+        {
+          "key": "domicilio",
+          "label": "Anschrift"
+        },
+        {
+          "key": "aicat",
+          "label": "Register der Immobilienmakler Kataloniens (AICAT)"
+        },
+        {
+          "key": "email",
+          "label": "E-Mail"
+        },
+        {
+          "key": "telefono",
+          "label": "Telefon"
+        },
+        {
+          "key": "web",
+          "label": "Website"
+        }
+      ],
+      "sections": [
+        {
+          "title": "Gegenstand",
+          "paragraphs": [
+            "Dieses Impressum regelt den Zugang zu und die Nutzung von lacostahaus.com, einer Informationswebsite über Immobilienvermittlung und Immobilien zum Verkauf an der Costa Brava."
+          ]
+        },
+        {
+          "title": "Nutzungsbedingungen",
+          "paragraphs": [
+            "Der Zugang zur Website ist kostenlos. Besucher verpflichten sich, die Inhalte rechtmäßig zu nutzen und weder den Betrieb der Website noch Rechte Dritter zu beeinträchtigen."
+          ]
+        },
+        {
+          "title": "Angaben zu den Immobilien",
+          "paragraphs": [
+            "Die Immobilienangebote dienen nur der Information und stellen kein Vertragsangebot dar. Preis, Flächen, Verfügbarkeit und weitere Angaben können sich ändern und müssen vor jedem Geschäft bestätigt werden.",
+            "Einige Immobilien werden in Zusammenarbeit mit anderen Agenturen vermarktet; in diesem Fall ist das im jeweiligen Angebot angegeben."
+          ]
+        },
+        {
+          "title": "Geistiges Eigentum",
+          "paragraphs": [
+            "Texte, Fotos, Pläne, Logos und das Design der Website gehören LacostaHaus oder Dritten, die ihre Nutzung genehmigt haben. Vervielfältigung oder Verbreitung ohne vorherige Erlaubnis ist nicht gestattet."
+          ]
+        },
+        {
+          "title": "Haftung und Links",
+          "paragraphs": [
+            "Die Website verlinkt auf Dienste Dritter wie WhatsApp, Telegram und Google Maps. LacostaHaus ist weder für deren Inhalte oder Funktion noch für technische Unterbrechungen außerhalb seines Einflussbereichs verantwortlich."
+          ]
+        },
+        {
+          "title": "Datenschutz und Cookies",
+          "paragraphs": [
+            "Die Verarbeitung personenbezogener Daten und die Verwendung von Cookies sind in der Datenschutzerklärung und der Cookie-Richtlinie dieser Website erläutert."
+          ]
+        },
+        {
+          "title": "Anwendbares Recht",
+          "paragraphs": [
+            "Dieses Impressum unterliegt spanischem Recht, insbesondere dem Gesetz 34/2002 über Dienste der Informationsgesellschaft und den elektronischen Handel (LSSI-CE)."
+          ]
+        }
+      ]
+    },
+    "ru": {
+      "seo_title": "Правовая информация | LacostaHaus",
+      "seo_description": "Правовая информация сайта lacostahaus.com: владелец сайта, условия использования, интеллектуальная собственность и применимое право.",
+      "title": "Правовая информация",
+      "updated": "Последнее обновление: декабрь 2026 г.",
+      "back_home": "На главную",
+      "identity_title": "Владелец сайта",
+      "identity_fields": [
+        {
+          "key": "titular",
+          "label": "Владелец"
+        },
+        {
+          "key": "nif",
+          "label": "NIF (налоговый номер)"
+        },
+        {
+          "key": "domicilio",
+          "label": "Адрес"
+        },
+        {
+          "key": "aicat",
+          "label": "Реестр агентов по недвижимости Каталонии (AICAT)"
+        },
+        {
+          "key": "email",
+          "label": "Эл. почта"
+        },
+        {
+          "key": "telefono",
+          "label": "Телефон"
+        },
+        {
+          "key": "web",
+          "label": "Сайт"
+        }
+      ],
+      "sections": [
+        {
+          "title": "Предмет",
+          "paragraphs": [
+            "Эта правовая информация регулирует доступ к сайту lacostahaus.com и его использование. Это информационный сайт об услугах посредничества в сделках с недвижимостью и об объектах на продажу на Коста-Браве."
+          ]
+        },
+        {
+          "title": "Условия использования",
+          "paragraphs": [
+            "Доступ к сайту бесплатный. Посетитель обязуется использовать его содержимое законно и не мешать работе сайта и правам третьих лиц."
+          ]
+        },
+        {
+          "title": "Информация об объектах",
+          "paragraphs": [
+            "Описания объектов носят информационный характер и не являются офертой. Цена, площади, наличие и другие данные могут меняться и должны быть подтверждены перед любой сделкой.",
+            "Некоторые объекты продаются совместно с другими агентствами; в таком случае это указано в описании объекта."
+          ]
+        },
+        {
+          "title": "Интеллектуальная собственность",
+          "paragraphs": [
+            "Тексты, фотографии, планы, логотипы и дизайн сайта принадлежат LacostaHaus или третьим лицам, разрешившим их использование. Их воспроизведение или распространение без предварительного разрешения запрещено."
+          ]
+        },
+        {
+          "title": "Ответственность и ссылки",
+          "paragraphs": [
+            "Сайт содержит ссылки на сторонние сервисы, такие как WhatsApp, Telegram и Google Maps. LacostaHaus не отвечает за их содержимое и работу, а также за технические сбои вне её контроля."
+          ]
+        },
+        {
+          "title": "Защита данных и cookie",
+          "paragraphs": [
+            "Обработка персональных данных и использование cookie описаны в политике конфиденциальности и политике cookie этого сайта."
+          ]
+        },
+        {
+          "title": "Применимое право",
+          "paragraphs": [
+            "Настоящая правовая информация регулируется законодательством Испании, в частности Законом 34/2002 об услугах информационного общества и электронной торговле (LSSI-CE)."
+          ]
+        }
+      ]
     }
   }
 }

@@ -2,423 +2,687 @@
   "translations": {
     "es": {
       "seo_title": "Política de cookies | LacostaHaus",
-      "seo_description": "Política de cookies de LacostaHaus: qué cookies usamos, para qué sirven y cómo aceptar o rechazar las cookies de medición.",
+      "seo_description": "Qué cookies usa LacostaHaus, quién las instala, para qué sirven, cuánto duran y cómo aceptarlas, rechazarlas o cambiar tu decisión.",
       "title": "Política de cookies",
-      "updated": "Última actualización: diciembre de 2026",
-      "intro_title": "1. ¿Qué son las cookies?",
-      "intro": [
-        "Las cookies son pequeños archivos que una página web puede guardar en el navegador del usuario para recordar información sobre su visita, facilitar el funcionamiento de la página o realizar mediciones de uso.",
-        "En esta web usamos cookies técnicas necesarias para que la página funcione correctamente. Además, solo si el usuario acepta, podemos usar cookies de medición mediante Google Tag Manager para analizar el uso de la web y mejorar su contenido."
-      ],
-      "responsible_title": "2. Responsable de la web",
-      "responsible": [
-        "Sitio web: LacostaHaus",
-        "Dominio: https://lacostahaus.com",
-        "Correo electrónico de contacto: lacostahaus@gmail.com"
-      ],
-      "types_title": "3. Tipos de cookies utilizadas",
-      "technical_title": "Cookies técnicas necesarias",
-      "technical_text": "Son necesarias para el funcionamiento básico de la web, por ejemplo para recordar la elección del usuario sobre las cookies. Estas cookies no requieren consentimiento previo cuando son estrictamente necesarias para prestar el servicio solicitado.",
-      "analytics_title": "Cookies de medición o analíticas",
-      "analytics_text": "Solo se activan si el usuario pulsa \"Aceptar cookies\". Se utilizan para obtener información agregada sobre el uso de la página mediante Google Tag Manager y las etiquetas que puedan configurarse dentro de esta herramienta, como Google Analytics si se incorpora en el contenedor.",
-      "table_title": "4. Tabla orientativa de cookies",
-      "table_headers": [
-        "Cookie o tecnología",
-        "Tipo",
-        "Finalidad",
-        "Duración orientativa"
-      ],
-      "table_rows": [
-        [
-          "lacostahaus_cookie_consent",
-          "Técnica",
-          "Guardar si el usuario ha aceptado o rechazado las cookies de medición.",
-          "Persistente en el navegador hasta que el usuario borre los datos locales."
-        ],
-        [
-          "Google Tag Manager",
-          "Medición / gestión de etiquetas",
-          "Cargar etiquetas de medición solo cuando el usuario acepta cookies.",
-          "Depende de las etiquetas configuradas en Google Tag Manager."
-        ],
-        [
-          "Google Analytics, si está configurado en GTM",
-          "Analítica",
-          "Analizar visitas, páginas vistas y uso de la web de forma estadística.",
-          "Según configuración de Google Analytics y del navegador del usuario."
-        ]
-      ],
-      "consent_title": "5. Cómo aceptar, rechazar o retirar el consentimiento",
-      "consent": [
-        "Al entrar en la web, el usuario puede aceptar o rechazar las cookies de medición desde el banner de cookies.",
-        "Si el usuario rechaza las cookies, no se cargan las cookies de medición mediante Google Tag Manager.",
-        "Puedes cambiar de opinión en cualquier momento desde el enlace «Configurar cookies», al pie de todas las páginas. Si retiras el consentimiento, se borran las cookies de medición y dejan de cargarse."
-      ],
-      "browser_title": "6. Cómo borrar o bloquear cookies desde el navegador",
-      "browser": [
-        "El usuario puede permitir, bloquear o eliminar cookies desde la configuración del navegador que utilice, por ejemplo Chrome, Edge, Firefox, Safari u otros navegadores.",
-        "La forma exacta de hacerlo depende del navegador y de la versión instalada."
-      ],
-      "third_title": "7. Cookies de terceros",
-      "third": [
-        "Si el usuario acepta las cookies de medición, Google Tag Manager puede cargar servicios de Google u otras etiquetas configuradas por el titular de la web. Estas herramientas pueden tratar información técnica sobre la navegación, como páginas visitadas, dispositivo, navegador o datos aproximados de uso.",
-        "LacostaHaus recomienda revisar también las políticas de privacidad y cookies de los terceros que puedan intervenir cuando se activen estas herramientas."
-      ],
-      "changes_title": "8. Cambios en la política de cookies",
-      "changes": [
-        "Esta política puede actualizarse si cambian las cookies utilizadas, las herramientas de medición, la normativa aplicable o la configuración de la web."
-      ],
-      "back_home": "Volver al inicio"
+      "updated": "Última actualización: 28 de diciembre de 2026",
+      "back_home": "Volver al inicio",
+      "sections": [
+        {
+          "title": "1. Qué son las cookies",
+          "paragraphs": [
+            "Las cookies son pequeños archivos que una web guarda en tu navegador para recordar información de tu visita. Esta política también cubre tecnologías parecidas, como el almacenamiento local del navegador, que usamos para recordar tus elecciones."
+          ]
+        },
+        {
+          "title": "2. Quién es el responsable",
+          "paragraphs": [
+            "El responsable de esta web es Sergiu Crudu, que trabaja con el nombre comercial LacostaHaus. Contacto: lacostahaus@gmail.com y +34 722 279 795. El resto de datos están en el <a href=\"../aviso-legal/\">aviso legal</a>."
+          ]
+        },
+        {
+          "title": "3. Qué usamos y para qué",
+          "paragraphs": [
+            "<strong>Técnicas (propias, no necesitan consentimiento).</strong> Guardan tu elección sobre las cookies y el idioma en el que ves la web. Sin ellas, la web no podría recordar lo que has decidido.",
+            "<strong>Analíticas (de Google, solo si aceptas).</strong> Usamos Google Analytics 4, a través de Google Tag Manager, para contar las visitas y saber qué páginas interesan más. Solo las usamos para estadísticas de uso de la web.",
+            "<strong>Mapas (de Google, solo si aceptas).</strong> Las fichas de los inmuebles muestran la ubicación con Google Maps. Al cargar un mapa, Google instala sus propias cookies. Si no has aceptado, el mapa no se carga hasta que pulses «Mostrar mapa», y siempre puedes abrir la ubicación directamente en Google Maps."
+          ]
+        },
+        {
+          "title": "4. Lista de cookies",
+          "table": {
+            "headers": [
+              "Nombre",
+              "Titular",
+              "Finalidad",
+              "Duración",
+              "¿Necesita consentimiento?"
+            ],
+            "rows": [
+              [
+                "lacostahaus_cookie_consent (almacenamiento local)",
+                "LacostaHaus",
+                "Guardar tu elección sobre las cookies",
+                "12 meses",
+                "No"
+              ],
+              [
+                "lacostahaus_beta_language (almacenamiento local)",
+                "LacostaHaus",
+                "Recordar el idioma de la web",
+                "Hasta que borres los datos del navegador",
+                "No"
+              ],
+              [
+                "_ga",
+                "Google (Google Analytics)",
+                "Distinguir visitantes de forma estadística",
+                "2 años",
+                "Sí"
+              ],
+              [
+                "_ga_H9EB6D1TMY",
+                "Google (Google Analytics)",
+                "Mantener el estado de la sesión para las estadísticas",
+                "2 años",
+                "Sí"
+              ],
+              [
+                "NID, __Secure-ENID, SOCS y otras del dominio google.com",
+                "Google (Google Maps)",
+                "Las instala Google al mostrar un mapa: preferencias, seguridad y, según la configuración de tu cuenta de Google, publicidad",
+                "NID: 6 meses. __Secure-ENID y SOCS: 13 meses",
+                "Sí"
+              ]
+            ]
+          },
+          "after": [
+            "Las cookies de Google y su duración las decide Google y pueden cambiar. Puedes consultarlas en <a href=\"https://policies.google.com/technologies/cookies\" target=\"_blank\" rel=\"noopener\">cómo usa Google las cookies</a>."
+          ]
+        },
+        {
+          "title": "5. Cómo aceptar, rechazar o cambiar tu decisión",
+          "paragraphs": [
+            "La primera vez que entras te mostramos un aviso con dos botones iguales: «Aceptar cookies» y «Rechazar cookies». Mientras no elijas, no se instala ninguna cookie opcional.",
+            "Puedes cambiar de opinión en cualquier momento desde el enlace «Configurar cookies», al pie de todas las páginas, o desde este botón: <button type=\"button\" class=\"cookie-settings-inline\" data-cookie-settings>Configurar cookies</button>",
+            "Si retiras el consentimiento, borramos las cookies de Google Analytics de nuestro dominio y dejamos de cargar Google Analytics y los mapas. Las cookies que Google haya guardado en su propio dominio (google.com) solo se pueden borrar desde tu navegador o desde tu cuenta de Google.",
+            "Te volveremos a preguntar pasados 12 meses, o antes si cambia esta política."
+          ]
+        },
+        {
+          "title": "6. Transferencias internacionales",
+          "paragraphs": [
+            "Google puede tratar estos datos en Estados Unidos. Google LLC está adherida al Marco de Privacidad de Datos UE-EE. UU., que cuenta con una decisión de adecuación de la Comisión Europea de 10 de julio de 2023. Más información en la <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener\">política de privacidad de Google</a>."
+          ]
+        },
+        {
+          "title": "7. Cómo bloquear o borrar cookies desde el navegador",
+          "paragraphs": [
+            "También puedes bloquear o borrar las cookies desde tu navegador: <a href=\"https://support.google.com/chrome/answer/95647\" target=\"_blank\" rel=\"noopener\">Chrome</a>, <a href=\"https://support.mozilla.org/kb/clear-cookies-and-site-data-firefox\" target=\"_blank\" rel=\"noopener\">Firefox</a>, <a href=\"https://support.apple.com/guide/safari/manage-cookies-sfri11471/mac\" target=\"_blank\" rel=\"noopener\">Safari</a> y <a href=\"https://support.microsoft.com/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09\" target=\"_blank\" rel=\"noopener\">Edge</a>. Si bloqueas todas las cookies, la web seguirá funcionando, pero no podrá recordar tus elecciones."
+          ]
+        },
+        {
+          "title": "8. Otros servicios que no instalan cookies",
+          "paragraphs": [
+            "Para mostrar el catálogo de inmuebles y los precios en otras monedas, la web consulta dos servicios externos: Supabase (base de datos de los inmuebles) y Frankfurter (tipos de cambio del euro). Estas consultas no instalan cookies, aunque, como cualquier conexión en internet, el servicio recibe la dirección IP de tu dispositivo."
+          ]
+        },
+        {
+          "title": "9. Cambios en esta política",
+          "paragraphs": [
+            "Si cambiamos las cookies que usamos, actualizaremos esta página y la fecha de arriba, y te volveremos a pedir el consentimiento si hace falta."
+          ]
+        }
+      ]
     },
     "en": {
       "seo_title": "Cookie policy | LacostaHaus",
-      "seo_description": "LacostaHaus cookie policy: what cookies are used, what they are for and how to accept or reject measurement cookies.",
+      "seo_description": "Which cookies LacostaHaus uses, who sets them, what they are for, how long they last and how to accept, reject or change your choice.",
       "title": "Cookie policy",
-      "updated": "Last updated: December 2026",
-      "intro_title": "1. What are cookies?",
-      "intro": [
-        "Cookies are small files that a website may store in the user's browser to remember information about the visit, enable website functionality or measure website usage.",
-        "This website uses essential technical cookies required for the website to work properly. In addition, only if the user accepts, measurement cookies may be used through Google Tag Manager to analyze website usage and improve its content."
-      ],
-      "responsible_title": "2. Website owner",
-      "responsible": [
-        "Website: LacostaHaus",
-        "Domain: https://lacostahaus.com",
-        "Contact email: lacostahaus@gmail.com"
-      ],
-      "types_title": "3. Types of cookies used",
-      "technical_title": "Essential technical cookies",
-      "technical_text": "These are necessary for the basic operation of the website, for example to remember the user's cookie choice. Strictly necessary cookies do not require prior consent when they are essential to provide the requested service.",
-      "analytics_title": "Measurement or analytics cookies",
-      "analytics_text": "These are only activated if the user clicks \"Accept cookies\". They are used to obtain aggregated information about website usage through Google Tag Manager and any tags configured within that tool, such as Google Analytics if included in the container.",
-      "table_title": "4. Indicative cookie table",
-      "table_headers": [
-        "Cookie or technology",
-        "Type",
-        "Purpose",
-        "Approximate duration"
-      ],
-      "table_rows": [
-        [
-          "lacostahaus_cookie_consent",
-          "Technical",
-          "Stores whether the user has accepted or rejected measurement cookies.",
-          "Persistent in the browser until the user deletes local site data."
-        ],
-        [
-          "Google Tag Manager",
-          "Measurement / tag management",
-          "Loads measurement tags only when the user accepts cookies.",
-          "Depends on the tags configured in Google Tag Manager."
-        ],
-        [
-          "Google Analytics, if configured in GTM",
-          "Analytics",
-          "Analyzes visits, page views and website usage statistically.",
-          "Depends on Google Analytics settings and the user's browser."
-        ]
-      ],
-      "consent_title": "5. How to accept, reject or withdraw consent",
-      "consent": [
-        "When entering the website, the user can accept or reject measurement cookies through the cookie banner.",
-        "If the user rejects cookies, measurement cookies are not loaded through Google Tag Manager.",
-        "You can change your mind at any time using the «Cookie settings» link at the bottom of every page. If you withdraw consent, the measurement cookies are deleted and no longer load."
-      ],
-      "browser_title": "6. How to delete or block cookies in the browser",
-      "browser": [
-        "The user can allow, block or delete cookies from the settings of the browser used, such as Chrome, Edge, Firefox, Safari or others.",
-        "The exact steps depend on the browser and installed version."
-      ],
-      "third_title": "7. Third-party cookies",
-      "third": [
-        "If the user accepts measurement cookies, Google Tag Manager may load Google services or other tags configured by the website owner. These tools may process technical browsing information such as pages visited, device, browser or approximate usage data.",
-        "LacostaHaus recommends also reviewing the privacy and cookie policies of any third parties involved when these tools are activated."
-      ],
-      "changes_title": "8. Changes to this cookie policy",
-      "changes": [
-        "This policy may be updated if the cookies used, measurement tools, applicable regulations or website configuration change."
-      ],
-      "back_home": "Back to home"
+      "updated": "Last updated: 28 December 2026",
+      "back_home": "Back to home",
+      "sections": [
+        {
+          "title": "1. What cookies are",
+          "paragraphs": [
+            "Cookies are small files that a website stores in your browser to remember information about your visit. This policy also covers similar technologies, such as the browser's local storage, which we use to remember your choices."
+          ]
+        },
+        {
+          "title": "2. Who is responsible",
+          "paragraphs": [
+            "This website is run by Sergiu Crudu, trading as LacostaHaus. Contact: lacostahaus@gmail.com and +34 722 279 795. Further details are in the <a href=\"../aviso-legal/\">legal notice</a>."
+          ]
+        },
+        {
+          "title": "3. What we use and why",
+          "paragraphs": [
+            "<strong>Technical (our own, no consent needed).</strong> They store your cookie choice and the language you view the website in. Without them, the website could not remember what you decided.",
+            "<strong>Analytics (Google, only if you accept).</strong> We use Google Analytics 4, through Google Tag Manager, to count visits and see which pages are most popular. We only use them for website usage statistics.",
+            "<strong>Maps (Google, only if you accept).</strong> Property pages show the location with Google Maps. When a map loads, Google sets its own cookies. If you have not accepted, the map does not load until you click «Show map», and you can always open the location directly in Google Maps."
+          ]
+        },
+        {
+          "title": "4. List of cookies",
+          "table": {
+            "headers": [
+              "Name",
+              "Provider",
+              "Purpose",
+              "Duration",
+              "Consent needed?"
+            ],
+            "rows": [
+              [
+                "lacostahaus_cookie_consent (local storage)",
+                "LacostaHaus",
+                "Store your cookie choice",
+                "12 months",
+                "No"
+              ],
+              [
+                "lacostahaus_beta_language (local storage)",
+                "LacostaHaus",
+                "Remember the website language",
+                "Until you clear your browser data",
+                "No"
+              ],
+              [
+                "_ga",
+                "Google (Google Analytics)",
+                "Distinguish visitors for statistics",
+                "2 years",
+                "Yes"
+              ],
+              [
+                "_ga_H9EB6D1TMY",
+                "Google (Google Analytics)",
+                "Keep the session state for statistics",
+                "2 years",
+                "Yes"
+              ],
+              [
+                "NID, __Secure-ENID, SOCS and others on google.com",
+                "Google (Google Maps)",
+                "Set by Google when a map is shown: preferences, security and, depending on your Google account settings, advertising",
+                "NID: 6 months. __Secure-ENID and SOCS: 13 months",
+                "Yes"
+              ]
+            ]
+          },
+          "after": [
+            "Google decides its cookies and their duration, and they may change. You can check them in <a href=\"https://policies.google.com/technologies/cookies\" target=\"_blank\" rel=\"noopener\">how Google uses cookies</a>."
+          ]
+        },
+        {
+          "title": "5. How to accept, reject or change your choice",
+          "paragraphs": [
+            "The first time you visit, we show a notice with two equal buttons: «Accept cookies» and «Reject cookies». Until you choose, no optional cookies are set.",
+            "You can change your mind at any time with the «Cookie settings» link at the bottom of every page, or with this button: <button type=\"button\" class=\"cookie-settings-inline\" data-cookie-settings>Cookie settings</button>",
+            "If you withdraw consent, we delete the Google Analytics cookies on our domain and stop loading Google Analytics and the maps. Cookies that Google has stored on its own domain (google.com) can only be deleted from your browser or your Google account.",
+            "We will ask you again after 12 months, or sooner if this policy changes."
+          ]
+        },
+        {
+          "title": "6. International transfers",
+          "paragraphs": [
+            "Google may process this data in the United States. Google LLC participates in the EU-US Data Privacy Framework, covered by a European Commission adequacy decision of 10 July 2023. More information in <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener\">Google's privacy policy</a>."
+          ]
+        },
+        {
+          "title": "7. How to block or delete cookies in your browser",
+          "paragraphs": [
+            "You can also block or delete cookies in your browser: <a href=\"https://support.google.com/chrome/answer/95647\" target=\"_blank\" rel=\"noopener\">Chrome</a>, <a href=\"https://support.mozilla.org/kb/clear-cookies-and-site-data-firefox\" target=\"_blank\" rel=\"noopener\">Firefox</a>, <a href=\"https://support.apple.com/guide/safari/manage-cookies-sfri11471/mac\" target=\"_blank\" rel=\"noopener\">Safari</a> and <a href=\"https://support.microsoft.com/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09\" target=\"_blank\" rel=\"noopener\">Edge</a>. If you block all cookies, the website will still work, but it will not be able to remember your choices."
+          ]
+        },
+        {
+          "title": "8. Other services that set no cookies",
+          "paragraphs": [
+            "To show the property catalogue and prices in other currencies, the website queries two external services: Supabase (the property database) and Frankfurter (euro exchange rates). These requests set no cookies, although, as with any internet connection, the service receives your device's IP address."
+          ]
+        },
+        {
+          "title": "9. Changes to this policy",
+          "paragraphs": [
+            "If we change the cookies we use, we will update this page and the date above, and ask for your consent again if needed."
+          ]
+        }
+      ]
     },
     "fr": {
       "seo_title": "Politique de cookies | LacostaHaus",
-      "seo_description": "Politique de cookies de LacostaHaus : quels cookies sont utilisés, à quoi ils servent et comment accepter ou refuser les cookies de mesure.",
+      "seo_description": "Quels cookies LacostaHaus utilise, qui les dépose, à quoi ils servent, leur durée et comment les accepter, les refuser ou changer votre choix.",
       "title": "Politique de cookies",
-      "updated": "Dernière mise à jour : décembre 2026",
-      "intro_title": "1. Que sont les cookies ?",
-      "intro": [
-        "Les cookies sont de petits fichiers qu'un site web peut enregistrer dans le navigateur de l'utilisateur afin de mémoriser des informations sur sa visite, faciliter le fonctionnement du site ou mesurer son utilisation.",
-        "Ce site utilise des cookies techniques nécessaires à son bon fonctionnement. En outre, uniquement si l'utilisateur l'accepte, des cookies de mesure peuvent être utilisés via Google Tag Manager pour analyser l'utilisation du site et améliorer son contenu."
-      ],
-      "responsible_title": "2. Responsable du site",
-      "responsible": [
-        "Site web : LacostaHaus",
-        "Domaine : https://lacostahaus.com",
-        "E-mail de contact : lacostahaus@gmail.com"
-      ],
-      "types_title": "3. Types de cookies utilisés",
-      "technical_title": "Cookies techniques nécessaires",
-      "technical_text": "Ils sont nécessaires au fonctionnement de base du site, par exemple pour mémoriser le choix de l'utilisateur concernant les cookies. Ces cookies ne nécessitent pas de consentement préalable lorsqu'ils sont strictement nécessaires à la fourniture du service demandé.",
-      "analytics_title": "Cookies de mesure ou d'analyse",
-      "analytics_text": "Ils ne sont activés que si l'utilisateur clique sur « Accepter les cookies ». Ils servent à obtenir des informations agrégées sur l'utilisation du site via Google Tag Manager et les balises qui peuvent être configurées dans cet outil, comme Google Analytics s'il est intégré au conteneur.",
-      "table_title": "4. Tableau indicatif des cookies",
-      "table_headers": [
-        "Cookie ou technologie",
-        "Type",
-        "Finalité",
-        "Durée indicative"
-      ],
-      "table_rows": [
-        [
-          "lacostahaus_cookie_consent",
-          "Technique",
-          "Enregistrer si l'utilisateur a accepté ou refusé les cookies de mesure.",
-          "Persistant dans le navigateur jusqu'à suppression des données locales par l'utilisateur."
-        ],
-        [
-          "Google Tag Manager",
-          "Mesure / gestion des balises",
-          "Charger les balises de mesure uniquement lorsque l'utilisateur accepte les cookies.",
-          "Dépend des balises configurées dans Google Tag Manager."
-        ],
-        [
-          "Google Analytics, si configuré dans GTM",
-          "Analyse",
-          "Analyser statistiquement les visites, pages vues et l'utilisation du site.",
-          "Selon la configuration de Google Analytics et le navigateur de l'utilisateur."
-        ]
-      ],
-      "consent_title": "5. Comment accepter, refuser ou retirer le consentement",
-      "consent": [
-        "En entrant sur le site, l'utilisateur peut accepter ou refuser les cookies de mesure depuis le bandeau de cookies.",
-        "Si l'utilisateur refuse les cookies, les cookies de mesure ne sont pas chargés via Google Tag Manager.",
-        "Vous pouvez changer d'avis à tout moment grâce au lien « Paramètres des cookies », en bas de chaque page. Si vous retirez votre consentement, les cookies de mesure sont supprimés et ne se chargent plus."
-      ],
-      "browser_title": "6. Comment supprimer ou bloquer les cookies dans le navigateur",
-      "browser": [
-        "L'utilisateur peut autoriser, bloquer ou supprimer les cookies depuis les paramètres du navigateur utilisé, par exemple Chrome, Edge, Firefox, Safari ou autres.",
-        "La méthode exacte dépend du navigateur et de sa version."
-      ],
-      "third_title": "7. Cookies de tiers",
-      "third": [
-        "Si l'utilisateur accepte les cookies de mesure, Google Tag Manager peut charger des services Google ou d'autres balises configurées par le titulaire du site. Ces outils peuvent traiter des informations techniques de navigation, comme les pages visitées, l'appareil, le navigateur ou des données approximatives d'utilisation.",
-        "LacostaHaus recommande également de consulter les politiques de confidentialité et de cookies des tiers susceptibles d'intervenir lorsque ces outils sont activés."
-      ],
-      "changes_title": "8. Modifications de la politique de cookies",
-      "changes": [
-        "Cette politique peut être mise à jour si les cookies utilisés, les outils de mesure, la réglementation applicable ou la configuration du site changent."
-      ],
-      "back_home": "Retour à l'accueil"
+      "updated": "Dernière mise à jour : 28 décembre 2026",
+      "back_home": "Retour à l'accueil",
+      "sections": [
+        {
+          "title": "1. Qu'est-ce qu'un cookie",
+          "paragraphs": [
+            "Les cookies sont de petits fichiers qu'un site enregistre dans votre navigateur pour se souvenir d'informations sur votre visite. Cette politique couvre aussi des technologies similaires, comme le stockage local du navigateur, que nous utilisons pour retenir vos choix."
+          ]
+        },
+        {
+          "title": "2. Qui est responsable",
+          "paragraphs": [
+            "Ce site est géré par Sergiu Crudu, sous le nom commercial LacostaHaus. Contact : lacostahaus@gmail.com et +34 722 279 795. Les autres informations figurent dans les <a href=\"../aviso-legal/\">mentions légales</a>."
+          ]
+        },
+        {
+          "title": "3. Ce que nous utilisons et pourquoi",
+          "paragraphs": [
+            "<strong>Techniques (propres, sans consentement).</strong> Ils enregistrent votre choix sur les cookies et la langue dans laquelle vous consultez le site. Sans eux, le site ne pourrait pas se souvenir de votre décision.",
+            "<strong>Mesure d'audience (Google, uniquement si vous acceptez).</strong> Nous utilisons Google Analytics 4, via Google Tag Manager, pour compter les visites et savoir quelles pages intéressent le plus. Nous ne les utilisons que pour des statistiques d'utilisation du site.",
+            "<strong>Cartes (Google, uniquement si vous acceptez).</strong> Les fiches des biens montrent l'emplacement avec Google Maps. Quand une carte se charge, Google dépose ses propres cookies. Si vous n'avez pas accepté, la carte ne se charge que lorsque vous cliquez sur « Afficher la carte », et vous pouvez toujours ouvrir l'emplacement directement dans Google Maps."
+          ]
+        },
+        {
+          "title": "4. Liste des cookies",
+          "table": {
+            "headers": [
+              "Nom",
+              "Fournisseur",
+              "Finalité",
+              "Durée",
+              "Consentement requis ?"
+            ],
+            "rows": [
+              [
+                "lacostahaus_cookie_consent (stockage local)",
+                "LacostaHaus",
+                "Enregistrer votre choix sur les cookies",
+                "12 mois",
+                "Non"
+              ],
+              [
+                "lacostahaus_beta_language (stockage local)",
+                "LacostaHaus",
+                "Retenir la langue du site",
+                "Jusqu'à ce que vous effaciez les données du navigateur",
+                "Non"
+              ],
+              [
+                "_ga",
+                "Google (Google Analytics)",
+                "Distinguer les visiteurs à des fins statistiques",
+                "2 ans",
+                "Oui"
+              ],
+              [
+                "_ga_H9EB6D1TMY",
+                "Google (Google Analytics)",
+                "Conserver l'état de la session pour les statistiques",
+                "2 ans",
+                "Oui"
+              ],
+              [
+                "NID, __Secure-ENID, SOCS et autres du domaine google.com",
+                "Google (Google Maps)",
+                "Déposés par Google à l'affichage d'une carte : préférences, sécurité et, selon les paramètres de votre compte Google, publicité",
+                "NID : 6 mois. __Secure-ENID et SOCS : 13 mois",
+                "Oui"
+              ]
+            ]
+          },
+          "after": [
+            "Google décide de ses cookies et de leur durée, qui peuvent changer. Vous pouvez les consulter dans <a href=\"https://policies.google.com/technologies/cookies\" target=\"_blank\" rel=\"noopener\">comment Google utilise les cookies</a>."
+          ]
+        },
+        {
+          "title": "5. Accepter, refuser ou changer votre choix",
+          "paragraphs": [
+            "Lors de votre première visite, nous affichons un bandeau avec deux boutons identiques : « Accepter les cookies » et « Refuser les cookies ». Tant que vous ne choisissez pas, aucun cookie facultatif n'est déposé.",
+            "Vous pouvez changer d'avis à tout moment grâce au lien « Paramètres des cookies », en bas de chaque page, ou avec ce bouton : <button type=\"button\" class=\"cookie-settings-inline\" data-cookie-settings>Paramètres des cookies</button>",
+            "Si vous retirez votre consentement, nous supprimons les cookies Google Analytics de notre domaine et cessons de charger Google Analytics et les cartes. Les cookies que Google a enregistrés sur son propre domaine (google.com) ne peuvent être supprimés que depuis votre navigateur ou votre compte Google.",
+            "Nous vous reposerons la question au bout de 12 mois, ou plus tôt si cette politique change."
+          ]
+        },
+        {
+          "title": "6. Transferts internationaux",
+          "paragraphs": [
+            "Google peut traiter ces données aux États-Unis. Google LLC adhère au cadre de protection des données UE-États-Unis, couvert par une décision d'adéquation de la Commission européenne du 10 juillet 2023. Plus d'informations dans la <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener\">politique de confidentialité de Google</a>."
+          ]
+        },
+        {
+          "title": "7. Bloquer ou supprimer les cookies dans le navigateur",
+          "paragraphs": [
+            "Vous pouvez aussi bloquer ou supprimer les cookies dans votre navigateur : <a href=\"https://support.google.com/chrome/answer/95647\" target=\"_blank\" rel=\"noopener\">Chrome</a>, <a href=\"https://support.mozilla.org/kb/clear-cookies-and-site-data-firefox\" target=\"_blank\" rel=\"noopener\">Firefox</a>, <a href=\"https://support.apple.com/guide/safari/manage-cookies-sfri11471/mac\" target=\"_blank\" rel=\"noopener\">Safari</a> et <a href=\"https://support.microsoft.com/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09\" target=\"_blank\" rel=\"noopener\">Edge</a>. Si vous bloquez tous les cookies, le site continuera de fonctionner, mais ne pourra pas retenir vos choix."
+          ]
+        },
+        {
+          "title": "8. Autres services sans cookies",
+          "paragraphs": [
+            "Pour afficher le catalogue des biens et les prix dans d'autres devises, le site interroge deux services externes : Supabase (base de données des biens) et Frankfurter (taux de change de l'euro). Ces requêtes ne déposent aucun cookie, même si, comme toute connexion à internet, le service reçoit l'adresse IP de votre appareil."
+          ]
+        },
+        {
+          "title": "9. Modifications de cette politique",
+          "paragraphs": [
+            "Si nous modifions les cookies utilisés, nous mettrons à jour cette page et la date ci-dessus, et vous redemanderons votre consentement si nécessaire."
+          ]
+        }
+      ]
     },
     "de": {
       "seo_title": "Cookie-Richtlinie | LacostaHaus",
-      "seo_description": "Cookie-Richtlinie von LacostaHaus: welche Cookies verwendet werden, wofür sie dienen und wie Mess-Cookies akzeptiert oder abgelehnt werden können.",
+      "seo_description": "Welche Cookies LacostaHaus verwendet, wer sie setzt, wofür sie dienen, wie lange sie gespeichert werden und wie Sie zustimmen, ablehnen oder Ihre Wahl ändern.",
       "title": "Cookie-Richtlinie",
-      "updated": "Letzte Aktualisierung: Dezember 2026",
-      "intro_title": "1. Was sind Cookies?",
-      "intro": [
-        "Cookies sind kleine Dateien, die eine Website im Browser des Nutzers speichern kann, um Informationen über den Besuch zu merken, die Funktion der Website zu ermöglichen oder die Nutzung der Website zu messen.",
-        "Diese Website verwendet notwendige technische Cookies, damit die Website ordnungsgemäß funktioniert. Darüber hinaus können nur mit Zustimmung des Nutzers Mess-Cookies über Google Tag Manager verwendet werden, um die Nutzung der Website zu analysieren und den Inhalt zu verbessern."
-      ],
-      "responsible_title": "2. Verantwortlicher der Website",
-      "responsible": [
-        "Website: LacostaHaus",
-        "Domain: https://lacostahaus.com",
-        "Kontakt-E-Mail: lacostahaus@gmail.com"
-      ],
-      "types_title": "3. Arten der verwendeten Cookies",
-      "technical_title": "Notwendige technische Cookies",
-      "technical_text": "Diese sind für den grundlegenden Betrieb der Website erforderlich, zum Beispiel um die Cookie-Auswahl des Nutzers zu speichern. Streng notwendige Cookies erfordern keine vorherige Zustimmung, wenn sie für die Bereitstellung des angeforderten Dienstes erforderlich sind.",
-      "analytics_title": "Mess- oder Analyse-Cookies",
-      "analytics_text": "Diese werden nur aktiviert, wenn der Nutzer auf „Cookies akzeptieren“ klickt. Sie dienen dazu, aggregierte Informationen über die Nutzung der Website über Google Tag Manager und dort konfigurierte Tags zu erhalten, wie z. B. Google Analytics, falls es im Container eingebunden ist.",
-      "table_title": "4. Orientierende Cookie-Tabelle",
-      "table_headers": [
-        "Cookie oder Technologie",
-        "Typ",
-        "Zweck",
-        "Ungefähre Dauer"
-      ],
-      "table_rows": [
-        [
-          "lacostahaus_cookie_consent",
-          "Technisch",
-          "Speichert, ob der Nutzer Mess-Cookies akzeptiert oder abgelehnt hat.",
-          "Dauerhaft im Browser, bis der Nutzer lokale Websitedaten löscht."
-        ],
-        [
-          "Google Tag Manager",
-          "Messung / Tag-Management",
-          "Lädt Mess-Tags nur, wenn der Nutzer Cookies akzeptiert.",
-          "Hängt von den in Google Tag Manager konfigurierten Tags ab."
-        ],
-        [
-          "Google Analytics, falls in GTM konfiguriert",
-          "Analyse",
-          "Statistische Analyse von Besuchen, Seitenaufrufen und Websitenutzung.",
-          "Je nach Google-Analytics-Konfiguration und Browser des Nutzers."
-        ]
-      ],
-      "consent_title": "5. Zustimmung akzeptieren, ablehnen oder widerrufen",
-      "consent": [
-        "Beim Aufrufen der Website kann der Nutzer Mess-Cookies über das Cookie-Banner akzeptieren oder ablehnen.",
-        "Wenn der Nutzer Cookies ablehnt, werden keine Mess-Cookies über Google Tag Manager geladen.",
-        "Sie können Ihre Entscheidung jederzeit über den Link „Cookie-Einstellungen“ unten auf jeder Seite ändern. Wenn Sie Ihre Einwilligung widerrufen, werden die Messcookies gelöscht und nicht mehr geladen."
-      ],
-      "browser_title": "6. Cookies im Browser löschen oder blockieren",
-      "browser": [
-        "Der Nutzer kann Cookies in den Einstellungen des verwendeten Browsers zulassen, blockieren oder löschen, z. B. in Chrome, Edge, Firefox, Safari oder anderen Browsern.",
-        "Die genauen Schritte hängen vom Browser und der installierten Version ab."
-      ],
-      "third_title": "7. Cookies von Drittanbietern",
-      "third": [
-        "Wenn der Nutzer Mess-Cookies akzeptiert, kann Google Tag Manager Google-Dienste oder andere vom Websitebetreiber konfigurierte Tags laden. Diese Tools können technische Browsing-Informationen verarbeiten, wie besuchte Seiten, Gerät, Browser oder ungefähre Nutzungsdaten.",
-        "LacostaHaus empfiehlt, auch die Datenschutz- und Cookie-Richtlinien der beteiligten Drittanbieter zu prüfen, wenn diese Tools aktiviert werden."
-      ],
-      "changes_title": "8. Änderungen dieser Cookie-Richtlinie",
-      "changes": [
-        "Diese Richtlinie kann aktualisiert werden, wenn sich die verwendeten Cookies, Messwerkzeuge, geltende Vorschriften oder die Website-Konfiguration ändern."
-      ],
-      "back_home": "Zur Startseite"
+      "updated": "Letzte Aktualisierung: 28. Dezember 2026",
+      "back_home": "Zur Startseite",
+      "sections": [
+        {
+          "title": "1. Was Cookies sind",
+          "paragraphs": [
+            "Cookies sind kleine Dateien, die eine Website in Ihrem Browser speichert, um sich an Informationen über Ihren Besuch zu erinnern. Diese Richtlinie gilt auch für ähnliche Technologien wie den lokalen Speicher des Browsers, mit dem wir Ihre Auswahl speichern."
+          ]
+        },
+        {
+          "title": "2. Verantwortlicher",
+          "paragraphs": [
+            "Verantwortlich für diese Website ist Sergiu Crudu, der unter dem Handelsnamen LacostaHaus tätig ist. Kontakt: lacostahaus@gmail.com und +34 722 279 795. Weitere Angaben finden Sie im <a href=\"../aviso-legal/\">Impressum</a>."
+          ]
+        },
+        {
+          "title": "3. Was wir verwenden und wofür",
+          "paragraphs": [
+            "<strong>Technische Cookies (eigene, ohne Einwilligung).</strong> Sie speichern Ihre Cookie-Auswahl und die Sprache, in der Sie die Website ansehen. Ohne sie könnte sich die Website Ihre Entscheidung nicht merken.",
+            "<strong>Analyse (Google, nur mit Ihrer Zustimmung).</strong> Wir nutzen Google Analytics 4 über den Google Tag Manager, um Besuche zu zählen und zu sehen, welche Seiten am meisten interessieren. Wir verwenden sie nur für Nutzungsstatistiken der Website.",
+            "<strong>Karten (Google, nur mit Ihrer Zustimmung).</strong> Die Immobilienseiten zeigen die Lage mit Google Maps. Beim Laden einer Karte setzt Google eigene Cookies. Wenn Sie nicht zugestimmt haben, wird die Karte erst geladen, wenn Sie auf „Karte anzeigen“ klicken, und Sie können den Standort jederzeit direkt in Google Maps öffnen."
+          ]
+        },
+        {
+          "title": "4. Liste der Cookies",
+          "table": {
+            "headers": [
+              "Name",
+              "Anbieter",
+              "Zweck",
+              "Speicherdauer",
+              "Einwilligung nötig?"
+            ],
+            "rows": [
+              [
+                "lacostahaus_cookie_consent (lokaler Speicher)",
+                "LacostaHaus",
+                "Ihre Cookie-Auswahl speichern",
+                "12 Monate",
+                "Nein"
+              ],
+              [
+                "lacostahaus_beta_language (lokaler Speicher)",
+                "LacostaHaus",
+                "Die Sprache der Website speichern",
+                "Bis Sie die Browserdaten löschen",
+                "Nein"
+              ],
+              [
+                "_ga",
+                "Google (Google Analytics)",
+                "Besucher für Statistiken unterscheiden",
+                "2 Jahre",
+                "Ja"
+              ],
+              [
+                "_ga_H9EB6D1TMY",
+                "Google (Google Analytics)",
+                "Den Sitzungsstatus für Statistiken speichern",
+                "2 Jahre",
+                "Ja"
+              ],
+              [
+                "NID, __Secure-ENID, SOCS und weitere der Domain google.com",
+                "Google (Google Maps)",
+                "Werden von Google beim Anzeigen einer Karte gesetzt: Einstellungen, Sicherheit und, je nach den Einstellungen Ihres Google-Kontos, Werbung",
+                "NID: 6 Monate. __Secure-ENID und SOCS: 13 Monate",
+                "Ja"
+              ]
+            ]
+          },
+          "after": [
+            "Google legt seine Cookies und deren Speicherdauer selbst fest; sie können sich ändern. Sie finden sie unter <a href=\"https://policies.google.com/technologies/cookies\" target=\"_blank\" rel=\"noopener\">Wie Google Cookies verwendet</a>."
+          ]
+        },
+        {
+          "title": "5. Zustimmen, ablehnen oder die Wahl ändern",
+          "paragraphs": [
+            "Beim ersten Besuch zeigen wir einen Hinweis mit zwei gleichwertigen Schaltflächen: „Cookies akzeptieren“ und „Cookies ablehnen“. Solange Sie nicht wählen, wird kein optionales Cookie gesetzt.",
+            "Sie können Ihre Entscheidung jederzeit über den Link „Cookie-Einstellungen“ unten auf jeder Seite oder über diese Schaltfläche ändern: <button type=\"button\" class=\"cookie-settings-inline\" data-cookie-settings>Cookie-Einstellungen</button>",
+            "Wenn Sie Ihre Einwilligung widerrufen, löschen wir die Google-Analytics-Cookies unserer Domain und laden weder Google Analytics noch die Karten. Cookies, die Google auf seiner eigenen Domain (google.com) gespeichert hat, können nur über Ihren Browser oder Ihr Google-Konto gelöscht werden.",
+            "Wir fragen Sie nach 12 Monaten erneut, oder früher, wenn sich diese Richtlinie ändert."
+          ]
+        },
+        {
+          "title": "6. Internationale Datenübermittlung",
+          "paragraphs": [
+            "Google kann diese Daten in den USA verarbeiten. Google LLC ist nach dem EU-US-Datenschutzrahmen zertifiziert, für den ein Angemessenheitsbeschluss der Europäischen Kommission vom 10. Juli 2023 gilt. Mehr dazu in der <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener\">Datenschutzerklärung von Google</a>."
+          ]
+        },
+        {
+          "title": "7. Cookies im Browser blockieren oder löschen",
+          "paragraphs": [
+            "Sie können Cookies auch in Ihrem Browser blockieren oder löschen: <a href=\"https://support.google.com/chrome/answer/95647\" target=\"_blank\" rel=\"noopener\">Chrome</a>, <a href=\"https://support.mozilla.org/kb/clear-cookies-and-site-data-firefox\" target=\"_blank\" rel=\"noopener\">Firefox</a>, <a href=\"https://support.apple.com/guide/safari/manage-cookies-sfri11471/mac\" target=\"_blank\" rel=\"noopener\">Safari</a> und <a href=\"https://support.microsoft.com/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09\" target=\"_blank\" rel=\"noopener\">Edge</a>. Wenn Sie alle Cookies blockieren, funktioniert die Website weiterhin, kann sich Ihre Auswahl aber nicht merken."
+          ]
+        },
+        {
+          "title": "8. Weitere Dienste ohne Cookies",
+          "paragraphs": [
+            "Um den Immobilienkatalog und Preise in anderen Währungen anzuzeigen, fragt die Website zwei externe Dienste ab: Supabase (Immobiliendatenbank) und Frankfurter (Euro-Wechselkurse). Diese Abfragen setzen keine Cookies; wie bei jeder Internetverbindung erhält der Dienst jedoch die IP-Adresse Ihres Geräts."
+          ]
+        },
+        {
+          "title": "9. Änderungen dieser Richtlinie",
+          "paragraphs": [
+            "Wenn wir die verwendeten Cookies ändern, aktualisieren wir diese Seite und das Datum oben und bitten Sie bei Bedarf erneut um Ihre Einwilligung."
+          ]
+        }
+      ]
     },
     "ru": {
-      "seo_title": "Политика cookies | LacostaHaus",
-      "seo_description": "Политика cookies LacostaHaus: какие cookies используются, для чего они нужны и как принять или отклонить аналитические cookies.",
-      "title": "Политика cookies",
-      "updated": "Последнее обновление: декабрь 2026",
-      "intro_title": "1. Что такое cookies?",
-      "intro": [
-        "Cookies — это небольшие файлы, которые сайт может сохранять в браузере пользователя, чтобы запоминать информацию о визите, обеспечивать работу сайта или измерять его использование.",
-        "На этом сайте используются необходимые технические cookies для корректной работы. Кроме того, только с согласия пользователя могут использоваться аналитические cookies через Google Tag Manager для анализа использования сайта и улучшения его содержания."
-      ],
-      "responsible_title": "2. Ответственный за сайт",
-      "responsible": [
-        "Сайт: LacostaHaus",
-        "Домен: https://lacostahaus.com",
-        "Контактный e-mail: lacostahaus@gmail.com"
-      ],
-      "types_title": "3. Типы используемых cookies",
-      "technical_title": "Необходимые технические cookies",
-      "technical_text": "Они необходимы для базовой работы сайта, например для сохранения выбора пользователя относительно cookies. Такие cookies не требуют предварительного согласия, если они строго необходимы для предоставления запрошенной услуги.",
-      "analytics_title": "Аналитические cookies",
-      "analytics_text": "Они активируются только если пользователь нажимает «Принять cookies». Они используются для получения агрегированной информации об использовании сайта через Google Tag Manager и настроенные в нем теги, например Google Analytics.",
-      "table_title": "4. Ориентировочная таблица cookies",
-      "table_headers": [
-        "Cookie или технология",
-        "Тип",
-        "Назначение",
-        "Ориентировочный срок"
-      ],
-      "table_rows": [
-        [
-          "lacostahaus_cookie_consent",
-          "Техническая",
-          "Сохраняет, принял или отклонил пользователь аналитические cookies.",
-          "Хранится в браузере до удаления локальных данных сайта пользователем."
-        ],
-        [
-          "Google Tag Manager",
-          "Измерение / управление тегами",
-          "Загружает аналитические теги только после согласия пользователя.",
-          "Зависит от тегов, настроенных в Google Tag Manager."
-        ],
-        [
-          "Google Analytics, если настроен в GTM",
-          "Аналитика",
-          "Статистический анализ посещений, просмотров страниц и использования сайта.",
-          "Зависит от настроек Google Analytics и браузера пользователя."
-        ]
-      ],
-      "consent_title": "5. Как принять, отклонить или отозвать согласие",
-      "consent": [
-        "При входе на сайт пользователь может принять или отклонить аналитические cookies через баннер cookies.",
-        "Если пользователь отклоняет cookies, аналитические cookies через Google Tag Manager не загружаются.",
-        "Вы можете изменить решение в любой момент по ссылке «Настройки cookie» внизу каждой страницы. Если вы отзовёте согласие, файлы cookie для статистики удаляются и больше не загружаются."
-      ],
-      "browser_title": "6. Как удалить или заблокировать cookies в браузере",
-      "browser": [
-        "Пользователь может разрешить, заблокировать или удалить cookies в настройках используемого браузера, например Chrome, Edge, Firefox, Safari или других.",
-        "Точные действия зависят от браузера и установленной версии."
-      ],
-      "third_title": "7. Cookies третьих сторон",
-      "third": [
-        "Если пользователь принимает аналитические cookies, Google Tag Manager может загружать сервисы Google или другие теги, настроенные владельцем сайта. Эти инструменты могут обрабатывать техническую информацию о навигации, такую как посещенные страницы, устройство, браузер или приблизительные данные использования.",
-        "LacostaHaus рекомендует также ознакомиться с политиками конфиденциальности и cookies третьих сторон, которые могут участвовать при активации этих инструментов."
-      ],
-      "changes_title": "8. Изменения этой политики cookies",
-      "changes": [
-        "Эта политика может обновляться при изменении используемых cookies, инструментов измерения, применимых правил или конфигурации сайта."
-      ],
-      "back_home": "Вернуться на главную"
+      "seo_title": "Политика cookie | LacostaHaus",
+      "seo_description": "Какие файлы cookie использует LacostaHaus, кто их устанавливает, для чего они нужны, сколько хранятся и как принять, отклонить или изменить свой выбор.",
+      "title": "Политика cookie",
+      "updated": "Последнее обновление: 28 декабря 2026 г.",
+      "back_home": "На главную",
+      "sections": [
+        {
+          "title": "1. Что такое cookie",
+          "paragraphs": [
+            "Cookie — это небольшие файлы, которые сайт сохраняет в вашем браузере, чтобы запомнить информацию о посещении. Эта политика распространяется и на похожие технологии, например локальное хранилище браузера, в котором мы запоминаем ваш выбор."
+          ]
+        },
+        {
+          "title": "2. Кто отвечает за сайт",
+          "paragraphs": [
+            "Владелец сайта — Сергей Круду (Sergiu Crudu), работающий под торговой маркой LacostaHaus. Контакты: lacostahaus@gmail.com и +34 722 279 795. Остальные данные указаны в разделе <a href=\"../aviso-legal/\">«Правовая информация»</a>."
+          ]
+        },
+        {
+          "title": "3. Что мы используем и зачем",
+          "paragraphs": [
+            "<strong>Технические (собственные, согласие не требуется).</strong> Сохраняют ваш выбор по cookie и язык, на котором вы смотрите сайт. Без них сайт не смог бы запомнить ваше решение.",
+            "<strong>Аналитические (Google, только с вашего согласия).</strong> Мы используем Google Analytics 4 через Google Tag Manager, чтобы считать посещения и понимать, какие страницы интереснее. Мы используем их только для статистики посещаемости сайта.",
+            "<strong>Карты (Google, только с вашего согласия).</strong> На страницах объектов местоположение показано через Google Maps. При загрузке карты Google устанавливает собственные cookie. Если вы не дали согласия, карта загрузится только после нажатия «Показать карту», а местоположение всегда можно открыть прямо в Google Maps."
+          ]
+        },
+        {
+          "title": "4. Список cookie",
+          "table": {
+            "headers": [
+              "Название",
+              "Владелец",
+              "Назначение",
+              "Срок хранения",
+              "Нужно согласие?"
+            ],
+            "rows": [
+              [
+                "lacostahaus_cookie_consent (локальное хранилище)",
+                "LacostaHaus",
+                "Хранит ваш выбор по cookie",
+                "12 месяцев",
+                "Нет"
+              ],
+              [
+                "lacostahaus_beta_language (локальное хранилище)",
+                "LacostaHaus",
+                "Запоминает язык сайта",
+                "Пока вы не очистите данные браузера",
+                "Нет"
+              ],
+              [
+                "_ga",
+                "Google (Google Analytics)",
+                "Различает посетителей для статистики",
+                "2 года",
+                "Да"
+              ],
+              [
+                "_ga_H9EB6D1TMY",
+                "Google (Google Analytics)",
+                "Хранит состояние сеанса для статистики",
+                "2 года",
+                "Да"
+              ],
+              [
+                "NID, __Secure-ENID, SOCS и другие с домена google.com",
+                "Google (Google Maps)",
+                "Устанавливаются Google при показе карты: настройки, безопасность и, в зависимости от настроек вашего аккаунта Google, реклама",
+                "NID: 6 месяцев. __Secure-ENID и SOCS: 13 месяцев",
+                "Да"
+              ]
+            ]
+          },
+          "after": [
+            "Набор cookie Google и сроки их хранения определяет Google, и они могут меняться. Подробнее: <a href=\"https://policies.google.com/technologies/cookies\" target=\"_blank\" rel=\"noopener\">как Google использует cookie</a>."
+          ]
+        },
+        {
+          "title": "5. Как принять, отклонить или изменить выбор",
+          "paragraphs": [
+            "При первом посещении мы показываем уведомление с двумя одинаковыми кнопками: «Принять cookies» и «Отклонить cookies». Пока вы не сделаете выбор, необязательные cookie не устанавливаются.",
+            "Вы можете изменить решение в любой момент по ссылке «Настройки cookie» внизу каждой страницы или с помощью этой кнопки: <button type=\"button\" class=\"cookie-settings-inline\" data-cookie-settings>Настройки cookie</button>",
+            "Если вы отзовёте согласие, мы удалим cookie Google Analytics на нашем домене и перестанем загружать Google Analytics и карты. Cookie, которые Google сохранил на своём домене (google.com), можно удалить только в браузере или в аккаунте Google.",
+            "Мы спросим вас снова через 12 месяцев или раньше, если эта политика изменится."
+          ]
+        },
+        {
+          "title": "6. Международная передача данных",
+          "paragraphs": [
+            "Google может обрабатывать эти данные в США. Google LLC участвует в Рамочной программе ЕС-США по защите данных, на которую распространяется решение Европейской комиссии о достаточности защиты от 10 июля 2023 г. Подробнее — в <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener\">политике конфиденциальности Google</a>."
+          ]
+        },
+        {
+          "title": "7. Как заблокировать или удалить cookie в браузере",
+          "paragraphs": [
+            "Вы также можете заблокировать или удалить cookie в браузере: <a href=\"https://support.google.com/chrome/answer/95647\" target=\"_blank\" rel=\"noopener\">Chrome</a>, <a href=\"https://support.mozilla.org/kb/clear-cookies-and-site-data-firefox\" target=\"_blank\" rel=\"noopener\">Firefox</a>, <a href=\"https://support.apple.com/guide/safari/manage-cookies-sfri11471/mac\" target=\"_blank\" rel=\"noopener\">Safari</a> и <a href=\"https://support.microsoft.com/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09\" target=\"_blank\" rel=\"noopener\">Edge</a>. Если заблокировать все cookie, сайт продолжит работать, но не сможет запомнить ваш выбор."
+          ]
+        },
+        {
+          "title": "8. Другие сервисы без cookie",
+          "paragraphs": [
+            "Чтобы показать каталог объектов и цены в других валютах, сайт обращается к двум внешним сервисам: Supabase (база данных объектов) и Frankfurter (курсы евро). Эти запросы не устанавливают cookie, но, как при любом подключении к интернету, сервис получает IP-адрес вашего устройства."
+          ]
+        },
+        {
+          "title": "9. Изменения этой политики",
+          "paragraphs": [
+            "Если мы изменим используемые cookie, мы обновим эту страницу и дату выше и при необходимости снова попросим ваше согласие."
+          ]
+        }
+      ]
     },
     "ca": {
       "seo_title": "Política de galetes (cookies) | LacostaHaus",
-      "seo_description": "Política de cookies de LacostaHaus: quines cookies utilitzem, per a què serveixen i com acceptar o rebutjar les cookies de mesurament.",
-      "title": "Política de cookies",
-      "updated": "Última actualització: desembre de 2026",
-      "intro_title": "1. Què són les cookies?",
-      "intro": [
-        "Les cookies són petits arxius que una pàgina web pot guardar al navegador de l'usuari per recordar informació sobre la seva visita, facilitar el funcionament de la pàgina o realitzar mesuraments d'ús.",
-        "En aquesta web utilitzem cookies tècniques necessàries perquè la pàgina funcioni correctament. A més, només si l'usuari accepta, podem utilitzar cookies de mesurament mitjançant Google Tag Manager per analitzar l'ús de la web i millorar-ne el contingut."
-      ],
-      "responsible_title": "2. Responsable de la web",
-      "responsible": [
-        "Lloc web: LacostaHaus",
-        "Domini: https://lacostahaus.com",
-        "Correu electrònic de contacte: lacostahaus@gmail.com"
-      ],
-      "types_title": "3. Tipus de cookies utilitzades",
-      "technical_title": "Cookies tècniques necessàries",
-      "technical_text": "Són necessàries per al funcionament bàsic de la web, per exemple per recordar l'elecció de l'usuari sobre les cookies. Aquestes cookies no requereixen consentiment previ quan són estrictament necessàries per prestar el servei sol·licitat.",
-      "analytics_title": "Cookies de mesurament o analítiques",
-      "analytics_text": "Només s'activen si l'usuari prem \"Acceptar cookies\". S'utilitzen per obtenir informació agregada sobre l'ús de la pàgina mitjançant Google Tag Manager i les etiquetes que es puguin configurar dins d'aquesta eina, com Google Analytics si s'incorpora al contenidor.",
-      "table_title": "4. Taula orientativa de cookies",
-      "table_headers": [
-        "Cookie o tecnologia",
-        "Tipus",
-        "Finalitat",
-        "Durada orientativa"
-      ],
-      "table_rows": [
-        [
-          "lacostahaus_cookie_consent",
-          "Tècnica",
-          "Guardar si l'usuari ha acceptat o rebutjat les cookies de mesurament.",
-          "Persistent al navegador fins que l'usuari esborri les dades locals."
-        ],
-        [
-          "Google Tag Manager",
-          "Mesurament / gestió d'etiquetes",
-          "Carregar etiquetes de mesurament només quan l'usuari accepta cookies.",
-          "Depèn de les etiquetes configurades a Google Tag Manager."
-        ],
-        [
-          "Google Analytics, si està configurat a GTM",
-          "Analítica",
-          "Analitzar visites, pàgines vistes i ús de la web de forma estadística.",
-          "Segons la configuració de Google Analytics i del navegador de l'usuari."
-        ]
-      ],
-      "consent_title": "5. Com acceptar, rebutjar o retirar el consentiment",
-      "consent": [
-        "En entrar a la web, l'usuari pot acceptar o rebutjar les cookies de mesurament des del bàner de cookies.",
-        "Si l'usuari rebutja les cookies, no es carreguen les cookies de mesurament mitjançant Google Tag Manager.",
-        "Pots canviar d'opinió en qualsevol moment des de l'enllaç «Configurar cookies», al peu de totes les pàgines. Si retires el consentiment, s'esborren les cookies de mesura i deixen de carregar-se."
-      ],
-      "browser_title": "6. Com esborrar o bloquejar cookies des del navegador",
-      "browser": [
-        "L'usuari pot permetre, bloquejar o eliminar cookies des de la configuració del navegador que utilitzi, per exemple Chrome, Edge, Firefox, Safari o altres navegadors.",
-        "La forma exacta de fer-ho depèn del navegador i de la versió instal·lada."
-      ],
-      "third_title": "7. Cookies de tercers",
-      "third": [
-        "Si l'usuari accepta les cookies de mesurament, Google Tag Manager pot carregar serveis de Google o altres etiquetes configurades pel titular de la web. Aquestes eines poden tractar informació tècnica sobre la navegació, com pàgines visitades, dispositiu, navegador o dades aproximades d'ús.",
-        "LacostaHaus recomana revisar també les polítiques de privacitat i cookies dels tercers que puguin intervenir quan s'activin aquestes eines."
-      ],
-      "changes_title": "8. Canvis en la política de cookies",
-      "changes": [
-        "Aquesta política pot actualitzar-se si canvien les cookies utilitzades, les eines de mesurament, la normativa aplicable o la configuració de la web."
-      ],
-      "back_home": "Tornar a l'inici"
+      "seo_description": "Quines cookies fa servir LacostaHaus, qui les instal·la, per a què serveixen, quant duren i com acceptar-les, rebutjar-les o canviar la teva decisió.",
+      "title": "Política de galetes (cookies)",
+      "updated": "Última actualització: 28 de desembre de 2026",
+      "back_home": "Tornar a l'inici",
+      "sections": [
+        {
+          "title": "1. Què són les cookies",
+          "paragraphs": [
+            "Les cookies són petits arxius que una web desa al teu navegador per recordar informació de la teva visita. Aquesta política també inclou tecnologies semblants, com l'emmagatzematge local del navegador, que fem servir per recordar les teves eleccions."
+          ]
+        },
+        {
+          "title": "2. Qui n'és el responsable",
+          "paragraphs": [
+            "El responsable d'aquesta web és Sergiu Crudu, que treballa amb el nom comercial LacostaHaus. Contacte: lacostahaus@gmail.com i +34 722 279 795. La resta de dades són a l'<a href=\"../aviso-legal/\">avís legal</a>."
+          ]
+        },
+        {
+          "title": "3. Què fem servir i per a què",
+          "paragraphs": [
+            "<strong>Tècniques (pròpies, no necessiten consentiment).</strong> Desen la teva elecció sobre les cookies i l'idioma en què veus la web. Sense elles, la web no podria recordar què has decidit.",
+            "<strong>Analítiques (de Google, només si acceptes).</strong> Fem servir Google Analytics 4, a través de Google Tag Manager, per comptar les visites i saber quines pàgines interessen més. Només les fem servir per a estadístiques d'ús de la web.",
+            "<strong>Mapes (de Google, només si acceptes).</strong> Les fitxes dels immobles mostren la ubicació amb Google Maps. En carregar un mapa, Google instal·la les seves pròpies cookies. Si no has acceptat, el mapa no es carrega fins que premis «Mostrar el mapa», i sempre pots obrir la ubicació directament a Google Maps."
+          ]
+        },
+        {
+          "title": "4. Llista de cookies",
+          "table": {
+            "headers": [
+              "Nom",
+              "Titular",
+              "Finalitat",
+              "Durada",
+              "Cal consentiment?"
+            ],
+            "rows": [
+              [
+                "lacostahaus_cookie_consent (emmagatzematge local)",
+                "LacostaHaus",
+                "Desar la teva elecció sobre les cookies",
+                "12 mesos",
+                "No"
+              ],
+              [
+                "lacostahaus_beta_language (emmagatzematge local)",
+                "LacostaHaus",
+                "Recordar l'idioma de la web",
+                "Fins que esborris les dades del navegador",
+                "No"
+              ],
+              [
+                "_ga",
+                "Google (Google Analytics)",
+                "Distingir visitants de manera estadística",
+                "2 anys",
+                "Sí"
+              ],
+              [
+                "_ga_H9EB6D1TMY",
+                "Google (Google Analytics)",
+                "Mantenir l'estat de la sessió per a les estadístiques",
+                "2 anys",
+                "Sí"
+              ],
+              [
+                "NID, __Secure-ENID, SOCS i altres del domini google.com",
+                "Google (Google Maps)",
+                "Les instal·la Google en mostrar un mapa: preferències, seguretat i, segons la configuració del teu compte de Google, publicitat",
+                "NID: 6 mesos. __Secure-ENID i SOCS: 13 mesos",
+                "Sí"
+              ]
+            ]
+          },
+          "after": [
+            "Les cookies de Google i la seva durada les decideix Google i poden canviar. Les pots consultar a <a href=\"https://policies.google.com/technologies/cookies\" target=\"_blank\" rel=\"noopener\">com fa servir Google les cookies</a>."
+          ]
+        },
+        {
+          "title": "5. Com acceptar, rebutjar o canviar la teva decisió",
+          "paragraphs": [
+            "La primera vegada que entres et mostrem un avís amb dos botons iguals: «Acceptar cookies» i «Rebutjar cookies». Mentre no triïs, no s'instal·la cap cookie opcional.",
+            "Pots canviar d'opinió en qualsevol moment des de l'enllaç «Configurar cookies», al peu de totes les pàgines, o des d'aquest botó: <button type=\"button\" class=\"cookie-settings-inline\" data-cookie-settings>Configurar cookies</button>",
+            "Si retires el consentiment, esborrem les cookies de Google Analytics del nostre domini i deixem de carregar Google Analytics i els mapes. Les cookies que Google hagi desat al seu propi domini (google.com) només es poden esborrar des del navegador o des del teu compte de Google.",
+            "Et tornarem a preguntar passats 12 mesos, o abans si canvia aquesta política."
+          ]
+        },
+        {
+          "title": "6. Transferències internacionals",
+          "paragraphs": [
+            "Google pot tractar aquestes dades als Estats Units. Google LLC està adherida al Marc de Privacitat de Dades UE-EUA, que té una decisió d'adequació de la Comissió Europea de 10 de juliol de 2023. Més informació a la <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener\">política de privacitat de Google</a>."
+          ]
+        },
+        {
+          "title": "7. Com bloquejar o esborrar cookies des del navegador",
+          "paragraphs": [
+            "També pots bloquejar o esborrar les cookies des del navegador: <a href=\"https://support.google.com/chrome/answer/95647\" target=\"_blank\" rel=\"noopener\">Chrome</a>, <a href=\"https://support.mozilla.org/kb/clear-cookies-and-site-data-firefox\" target=\"_blank\" rel=\"noopener\">Firefox</a>, <a href=\"https://support.apple.com/guide/safari/manage-cookies-sfri11471/mac\" target=\"_blank\" rel=\"noopener\">Safari</a> i <a href=\"https://support.microsoft.com/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09\" target=\"_blank\" rel=\"noopener\">Edge</a>. Si bloqueges totes les cookies, la web continuarà funcionant, però no podrà recordar les teves eleccions."
+          ]
+        },
+        {
+          "title": "8. Altres serveis que no instal·len cookies",
+          "paragraphs": [
+            "Per mostrar el catàleg d'immobles i els preus en altres monedes, la web consulta dos serveis externs: Supabase (base de dades dels immobles) i Frankfurter (tipus de canvi de l'euro). Aquestes consultes no instal·len cookies, tot i que, com qualsevol connexió a internet, el servei rep l'adreça IP del teu dispositiu."
+          ]
+        },
+        {
+          "title": "9. Canvis en aquesta política",
+          "paragraphs": [
+            "Si canviem les cookies que fem servir, actualitzarem aquesta pàgina i la data de dalt, i et tornarem a demanar el consentiment si cal."
+          ]
+        }
+      ]
     }
   }
 }

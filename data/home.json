@@ -186,7 +186,7 @@
       },
       "cookies": {
         "title": "Preferencias de cookies",
-        "text": "Utilizamos cookies técnicas necesarias para que la web funcione y, solo si aceptas, cookies de medición mediante Google Tag Manager.",
+        "text": "En LacostaHaus usamos cookies técnicas propias, necesarias para que la web funcione. Si aceptas, también usaremos cookies de Google para medir las visitas (Google Analytics) y mostrar mapas (Google Maps). Puedes cambiar tu elección cuando quieras en «Configurar cookies», al pie de la página.",
         "accept": "Aceptar cookies",
         "reject": "Rechazar cookies",
         "policy": "Política de cookies"
@@ -351,7 +351,7 @@
       },
       "cookies": {
         "title": "Cookie preferences",
-        "text": "We use essential technical cookies for the website to work and, only if you accept, measurement cookies through Google Tag Manager.",
+        "text": "At LacostaHaus we use our own technical cookies, which the website needs to work. If you accept, we will also use Google cookies to measure visits (Google Analytics) and show maps (Google Maps). You can change your choice at any time under «Cookie settings» at the bottom of the page.",
         "accept": "Accept cookies",
         "reject": "Reject cookies",
         "policy": "Cookie policy"
@@ -516,7 +516,7 @@
       },
       "cookies": {
         "title": "Préférences de cookies",
-        "text": "Nous utilisons des cookies techniques nécessaires au fonctionnement du site et, uniquement si vous acceptez, des cookies de mesure via Google Tag Manager.",
+        "text": "Chez LacostaHaus, nous utilisons nos propres cookies techniques, nécessaires au fonctionnement du site. Si vous acceptez, nous utiliserons aussi des cookies de Google pour mesurer les visites (Google Analytics) et afficher des cartes (Google Maps). Vous pouvez changer votre choix à tout moment via « Paramètres des cookies », en bas de page.",
         "accept": "Accepter les cookies",
         "reject": "Refuser les cookies",
         "policy": "Politique de cookies"
@@ -681,7 +681,7 @@
       },
       "cookies": {
         "title": "Cookie-Einstellungen",
-        "text": "Wir verwenden notwendige technische Cookies für den Betrieb der Website und, nur wenn Sie zustimmen, Mess-Cookies über Google Tag Manager.",
+        "text": "LacostaHaus verwendet eigene technische Cookies, die für den Betrieb der Website nötig sind. Wenn Sie zustimmen, verwenden wir außerdem Cookies von Google, um Besuche zu messen (Google Analytics) und Karten anzuzeigen (Google Maps). Sie können Ihre Wahl jederzeit unter „Cookie-Einstellungen“ unten auf der Seite ändern.",
         "accept": "Cookies akzeptieren",
         "reject": "Cookies ablehnen",
         "policy": "Cookie-Richtlinie"
@@ -846,7 +846,7 @@
       },
       "cookies": {
         "title": "Настройки cookies",
-        "text": "Мы используем необходимые технические cookies для работы сайта и, только если вы согласитесь, аналитические cookies через Google Tag Manager.",
+        "text": "LacostaHaus использует собственные технические файлы cookie, без которых сайт не работает. Если вы согласитесь, мы также будем использовать cookie Google, чтобы считать посещения (Google Analytics) и показывать карты (Google Maps). Изменить выбор можно в любой момент по ссылке «Настройки cookie» внизу страницы.",
         "accept": "Принять cookies",
         "reject": "Отклонить cookies",
         "policy": "Политика cookies"
@@ -1011,7 +1011,7 @@
       },
       "cookies": {
         "title": "Preferències de cookies",
-        "text": "Utilitzem cookies tècniques necessàries perquè la web funcioni i, només si acceptes, cookies de mesurament mitjançant Google Tag Manager.",
+        "text": "A LacostaHaus fem servir cookies tècniques pròpies, necessàries perquè la web funcioni. Si acceptes, també farem servir cookies de Google per mesurar les visites (Google Analytics) i mostrar mapes (Google Maps). Pots canviar la teva elecció quan vulguis a «Configurar cookies», al peu de la pàgina.",
         "accept": "Acceptar cookies",
         "reject": "Rebutjar cookies",
         "policy": "Política de cookies"

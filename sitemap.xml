@@ -666,6 +666,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://lacostahaus.com/aviso-legal/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://lacostahaus.com/ca/aviso-legal/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lacostahaus.com/en/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lacostahaus.com/fr/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lacostahaus.com/de/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lacostahaus.com/ru/aviso-legal/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lacostahaus.com/aviso-legal/"/>
   </url>
   <url>
@@ -674,6 +677,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://lacostahaus.com/aviso-legal/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://lacostahaus.com/ca/aviso-legal/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lacostahaus.com/en/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lacostahaus.com/fr/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lacostahaus.com/de/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lacostahaus.com/ru/aviso-legal/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lacostahaus.com/aviso-legal/"/>
   </url>
   <url>
@@ -682,6 +688,42 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://lacostahaus.com/aviso-legal/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://lacostahaus.com/ca/aviso-legal/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lacostahaus.com/en/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lacostahaus.com/fr/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lacostahaus.com/de/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lacostahaus.com/ru/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lacostahaus.com/aviso-legal/"/>
+  </url>
+  <url>
+    <loc>https://lacostahaus.com/fr/aviso-legal/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lacostahaus.com/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://lacostahaus.com/ca/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lacostahaus.com/en/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lacostahaus.com/fr/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lacostahaus.com/de/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lacostahaus.com/ru/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lacostahaus.com/aviso-legal/"/>
+  </url>
+  <url>
+    <loc>https://lacostahaus.com/de/aviso-legal/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lacostahaus.com/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://lacostahaus.com/ca/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lacostahaus.com/en/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lacostahaus.com/fr/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lacostahaus.com/de/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lacostahaus.com/ru/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lacostahaus.com/aviso-legal/"/>
+  </url>
+  <url>
+    <loc>https://lacostahaus.com/ru/aviso-legal/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lacostahaus.com/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://lacostahaus.com/ca/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lacostahaus.com/en/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lacostahaus.com/fr/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lacostahaus.com/de/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lacostahaus.com/ru/aviso-legal/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lacostahaus.com/aviso-legal/"/>
   </url>
   <url>
@@ -2075,6 +2117,9 @@
     <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://lacostahaus.com/politica-privacidad/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://lacostahaus.com/ca/politica-privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lacostahaus.com/en/politica-privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lacostahaus.com/fr/politica-privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lacostahaus.com/de/politica-privacidad/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://lacostahaus.com/ru/politica-privacidad/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lacostahaus.com/politica-privacidad/"/>
   </url>
@@ -2083,6 +2128,42 @@
     <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://lacostahaus.com/politica-privacidad/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://lacostahaus.com/ca/politica-privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lacostahaus.com/en/politica-privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lacostahaus.com/fr/politica-privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lacostahaus.com/de/politica-privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lacostahaus.com/ru/politica-privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lacostahaus.com/politica-privacidad/"/>
+  </url>
+  <url>
+    <loc>https://lacostahaus.com/en/politica-privacidad/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lacostahaus.com/politica-privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://lacostahaus.com/ca/politica-privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lacostahaus.com/en/politica-privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lacostahaus.com/fr/politica-privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lacostahaus.com/de/politica-privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lacostahaus.com/ru/politica-privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lacostahaus.com/politica-privacidad/"/>
+  </url>
+  <url>
+    <loc>https://lacostahaus.com/fr/politica-privacidad/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lacostahaus.com/politica-privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://lacostahaus.com/ca/politica-privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lacostahaus.com/en/politica-privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lacostahaus.com/fr/politica-privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lacostahaus.com/de/politica-privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lacostahaus.com/ru/politica-privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lacostahaus.com/politica-privacidad/"/>
+  </url>
+  <url>
+    <loc>https://lacostahaus.com/de/politica-privacidad/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lacostahaus.com/politica-privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://lacostahaus.com/ca/politica-privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lacostahaus.com/en/politica-privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lacostahaus.com/fr/politica-privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lacostahaus.com/de/politica-privacidad/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://lacostahaus.com/ru/politica-privacidad/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lacostahaus.com/politica-privacidad/"/>
   </url>
@@ -2091,6 +2172,9 @@
     <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://lacostahaus.com/politica-privacidad/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://lacostahaus.com/ca/politica-privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lacostahaus.com/en/politica-privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lacostahaus.com/fr/politica-privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lacostahaus.com/de/politica-privacidad/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://lacostahaus.com/ru/politica-privacidad/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lacostahaus.com/politica-privacidad/"/>
   </url>

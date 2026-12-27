@@ -1,10 +1,29 @@
 (function () {
   const CONSENT_KEY = "lacostahaus_cookie_consent";
+  // La decisión sobre cookies caduca a los 12 meses o cuando cambia la política (AEPD: no más de 24 meses)
+  const CONSENT_VERSION = "2026-12-28";
+  const CONSENT_MAX_AGE = 365 * 24 * 60 * 60 * 1000;
+  function readConsent() {
+    try {
+      const data = JSON.parse(localStorage.getItem(CONSENT_KEY) || "null");
+      if (!data || data.p !== CONSENT_VERSION || !(Date.now() - data.t < CONSENT_MAX_AGE)) return null;
+      return data.v === "accepted" || data.v === "rejected" ? data.v : null;
+    } catch (error) {
+      return null;
+    }
+  }
+  function writeConsent(value) {
+    try {
+      localStorage.setItem(CONSENT_KEY, JSON.stringify({ v: value, t: Date.now(), p: CONSENT_VERSION }));
+    } catch (error) {
+      // sin almacenamiento: el aviso volverá a salir en la próxima visita
+    }
+  }
   const LANG_KEY = "lacostahaus_beta_language";
   const SCROLL_RESTORE_KEY = "lacostahaus_restore_scroll";
   const scriptUrl = document.currentScript ? document.currentScript.src : window.location.href;
   const baseUrl = new URL(".", scriptUrl);
-  const DATA_VERSION = "20261227-mixto18";
+  const DATA_VERSION = "20261228-mixto19";
   const page = document.body.dataset.page || "home";
 
   // Direcciones de la web anterior con ?lang=xx (el idioma se cambiaba así): se llevan a la página
@@ -100,12 +119,39 @@
   let propertyGalleryIndex = 0;
 
   const propertyMapLabels = {
-    es: "Abrir ubicacion en Google Maps",
-    ca: "Obrir ubicacio a Google Maps",
+    es: "Abrir ubicación en Google Maps",
+    ca: "Obrir la ubicació a Google Maps",
     en: "Open location in Google Maps",
     fr: "Ouvrir l'emplacement dans Google Maps",
-    de: "Standort in Google Maps offnen",
-    ru: "Open location in Google Maps"
+    de: "Standort in Google Maps öffnen",
+    ru: "Открыть местоположение в Google Maps"
+  };
+
+  const mapConsentLabels = {
+      "es": {
+          "text": "Este mapa es de Google Maps. Al mostrarlo, Google instala sus propias cookies.",
+          "show": "Mostrar mapa"
+      },
+      "ca": {
+          "text": "Aquest mapa és de Google Maps. En mostrar-lo, Google instal·la les seves pròpies cookies.",
+          "show": "Mostrar el mapa"
+      },
+      "en": {
+          "text": "This map is from Google Maps. When it loads, Google sets its own cookies.",
+          "show": "Show map"
+      },
+      "fr": {
+          "text": "Cette carte provient de Google Maps. En l'affichant, Google dépose ses propres cookies.",
+          "show": "Afficher la carte"
+      },
+      "de": {
+          "text": "Diese Karte stammt von Google Maps. Beim Anzeigen setzt Google eigene Cookies.",
+          "show": "Karte anzeigen"
+      },
+      "ru": {
+          "text": "Эта карта загружается из Google Maps. При её показе Google устанавливает собственные cookie.",
+          "show": "Показать карту"
+      }
   };
 
   const videoLoadingLabels = {
@@ -2793,7 +2839,7 @@
     const mapLinkLabel = document.querySelector("[data-property-map-link-label]");
     const mapAddress = document.querySelector("[data-property-map-address]");
     if (mapFrame && media.map_embed) {
-      mapFrame.src = media.map_embed;
+      setupConsentMap(mapFrame, media.map_embed, media.map_url || mapOpenUrl(media.map_embed));
       mapFrame.title = `${propertyText.location_title || propertyMapLabels[currentLanguage] || propertyMapLabels.es}: ${propertyText.location_text || ""}`.trim();
     }
     if (mapSection && !media.map_embed) mapSection.hidden = true;
@@ -2934,6 +2980,41 @@
     };
   }
 
+  // Los mapas de Google instalan cookies de Google: no se cargan sin consentimiento
+  function loadConsentFrame(frame) {
+    const src = frame?.dataset.consentSrc;
+    if (!src) return;
+    frame.src = src;
+    const wrap = frame.closest(".map-wrap");
+    wrap?.classList.remove("is-map-blocked");
+    wrap?.querySelector(".map-consent")?.remove();
+  }
+
+  function setupConsentMap(frame, src, openUrl) {
+    const wrap = frame.closest(".map-wrap");
+    frame.dataset.consentSrc = src;
+    frame.removeAttribute("src");
+    wrap?.querySelector(".map-consent")?.remove();
+    wrap?.classList.remove("is-map-blocked");
+    if (!window.__LCH_PRERENDER__ && readConsent() === "accepted") {
+      loadConsentFrame(frame);
+      return;
+    }
+    if (!wrap) return;
+    const labels = mapConsentLabels[currentLanguage] || mapConsentLabels.es;
+    const box = document.createElement("div");
+    box.className = "map-consent";
+    box.innerHTML = `
+      <p>${labels.text}</p>
+      <div class="map-consent__actions">
+        <button type="button" class="map-consent__show">${labels.show}</button>
+        <a href="${escapeAttribute(openUrl)}" target="_blank" rel="noopener">${propertyMapLabels[currentLanguage] || propertyMapLabels.es}</a>
+      </div>`;
+    box.querySelector("button").addEventListener("click", () => loadConsentFrame(frame));
+    wrap.classList.add("is-map-blocked");
+    wrap.appendChild(box);
+  }
+
   async function renderCookiePolicyPage() {
     if (page !== "cookies") return;
     const cookieData = await loadJson("cookie-policy.json");
@@ -2946,37 +3027,19 @@
     document.querySelector("[data-cookie-back]").textContent = cookieText.back_home;
 
     if (!content) return;
-    const tableHeaders = cookieText.table_headers.map((header) => `<th>${header}</th>`).join("");
-    const tableRows = cookieText.table_rows.map((row) => `
-      <tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>
-    `).join("");
-
-    content.innerHTML = `
-      <h2>${cookieText.intro_title}</h2>
-      ${renderParagraphs(cookieText.intro)}
-      <h2>${cookieText.responsible_title}</h2>
-      ${renderParagraphs(cookieText.responsible)}
-      <h2>${cookieText.types_title}</h2>
-      <h3>${cookieText.technical_title}</h3>
-      <p>${cookieText.technical_text}</p>
-      <h3>${cookieText.analytics_title}</h3>
-      <p>${cookieText.analytics_text}</p>
-      <h2>${cookieText.table_title}</h2>
+    const table = (data) => `
       <div class="legal-table-wrap">
-        <table class="legal-table">
-          <thead><tr>${tableHeaders}</tr></thead>
-          <tbody>${tableRows}</tbody>
+        <table class="legal-table legal-table--stack">
+          <thead><tr>${data.headers.map((header) => `<th scope="col">${header}</th>`).join("")}</tr></thead>
+          <tbody>${data.rows.map((row) => `<tr>${row.map((cell, index) => `<td data-label="${escapeAttribute(data.headers[index] || "")}">${cell}</td>`).join("")}</tr>`).join("")}</tbody>
         </table>
-      </div>
-      <h2>${cookieText.consent_title}</h2>
-      ${renderParagraphs(cookieText.consent)}
-      <h2>${cookieText.browser_title}</h2>
-      ${renderParagraphs(cookieText.browser)}
-      <h2>${cookieText.third_title}</h2>
-      ${renderParagraphs(cookieText.third)}
-      <h2>${cookieText.changes_title}</h2>
-      ${renderParagraphs(cookieText.changes)}
-    `;
+      </div>`;
+    content.innerHTML = (cookieText.sections || []).map((section) => `
+      <h2>${section.title}</h2>
+      ${renderParagraphs(section.paragraphs || [])}
+      ${section.table ? table(section.table) : ""}
+      ${renderParagraphs(section.after || [])}
+    `).join("");
   }
 
   async function renderPrivacyPolicyPage() {
@@ -3453,7 +3516,7 @@
     if (!banner) return;
     const accept = document.getElementById("cookieAccept");
     const reject = document.getElementById("cookieReject");
-    const saved = localStorage.getItem(CONSENT_KEY);
+    const saved = readConsent();
 
     function updateConsent(granted) {
       window.gtag("consent", "update", {
@@ -3478,7 +3541,7 @@
     }
 
     function close(value) {
-      localStorage.setItem(CONSENT_KEY, value);
+      writeConsent(value);
       banner.hidden = true;
     }
 
@@ -3498,6 +3561,7 @@
         updateConsent(true);
         loadGtm();
         close("accepted");
+        document.querySelectorAll("iframe[data-consent-src]").forEach(loadConsentFrame);
       });
     }
 
@@ -3532,13 +3596,13 @@
         if (!trigger) return;
         event.preventDefault();
         banner.hidden = false;
-        (localStorage.getItem(CONSENT_KEY) === "accepted" ? reject : accept)?.focus();
+        (readConsent() === "accepted" ? reject : accept)?.focus();
       });
     }
   }
 
   function analyticsAllowed() {
-    return localStorage.getItem(CONSENT_KEY) === "accepted";
+    return readConsent() === "accepted";
   }
 
   function trackEvent(name, params = {}) {
