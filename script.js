@@ -4,7 +4,7 @@
   const SCROLL_RESTORE_KEY = "lacostahaus_restore_scroll";
   const scriptUrl = document.currentScript ? document.currentScript.src : window.location.href;
   const baseUrl = new URL(".", scriptUrl);
-  const DATA_VERSION = "20261227-mixto15";
+  const DATA_VERSION = "20261227-mixto16";
   const page = document.body.dataset.page || "home";
 
   // Direcciones de la web anterior con ?lang=xx (el idioma se cambiaba así): se llevan a la página
@@ -2257,12 +2257,10 @@
     ru: { prev: "Назад", next: "Далее" }
   };
 
-  // Móvil: el carrusel es una fila con desplazamiento lateral. Se añade un contador con flechas
-  // y, la primera vez que aparece, un pequeño amago para que se note que hay más inmuebles.
-  function setupMobileCoverflow(track, cards, labels) {
-    if (window.__LCH_PRERENDER__ || cards.length < 2) return;
-    const slider = track.closest(".coverflow-property-slider");
-    if (!slider) return;
+  // Móvil: carrusel en bucle con la tarjeta centrada y la anterior y la siguiente asomando por igual.
+  // Arrastrar en horizontal cambia de inmueble; en vertical la página se desplaza con normalidad.
+  function setupMobileCoverflow({ slider, track, cards, labels, step, getCurrent }) {
+    if (window.__LCH_PRERENDER__) return () => {};
     let nav = slider.parentElement.querySelector(".coverflow-mobile-nav");
     if (!nav) {
       nav = document.createElement("div");
@@ -2275,47 +2273,62 @@
     }
     const count = nav.querySelector(".coverflow-mobile-nav__count strong");
     const bar = nav.querySelector(".coverflow-mobile-nav__bar span");
-    const prev = nav.querySelector('[data-step="-1"]');
-    const next = nav.querySelector('[data-step="1"]');
-    const stepWidth = () => (cards[1].offsetLeft - cards[0].offsetLeft) || cards[0].offsetWidth || 1;
-    const indexNow = () => {
-      if (slider.scrollLeft >= slider.scrollWidth - slider.clientWidth - 4) return cards.length - 1;
-      return Math.max(0, Math.min(cards.length - 1, Math.round(slider.scrollLeft / stepWidth())));
-    };
-    const refresh = () => {
-      const index = indexNow();
-      count.textContent = String(index + 1);
-      bar.style.width = `${((index + 1) / cards.length) * 100}%`;
-      prev.disabled = index === 0;
-      next.disabled = index === cards.length - 1;
-    };
-    let frame = 0;
-    slider.addEventListener("scroll", () => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        refresh();
-      });
-    }, { passive: true });
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     nav.addEventListener("click", (event) => {
       const button = event.target.closest("[data-step]");
-      if (!button) return;
-      const target = Math.max(0, Math.min(cards.length - 1, indexNow() + Number(button.dataset.step)));
-      slider.scrollTo({ left: target * stepWidth(), behavior: reduce ? "auto" : "smooth" });
+      if (button) step(Number(button.dataset.step));
     });
-    refresh();
 
-    if (!reduce && "IntersectionObserver" in window) {
-      const observer = new IntersectionObserver((entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        observer.disconnect();
-        if (slider.scrollLeft > 4) return;
-        track.classList.add("is-nudging");
-        track.addEventListener("animationend", () => track.classList.remove("is-nudging"), { once: true });
-      }, { threshold: 0.6 });
-      observer.observe(slider);
-    }
+    const isMobile = () => window.matchMedia("(max-width: 850px)").matches;
+    let drag = null;
+    let dragged = false;
+    slider.addEventListener("pointerdown", (event) => {
+      if (!isMobile() || event.button > 0 || event.target.closest(".coverflow-controls")) return;
+      drag = { x: event.clientX, y: event.clientY, t: performance.now(), id: event.pointerId, axis: null };
+      dragged = false;
+    });
+    slider.addEventListener("pointermove", (event) => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const dx = event.clientX - drag.x;
+      const dy = event.clientY - drag.y;
+      if (!drag.axis) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        drag.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+        if (drag.axis === "x") {
+          track.classList.add("is-dragging");
+          try { slider.setPointerCapture(event.pointerId); } catch (error) { /* sin captura */ }
+        }
+      }
+      if (drag.axis !== "x") return;
+      dragged = true;
+      track.style.setProperty("--cf-drag", `${dx}px`);
+    });
+    const endDrag = (event) => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const horizontal = drag.axis === "x";
+      const dx = event.clientX - drag.x;
+      const fast = Math.abs(dx) / Math.max(performance.now() - drag.t, 1) > 0.4;
+      drag = null;
+      track.classList.remove("is-dragging");
+      track.style.removeProperty("--cf-drag");
+      if (!horizontal || event.type === "pointercancel") return;
+      if (dx < -50 || (fast && dx < -20)) step(1);
+      else if (dx > 50 || (fast && dx > 20)) step(-1);
+    };
+    slider.addEventListener("pointerup", endDrag);
+    slider.addEventListener("pointercancel", endDrag);
+    // Si se ha arrastrado, soltar encima de una tarjeta no abre el inmueble
+    slider.addEventListener("click", (event) => {
+      if (!dragged) return;
+      event.preventDefault();
+      event.stopPropagation();
+      dragged = false;
+    }, true);
+
+    return () => {
+      const index = getCurrent();
+      count.textContent = String(index + 1);
+      bar.style.width = `${((index + 1) / cards.length) * 100}%`;
+    };
   }
 
   function initCoverflow() {
@@ -2355,24 +2368,15 @@
       return;
     }
 
-    if (isMobileCoverflow()) {
-      clearCoverflowState();
-      prevBtn.hidden = true;
-      nextBtn.hidden = true;
-      setupMobileCoverflow(track, cards, labels);
-      return;
-    }
-
     prevBtn.hidden = false;
     nextBtn.hidden = false;
+    const slider = track.closest(".coverflow-property-slider");
+    if (slider) slider.classList.add("is-loop");
 
     let current = 0;
     let movingTimer = 0;
+    let refreshMobileNav = () => {};
     function updateCoverflow() {
-      if (isMobileCoverflow()) {
-        clearCoverflowState();
-        return;
-      }
       // Durante el movimiento se apaga el realce de hover para que no se mezcle con el desplazamiento
       if (!window.__LCH_PRERENDER__) {
         track.classList.add("is-moving");
@@ -2395,7 +2399,12 @@
         else if (total > 3 && offset === 2) state = "is-next-2";
         card.classList.add(state);
       });
+      refreshMobileNav();
     }
+    const stepCoverflow = (direction) => {
+      current = (current + direction + cards.length) % cards.length;
+      updateCoverflow();
+    };
 
     prevBtn.addEventListener("click", () => {
       current = (current - 1 + cards.length) % cards.length;
@@ -2407,7 +2416,6 @@
     });
     cards.forEach((card, index) => {
       card.addEventListener("click", (event) => {
-        if (isMobileCoverflow()) return;
         if (index !== current) {
           event.preventDefault();
           current = index;
@@ -2425,6 +2433,9 @@
       const top = box.top + card.offsetTop;
       return Math.abs(event.clientX - centerX) <= half && event.clientY >= top && event.clientY <= top + card.offsetHeight;
     };
+    if (slider) {
+      refreshMobileNav = setupMobileCoverflow({ slider, track, cards, labels, step: stepCoverflow, getCurrent: () => current });
+    }
     attachWheelStepper(track, {
       intent: pointerIntent(track),
       accept: overActiveCard,
