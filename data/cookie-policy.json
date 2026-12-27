@@ -4,7 +4,7 @@
       "seo_title": "Política de cookies | LacostaHaus",
       "seo_description": "Política de cookies de LacostaHaus: qué cookies usamos, para qué sirven y cómo aceptar o rechazar las cookies de medición.",
       "title": "Política de cookies",
-      "updated": "Última actualización: junio de 2026",
+      "updated": "Última actualización: diciembre de 2026",
       "intro_title": "1. ¿Qué son las cookies?",
       "intro": [
         "Las cookies son pequeños archivos que una página web puede guardar en el navegador del usuario para recordar información sobre su visita, facilitar el funcionamiento de la página o realizar mediciones de uso.",
@@ -52,7 +52,7 @@
       "consent": [
         "Al entrar en la web, el usuario puede aceptar o rechazar las cookies de medición desde el banner de cookies.",
         "Si el usuario rechaza las cookies, no se cargan las cookies de medición mediante Google Tag Manager.",
-        "El usuario puede cambiar de opinión borrando los datos del sitio desde la configuración de su navegador. Después, al volver a entrar, aparecerá de nuevo el banner de cookies."
+        "Puedes cambiar de opinión en cualquier momento desde el enlace «Configurar cookies», al pie de todas las páginas. Si retiras el consentimiento, se borran las cookies de medición y dejan de cargarse."
       ],
       "browser_title": "6. Cómo borrar o bloquear cookies desde el navegador",
       "browser": [
@@ -74,7 +74,7 @@
       "seo_title": "Cookie policy | LacostaHaus",
       "seo_description": "LacostaHaus cookie policy: what cookies are used, what they are for and how to accept or reject measurement cookies.",
       "title": "Cookie policy",
-      "updated": "Last updated: June 2026",
+      "updated": "Last updated: December 2026",
       "intro_title": "1. What are cookies?",
       "intro": [
         "Cookies are small files that a website may store in the user's browser to remember information about the visit, enable website functionality or measure website usage.",
@@ -122,7 +122,7 @@
       "consent": [
         "When entering the website, the user can accept or reject measurement cookies through the cookie banner.",
         "If the user rejects cookies, measurement cookies are not loaded through Google Tag Manager.",
-        "The user can change their mind by deleting the site's data in the browser settings. After that, the cookie banner will appear again when visiting the website."
+        "You can change your mind at any time using the «Cookie settings» link at the bottom of every page. If you withdraw consent, the measurement cookies are deleted and no longer load."
       ],
       "browser_title": "6. How to delete or block cookies in the browser",
       "browser": [
@@ -144,7 +144,7 @@
       "seo_title": "Politique de cookies | LacostaHaus",
       "seo_description": "Politique de cookies de LacostaHaus : quels cookies sont utilisés, à quoi ils servent et comment accepter ou refuser les cookies de mesure.",
       "title": "Politique de cookies",
-      "updated": "Dernière mise à jour : juin 2026",
+      "updated": "Dernière mise à jour : décembre 2026",
       "intro_title": "1. Que sont les cookies ?",
       "intro": [
         "Les cookies sont de petits fichiers qu'un site web peut enregistrer dans le navigateur de l'utilisateur afin de mémoriser des informations sur sa visite, faciliter le fonctionnement du site ou mesurer son utilisation.",
@@ -192,7 +192,7 @@
       "consent": [
         "En entrant sur le site, l'utilisateur peut accepter ou refuser les cookies de mesure depuis le bandeau de cookies.",
         "Si l'utilisateur refuse les cookies, les cookies de mesure ne sont pas chargés via Google Tag Manager.",
-        "L'utilisateur peut changer d'avis en supprimant les données du site depuis les paramètres de son navigateur. Ensuite, le bandeau de cookies réapparaîtra lors de la prochaine visite."
+        "Vous pouvez changer d'avis à tout moment grâce au lien « Paramètres des cookies », en bas de chaque page. Si vous retirez votre consentement, les cookies de mesure sont supprimés et ne se chargent plus."
       ],
       "browser_title": "6. Comment supprimer ou bloquer les cookies dans le navigateur",
       "browser": [
@@ -214,7 +214,7 @@
       "seo_title": "Cookie-Richtlinie | LacostaHaus",
       "seo_description": "Cookie-Richtlinie von LacostaHaus: welche Cookies verwendet werden, wofür sie dienen und wie Mess-Cookies akzeptiert oder abgelehnt werden können.",
       "title": "Cookie-Richtlinie",
-      "updated": "Letzte Aktualisierung: Juni 2026",
+      "updated": "Letzte Aktualisierung: Dezember 2026",
       "intro_title": "1. Was sind Cookies?",
       "intro": [
         "Cookies sind kleine Dateien, die eine Website im Browser des Nutzers speichern kann, um Informationen über den Besuch zu merken, die Funktion der Website zu ermöglichen oder die Nutzung der Website zu messen.",
@@ -262,7 +262,7 @@
       "consent": [
         "Beim Aufrufen der Website kann der Nutzer Mess-Cookies über das Cookie-Banner akzeptieren oder ablehnen.",
         "Wenn der Nutzer Cookies ablehnt, werden keine Mess-Cookies über Google Tag Manager geladen.",
-        "Der Nutzer kann seine Entscheidung ändern, indem er die Websitedaten in den Browser-Einstellungen löscht. Danach erscheint das Cookie-Banner beim erneuten Besuch wieder."
+        "Sie können Ihre Entscheidung jederzeit über den Link „Cookie-Einstellungen“ unten auf jeder Seite ändern. Wenn Sie Ihre Einwilligung widerrufen, werden die Messcookies gelöscht und nicht mehr geladen."
       ],
       "browser_title": "6. Cookies im Browser löschen oder blockieren",
       "browser": [
@@ -284,7 +284,7 @@
       "seo_title": "Политика cookies | LacostaHaus",
       "seo_description": "Политика cookies LacostaHaus: какие cookies используются, для чего они нужны и как принять или отклонить аналитические cookies.",
       "title": "Политика cookies",
-      "updated": "Последнее обновление: июнь 2026",
+      "updated": "Последнее обновление: декабрь 2026",
       "intro_title": "1. Что такое cookies?",
       "intro": [
         "Cookies — это небольшие файлы, которые сайт может сохранять в браузере пользователя, чтобы запоминать информацию о визите, обеспечивать работу сайта или измерять его использование.",
@@ -332,7 +332,7 @@
       "consent": [
         "При входе на сайт пользователь может принять или отклонить аналитические cookies через баннер cookies.",
         "Если пользователь отклоняет cookies, аналитические cookies через Google Tag Manager не загружаются.",
-        "Пользователь может изменить решение, удалив данные сайта в настройках браузера. После этого баннер cookies появится снова при следующем посещении."
+        "Вы можете изменить решение в любой момент по ссылке «Настройки cookie» внизу каждой страницы. Если вы отзовёте согласие, файлы cookie для статистики удаляются и больше не загружаются."
       ],
       "browser_title": "6. Как удалить или заблокировать cookies в браузере",
       "browser": [
@@ -354,7 +354,7 @@
       "seo_title": "Política de galetes (cookies) | LacostaHaus",
       "seo_description": "Política de cookies de LacostaHaus: quines cookies utilitzem, per a què serveixen i com acceptar o rebutjar les cookies de mesurament.",
       "title": "Política de cookies",
-      "updated": "Última actualització: juny de 2026",
+      "updated": "Última actualització: desembre de 2026",
       "intro_title": "1. Què són les cookies?",
       "intro": [
         "Les cookies són petits arxius que una pàgina web pot guardar al navegador de l'usuari per recordar informació sobre la seva visita, facilitar el funcionament de la pàgina o realitzar mesuraments d'ús.",
@@ -402,7 +402,7 @@
       "consent": [
         "En entrar a la web, l'usuari pot acceptar o rebutjar les cookies de mesurament des del bàner de cookies.",
         "Si l'usuari rebutja les cookies, no es carreguen les cookies de mesurament mitjançant Google Tag Manager.",
-        "L'usuari pot canviar d'opinió esborrant les dades del lloc des de la configuració del seu navegador. Després, en tornar a entrar, apareixerà de nou el bàner de cookies."
+        "Pots canviar d'opinió en qualsevol moment des de l'enllaç «Configurar cookies», al peu de totes les pàgines. Si retires el consentiment, s'esborren les cookies de mesura i deixen de carregar-se."
       ],
       "browser_title": "6. Com esborrar o bloquejar cookies des del navegador",
       "browser": [

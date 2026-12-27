@@ -4,7 +4,7 @@
   const SCROLL_RESTORE_KEY = "lacostahaus_restore_scroll";
   const scriptUrl = document.currentScript ? document.currentScript.src : window.location.href;
   const baseUrl = new URL(".", scriptUrl);
-  const DATA_VERSION = "20261227-mixto17";
+  const DATA_VERSION = "20261227-mixto18";
   const page = document.body.dataset.page || "home";
 
   // Direcciones de la web anterior con ?lang=xx (el idioma se cambiaba así): se llevan a la página
@@ -293,17 +293,17 @@
   };
 
   const footerUtilityLabels = {
-    es: { articles: "Artículos", doubts: "Preguntas" },
-    ca: { articles: "Articles", doubts: "Preguntes" },
-    en: { articles: "Articles", doubts: "Seller FAQ" },
-    fr: { articles: "Articles", doubts: "Questions" },
-    de: { articles: "Artikel", doubts: "Fragen" },
+    es: { articles: "Guías", doubts: "Preguntas" },
+    ca: { articles: "Guies", doubts: "Preguntes" },
+    en: { articles: "Guides", doubts: "Seller FAQ" },
+    fr: { articles: "Guides", doubts: "Questions" },
+    de: { articles: "Ratgeber", doubts: "Fragen" },
     ru: { articles: "Статьи", doubts: "Вопросы" }
   };
 
   const doubtsNavLabels = {
     es: {
-      title: "Preguntas",
+      title: "Guías",
       items: [
         { label: "Vender sin malvender", route: "articulos/vender-casa-lujo-costa-brava/" },
         { label: "Precio alto", route: "articulos/tasacion-vivienda-costa-brava/" },
@@ -313,7 +313,7 @@
       ]
     },
     ca: {
-      title: "Preguntes",
+      title: "Guies",
       items: [
         { label: "Vendre sense malvendre", route: "articulos/vender-casa-lujo-costa-brava/" },
         { label: "Preu massa alt", route: "articulos/tasacion-vivienda-costa-brava/" },
@@ -323,7 +323,7 @@
       ]
     },
     en: {
-      title: "Seller FAQ",
+      title: "Guides",
       items: [
         { label: "Sell without losing value", route: "articulos/vender-casa-lujo-costa-brava/" },
         { label: "Price too high", route: "articulos/tasacion-vivienda-costa-brava/" },
@@ -333,7 +333,7 @@
       ]
     },
     fr: {
-      title: "Questions",
+      title: "Guides",
       items: [
         { label: "Vendre sans brader", route: "articulos/vender-casa-lujo-costa-brava/" },
         { label: "Prix trop élevé", route: "articulos/tasacion-vivienda-costa-brava/" },
@@ -343,7 +343,7 @@
       ]
     },
     de: {
-      title: "Fragen",
+      title: "Ratgeber",
       items: [
         { label: "Ohne Wertverlust verkaufen", route: "articulos/vender-casa-lujo-costa-brava/" },
         { label: "Zu hoher Preis", route: "articulos/tasacion-vivienda-costa-brava/" },
@@ -353,7 +353,7 @@
       ]
     },
     ru: {
-      title: "Вопросы",
+      title: "Статьи",
       items: [
         { label: "Продать без потери цены", route: "articulos/vender-casa-lujo-costa-brava/" },
         { label: "Завышенная цена", route: "articulos/tasacion-vivienda-costa-brava/" },
@@ -1444,6 +1444,7 @@
             <a href="${urlForPath("aviso-legal/")}">${legalBarLabels.notice}</a>
             <a href="${absoluteRoute("privacy")}">${legalBarLabels.privacy}</a>
             <a href="${absoluteRoute("cookies")}">${legalBarLabels.cookies}</a>
+            <button type="button" class="footer-cookie-settings" data-cookie-settings>${legalBarLabels.settings}</button>
           </nav>
         </div>
       </div>
@@ -3500,10 +3501,38 @@
       });
     }
 
+    // Borra las cookies de medición de Google si el usuario retira el consentimiento
+    function clearAnalyticsCookies() {
+      const host = window.location.hostname;
+      const domains = ["", host, "." + host.replace(/^www\./, "")];
+      document.cookie.split(";").forEach((part) => {
+        const name = part.split("=")[0].trim();
+        if (!/^(_ga|_gid|_gat|_gcl)/.test(name)) return;
+        domains.forEach((domain) => {
+          document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domain ? "; domain=" + domain : ""}`;
+        });
+      });
+    }
+
     if (reject) {
       reject.addEventListener("click", () => {
+        const wasLoaded = window.__lacostahausGtmLoaded;
         updateConsent(false);
         close("rejected");
+        clearAnalyticsCookies();
+        if (wasLoaded) window.location.reload();
+      });
+    }
+
+    // Enlace permanente «Configurar cookies» del pie: vuelve a mostrar el aviso para cambiar la decisión
+    if (!window.__lacostahausCookieSettings) {
+      window.__lacostahausCookieSettings = true;
+      document.addEventListener("click", (event) => {
+        const trigger = event.target.closest("[data-cookie-settings]");
+        if (!trigger) return;
+        event.preventDefault();
+        banner.hidden = false;
+        (localStorage.getItem(CONSENT_KEY) === "accepted" ? reject : accept)?.focus();
       });
     }
   }
@@ -3725,12 +3754,12 @@
   // ---- Mixto: textos y utilidades añadidas -------------------------------
   const mixtoText = {
     legalBar: {
-      es: { aria: "Información legal", notice: "Aviso legal", privacy: "Privacidad", cookies: "Cookies" },
-      ca: { aria: "Informació legal", notice: "Avís legal", privacy: "Privacitat", cookies: "Cookies" },
-      en: { aria: "Legal information", notice: "Legal notice", privacy: "Privacy", cookies: "Cookies" },
-      fr: { aria: "Informations légales", notice: "Mentions légales", privacy: "Confidentialité", cookies: "Cookies" },
-      de: { aria: "Rechtliches", notice: "Impressum", privacy: "Datenschutz", cookies: "Cookies" },
-      ru: { aria: "Правовая информация", notice: "Правовая информация", privacy: "Конфиденциальность", cookies: "Файлы cookie" }
+      es: { aria: "Información legal", notice: "Aviso legal", privacy: "Privacidad", cookies: "Cookies", settings: "Configurar cookies" },
+      ca: { aria: "Informació legal", notice: "Avís legal", privacy: "Privacitat", cookies: "Cookies", settings: "Configurar cookies" },
+      en: { aria: "Legal information", notice: "Legal notice", privacy: "Privacy", cookies: "Cookies", settings: "Cookie settings" },
+      fr: { aria: "Informations légales", notice: "Mentions légales", privacy: "Confidentialité", cookies: "Cookies", settings: "Paramètres des cookies" },
+      de: { aria: "Rechtliches", notice: "Impressum", privacy: "Datenschutz", cookies: "Cookies", settings: "Cookie-Einstellungen" },
+      ru: { aria: "Правовая информация", notice: "Правовая информация", privacy: "Конфиденциальность", cookies: "Файлы cookie", settings: "Настройки cookie" }
     },
     contact: {
       es: {
