@@ -124,7 +124,7 @@
           "Masía patrimonial"
         ],
         [
-          "Mar",
+          "Distancia al mar",
           "A menos de 2 km"
         ],
         [
@@ -199,18 +199,18 @@
       "details": [
         [
           "Tipus",
-          "Granja patrimonial"
+          "Masia patrimonial"
         ],
         [
           "Mar",
           "Menys de 2 km"
         ],
         [
-          "Plans de planta",
+          "Plantes",
           "3"
         ],
         [
-          "Construït",
+          "Construïts",
           "1.141 m²"
         ],
         [
@@ -274,11 +274,11 @@
           "Less than 2 km"
         ],
         [
-          "Floor Plans",
+          "Floors",
           "3"
         ],
         [
-          "Built",
+          "Built area",
           "1.141 m²"
         ],
         [
@@ -342,7 +342,7 @@
           "À moins de 2 km"
         ],
         [
-          "Plans",
+          "Niveaux",
           "3"
         ],
         [
@@ -410,11 +410,11 @@
           "Weniger als 2 km"
         ],
         [
-          "Grundrisse",
+          "Etagen",
           "3"
         ],
         [
-          "Errichtet",
+          "Bebaute Fläche",
           "1.141 m²"
         ],
         [
@@ -478,11 +478,11 @@
           "Менее чем в 2 км"
         ],
         [
-          "Планы этажей",
+          "Этажей",
           "3"
         ],
         [
-          "Построенные",
+          "Общая площадь",
           "1.141 m²"
         ],
         [

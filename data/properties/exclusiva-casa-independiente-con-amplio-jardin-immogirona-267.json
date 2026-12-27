@@ -265,10 +265,10 @@
       "plot_title": "Gráfico parcela",
       "description_title": "Descripción",
       "description": [
-        "Tu Sueño Mediterráneo en la Costa Brava",
-        "Como tu experto inmobiliario de confianza, estoy encantado de presentarte esta magnífica casa independiente , ubicada idealmente en la cotizada zona de Playa de Aro , en la impresionante Costa Brava. Esta propiedad te ofrece la perfecta combinación de espacio, confort y un estilo de vida privilegiado.",
-        "Ubicada en una generosa parcela de 929,00 m² , esta residencia cuenta con un bonito y maduro jardín que te promete tranquilidad y privacidad. Imagina tus días pasándolos tomando el sol mediterráneo, o disfrutando de comidas deliciosas al aire libre en las amplias terrazas . El área exterior es verdaderamente un oasis, perfecto para entretener a la familia y los amigos o simplemente para relajarse.",
-        "Con una superficie construida sustancial de 346,00 m² , el interior de este hogar irradia un encanto atemporal. Encontrarás espacios de vida generosos, incluyendo una sala de estar luminosa y acogedora, con una chimenea ideal para las noches más frescas. La zona de comedor se conecta perfectamente, ofreciendo acceso directo a terrazas exteriores, perfecto para una vida interior-exterior. La cocina espaciosa está totalmente equipada, ofreciendo una amplia superficie de trabajo y luz natural, haciéndola una alegría para cualquier chef."
+        "<strong>Casa independiente en venta en Platja d'Aro</strong> con 8 dormitorios, 3 baños y 346 m² construidos sobre una parcela de 929 m² con jardín maduro, por <strong>1.500.000 €</strong>.",
+        "Por tamaño y parcela es una casa poco habitual: árboles crecidos, terrazas amplias y espacio de sobra para una familia grande o para recibir a familia y amigos con comodidad.",
+        "Dentro, el salón con chimenea se abre al comedor y este a las terrazas, de modo que la vida se hace casi siempre fuera. La cocina es amplia, está equipada y tiene buena luz natural.",
+        "Construida en 1974, se ha mantenido muy bien cuidada a lo largo de los años. Certificado energético E. Inmueble en colaboración con ImmoGirona: para visitarla, contacta con Sergiu Crudu, de LacostaHaus."
       ],
       "location_title": "Ubicación",
       "location_text": "Castell-Platja d'Aro · Baix Empordà · Girona",
@@ -302,7 +302,7 @@
           "casa"
         ],
         [
-          "Àrea",
+          "Superfície",
           "346 m²"
         ],
         [
@@ -311,7 +311,7 @@
         ],
         [
           "Municipi",
-          "Castell-Platja d'Aro i S'Agaro"
+          "Castell-Platja d'Aro"
         ],
         [
           "Codi postal",
@@ -330,11 +330,11 @@
           "3"
         ],
         [
-          "Edat",
+          "Antiguitat",
           "1974 (52 anys)"
         ],
         [
-          "Certificat de rendiment energètic",
+          "Certificat energètic",
           "Consum:E-266|Eficiència:E-52"
         ],
         [
@@ -343,10 +343,10 @@
         ]
       ],
       "description": [
-        "El teu somni mediterrani a la Costa Brava",
-        "Com el vostre expert immobiliari de confiança, em complau presentar aquesta magnífica casa independent, idealment situada a la molt sol·licitada zona de Platja d'Aro, a la impressionant Costa Brava. Aquesta propietat ofereix la combinació perfecta d'espai, confort i un estil de vida privilegiat.",
-        "Ubicada en una generosa parcel·la de 929,00 m², aquesta residència compta amb un preciós jardí madur que promet tranquil·litat i privacitat. Imagineu passar els dies gaudint del sol mediterrani o gaudint de deliciosos àpats a l'aire lliure a les espaioses terrasses. L'espai exterior és realment un oasi, perfecte per rebre la família i els amics o simplement per relaxar-se.",
-        "Amb una superfície de 346,00 m², l'interior d'aquesta casa desprèn un encant atemporal. Hi trobareu espais amplis, incloent-hi una sala d'estar lluminosa i acollidora amb llar de foc, ideal per a les nits més fresques. La zona de menjador flueix sense solució de continuïtat amb la sala d'estar, i ofereix accés directe a les terrasses exteriors, perfecta per a un estil de vida interior-exterior. La cuina espaiosa està totalment equipada, amb un ampli espai de taulell i llum natural, la qual cosa la converteix en un plaer per a qualsevol xef."
+        "<strong>Casa independent en venda a Platja d'Aro</strong> amb 8 habitacions, 3 banys i 346 m² construïts sobre una parcel·la de 929 m² amb jardí madur, per <strong>1.500.000 €</strong>.",
+        "Per mida i parcel·la és una casa poc habitual: arbres crescuts, terrasses àmplies i espai de sobres per a una família gran o per rebre família i amics amb comoditat.",
+        "A dins, la sala amb llar de foc s'obre al menjador i aquest a les terrasses, de manera que la vida es fa gairebé sempre a fora. La cuina és àmplia, està equipada i té bona llum natural.",
+        "Construïda el 1974, s'ha mantingut molt ben cuidada al llarg dels anys. Certificat energètic E. Immoble en col·laboració amb ImmoGirona: per visitar-la, contacta amb Sergiu Crudu, de LacostaHaus."
       ],
       "location_text": "Castell-Platja d'Aro · Baix Empordà · Girona"
     },
@@ -384,7 +384,7 @@
         ],
         [
           "Municipality",
-          "Castell-Platja d'Aro and S'Agaro"
+          "Castell-Platja d'Aro"
         ],
         [
           "ZIP code",
@@ -407,7 +407,7 @@
           "1974 (52 years)"
         ],
         [
-          "Energy Performance Certificate",
+          "Energy certificate",
           "Consum:E-266|Eficiència:E-52"
         ],
         [
@@ -416,10 +416,10 @@
         ]
       ],
       "description": [
-        "Your Mediterranean Dream on the Costa Brava",
-        "As your trusted real estate expert, I am delighted to present this magnificent single-family home, ideally located in the sought-after area of Playa de Aro on the stunning Costa Brava. This property offers the perfect combination of space, comfort, and a privileged lifestyle.",
-        "Located on a spacious 929.00 m² lot, this residence features a beautiful, mature garden that promises tranquility and privacy. Imagine spending your days soaking up the Mediterranean sun or enjoying delicious meals al fresco on the spacious terraces. The outdoor area is truly an oasis, perfect for entertaining family and friends or simply for relaxing.",
-        "With a substantial floor area of 346.00 m², the interior of this home exudes timeless charm. You’ll find generous living spaces, including a bright and cozy living room with a fireplace perfect for cooler evenings. The dining area flows seamlessly into the living space, offering direct access to outdoor terraces—perfect for indoor-outdoor living. The spacious kitchen is fully equipped, featuring ample counter space and natural light, making it a joy for any chef."
+        "<strong>Detached house for sale in Platja d'Aro</strong> with 8 bedrooms, 3 bathrooms and 346 m² built on a 929 m² plot with a mature garden, for <strong>€1,500,000</strong>.",
+        "Its size and plot make it an unusual house: established trees, generous terraces and plenty of space for a large family or for having family and friends to stay in comfort.",
+        "Inside, the living room with fireplace opens onto the dining room, which opens onto the terraces, so life happens outdoors most of the time. The kitchen is spacious, fully fitted and gets good natural light.",
+        "Built in 1974, it has been very well looked after over the years. Energy rating E. Listed in collaboration with ImmoGirona: to arrange a viewing, contact Sergiu Crudu at LacostaHaus."
       ],
       "location_text": "Castell-Platja d'Aro · Baix Empordà · Girona"
     },
@@ -457,7 +457,7 @@
         ],
         [
           "Commune",
-          "Castell-Platja d'Aro et S'Agaro"
+          "Castell-Platja d'Aro"
         ],
         [
           "Code postal",
@@ -480,7 +480,7 @@
           "1974 (52 ans)"
         ],
         [
-          "Certificat de performance énergétique",
+          "Certificat énergétique",
           "Consum:E-266|Eficiència:E-52"
         ],
         [
@@ -489,10 +489,10 @@
         ]
       ],
       "description": [
-        "Votre rêve méditerranéen sur la Costa Brava",
-        "En tant que votre expert immobilier de confiance, je suis ravi de vous présenter cette magnifique maison individuelle, idéalement située dans le quartier très prisé de Playa de Aro, sur la superbe Costa Brava. Cette propriété vous offre la combinaison parfaite entre espace, confort et un style de vie privilégié.",
-        "Située sur un vaste terrain de 929,00 m², cette résidence dispose d’un beau jardin bien établi qui vous promet tranquillité et intimité. Imaginez-vous passer vos journées à profiter du soleil méditerranéen ou à savourer de délicieux repas en plein air sur les vastes terrasses. L’espace extérieur est une véritable oasis, idéale pour recevoir la famille et les amis ou simplement pour se détendre.",
-        "Avec une surface construite importante de 346,00 m², l’intérieur de cette demeure dégage un charme intemporel. Vous y trouverez des espaces de vie généreux, notamment un salon lumineux et accueillant, doté d’une cheminée idéale pour les soirées plus fraîches. La salle à manger s’intègre parfaitement à l’ensemble, offrant un accès direct aux terrasses extérieures, idéales pour profiter pleinement de la vie à l’intérieur comme à l’extérieur. La cuisine spacieuse est entièrement équipée ; elle dispose d’un vaste plan de travail et bénéficie d’une lumière naturelle abondante, ce qui en fait un véritable bonheur pour tout chef."
+        "<strong>Maison individuelle à vendre à Platja d'Aro</strong> avec 8 chambres, 3 salles de bains et 346 m² construits sur un terrain de 929 m² au jardin arboré, pour <strong>1 500 000 €</strong>.",
+        "Par sa taille et son terrain, c'est une maison peu courante : des arbres adultes, de vastes terrasses et largement assez d'espace pour une grande famille ou pour recevoir famille et amis confortablement.",
+        "À l'intérieur, le salon avec cheminée s'ouvre sur la salle à manger, elle-même ouverte sur les terrasses, si bien que l'on vit presque toujours dehors. La cuisine est spacieuse, équipée et bien éclairée par la lumière naturelle.",
+        "Construite en 1974, elle a été très bien entretenue au fil des ans. Certificat énergétique E. Bien proposé en collaboration avec ImmoGirona : pour la visiter, contactez Sergiu Crudu, de LacostaHaus."
       ],
       "location_text": "Castell-Platja d'Aro · Baix Empordà · Girona"
     },
@@ -530,7 +530,7 @@
         ],
         [
           "Gemeinde",
-          "Castell-Platja d’Aro und S’Agaro"
+          "Castell-Platja d'Aro"
         ],
         [
           "Postleitzahl",
@@ -549,7 +549,7 @@
           "3"
         ],
         [
-          "Alter",
+          "Baujahr",
           "1974 (52 Jahre)"
         ],
         [
@@ -562,10 +562,10 @@
         ]
       ],
       "description": [
-        "Ihr mediterraner Traum an der Costa Brava",
-        "Als Ihr vertrauenswürdiger Immobilienexperte freue ich mich sehr, Ihnen dieses herrliche Einfamilienhaus vorstellen zu dürfen, das ideal in der begehrten Gegend von Playa de Aro an der beeindruckenden Costa Brava gelegen ist. Diese Immobilie bietet Ihnen die perfekte Kombination aus Platz, Komfort und einem privilegierten Lebensstil.",
-        "Auf einem großzügigen Grundstück von 929,00 m² gelegen, verfügt diese Residenz über einen schönen, gewachsenen Garten, der Ihnen Ruhe und Privatsphäre verspricht. Stellen Sie sich vor, wie Sie Ihre Tage damit verbringen, die mediterrane Sonne zu genießen oder auf den großzügigen Terrassen köstliche Mahlzeiten im Freien zu genießen. Der Außenbereich ist wahrlich eine Oase, perfekt, um Familie und Freunde zu bewirten oder einfach nur zu entspannen.",
-        "Mit einer bebauten Fläche von beachtlichen 346,00 m² strahlt das Innere dieses Hauses einen zeitlosen Charme aus. Es erwarten Sie großzügige Wohnbereiche, darunter ein helles und gemütliches Wohnzimmer mit einem Kamin, der sich ideal für kühlere Abende eignet. Der Essbereich ist nahtlos daran angeschlossen und bietet direkten Zugang zu den Außenterrassen – ideal für ein Leben im Innen- und Außenbereich. Die geräumige Küche ist komplett ausgestattet und verfügt über großzügige Arbeitsflächen sowie Tageslicht, was sie zu einer Freude für jeden Koch macht."
+        "<strong>Freistehendes Haus zu verkaufen in Platja d'Aro</strong> mit 8 Schlafzimmern, 3 Bädern und 346 m² Wohnfläche auf einem 929 m² großen Grundstück mit eingewachsenem Garten, für <strong>1.500.000 €</strong>.",
+        "Größe und Grundstück machen es zu einem ungewöhnlichen Haus: alte Bäume, großzügige Terrassen und viel Platz für eine große Familie oder um Familie und Freunde bequem unterzubringen.",
+        "Innen öffnet sich das Wohnzimmer mit Kamin zum Esszimmer und dieses zu den Terrassen, sodass sich das Leben meist draußen abspielt. Die Küche ist geräumig, voll ausgestattet und hat gutes Tageslicht.",
+        "Das 1974 erbaute Haus wurde über die Jahre sehr gut gepflegt. Energieklasse E. Objekt in Zusammenarbeit mit ImmoGirona: Für eine Besichtigung wenden Sie sich an Sergiu Crudu von LacostaHaus."
       ],
       "location_text": "Castell-Platja d'Aro · Baix Empordà · Girona"
     },
@@ -603,7 +603,7 @@
         ],
         [
           "Муниципалитет",
-          "Кастель-Плайя-д'Аро и Сагаро"
+          "Castell-Platja d'Aro"
         ],
         [
           "Почтовый индекс",
@@ -622,7 +622,7 @@
           "3"
         ],
         [
-          "История",
+          "Год постройки",
           "1974 (52 года)"
         ],
         [
@@ -635,10 +635,10 @@
         ]
       ],
       "description": [
-        "Ваша средиземноморская мечта на побережье Коста-Брава",
-        "Как ваш надежный эксперт по недвижимости, я с большим удовольствием представляю вашему вниманию этот великолепный отдельно стоящий дом, идеально расположенный в престижном районе Плайя-де-Аро на живописном побережье Коста-Брава. Данный объект недвижимости предлагает вам идеальное сочетание простора, комфорта и привилегированного образа жизни.",
-        "Расположенная на просторном участке площадью 929,00 м², эта резиденция окружена красивым ухоженным садом, который обещает вам спокойствие и уединение. Представьте себе, как вы проводите дни, наслаждаясь средиземноморским солнцем или отведавая изысканные блюда на свежем воздухе на просторных террасах. Внешняя территория — настоящий оазис, идеально подходящий для приема гостей — семьи и друзей — или просто для отдыха.",
-        "Благодаря внушительной застроенной площади в 346,00 м² интерьер этого дома излучает неподвластное времени очарование. Вас ждут просторные жилые помещения, в том числе светлая и уютная гостиная с камином, идеально подходящим для прохладных вечеров. Обеденная зона органично вписывается в общую планировку и имеет прямой выход на открытые террасы, что идеально подходит для жизни, гармонично сочетающей внутреннее и внешнее пространство. Просторная кухня полностью оборудована, располагает обширной рабочей поверхностью и естественным освещением, что делает её настоящим раем для любого повара."
+        "<strong>Отдельный дом на продажу в Пляжа-д'Аро</strong>: 8 спален, 3 санузла и 346 м² на участке 929 м² со взрослым садом. Цена <strong>1 500 000 €</strong>.",
+        "По размеру дома и участка это редкий вариант: взрослые деревья, просторные террасы и много места для большой семьи или для того, чтобы с комфортом принимать родных и друзей.",
+        "Гостиная с камином переходит в столовую, а та выходит на террасы, так что жизнь почти всегда проходит на улице. Кухня просторная, полностью оборудована и хорошо освещена.",
+        "Дом построен в 1974 году и все эти годы содержался в очень хорошем состоянии. Энергетический класс E. Объект в сотрудничестве с ImmoGirona: чтобы договориться о просмотре, свяжитесь с Сергеем Круду из LacostaHaus."
       ],
       "location_text": "Castell-Platja d'Aro · Baix Empordà · Girona"
     }
