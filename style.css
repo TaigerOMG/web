@@ -1425,10 +1425,14 @@ header li:hover > a {
   transform: translateX(-50%) scale(0.82);
   opacity: 0;
   pointer-events: none;
+  /* Movimiento tipo coverflow: solo transform y opacity, con una curva suave.
+     El z-index cambia a mitad del recorrido para que las tarjetas no se crucen de golpe. */
   transition:
-    transform 0.48s ease,
-    opacity 0.48s ease,
-    filter 0.48s ease,
+    transform 0.62s cubic-bezier(.22, .61, .36, 1),
+    opacity 0.5s ease,
+    z-index 0.62s linear,
+    translate 0.28s ease,
+    scale 0.28s ease,
     border-color 0.2s ease,
     box-shadow 0.2s ease,
     background 0.2s ease;
@@ -1583,19 +1587,36 @@ header li:hover > a {
   filter: brightness(1.04);
 }
 
+/* El realce al pasar el ratón va aparte (translate/scale) para no pisar la posición de cada tarjeta */
 .coverflow-card.is-active:hover,
 .coverflow-card.is-active:focus-visible {
-  transform: translateX(-50%) translateY(-6px) scale(1.01);
+  translate: 0 -6px;
+  scale: 1.01;
 }
 
 .coverflow-card.is-prev:hover,
-.coverflow-card.is-prev:focus-visible {
-  transform: translateX(-50%) translateX(-330px) translateY(-5px) scale(0.86);
-}
-
+.coverflow-card.is-prev:focus-visible,
 .coverflow-card.is-next:hover,
 .coverflow-card.is-next:focus-visible {
-  transform: translateX(-50%) translateX(330px) translateY(-5px) scale(0.86);
+  translate: 0 -5px;
+  scale: 1.024;
+}
+
+/* Mientras las tarjetas se mueven no hay realce: evita saltos con el cursor encima */
+.coverflow-track.is-moving .coverflow-card {
+  translate: none;
+  scale: none;
+}
+
+.coverflow-track.is-moving .coverflow-card img {
+  transform: none;
+  filter: none;
+}
+
+.coverflow-track.is-single-card .coverflow-card,
+.coverflow-track.is-two-cards .coverflow-card {
+  translate: none;
+  scale: none;
 }
 
 .coverflow-track.is-single-card .coverflow-card {
@@ -1774,8 +1795,16 @@ header li:hover > a {
     overflow-x: auto;
     overflow-y: hidden;
     scroll-snap-type: x mandatory;
-    touch-action: pan-x;
+    scroll-padding-inline: 20px;
+    /* Los gestos verticales desplazan la página; los horizontales, el carrusel */
+    touch-action: pan-x pan-y;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
+  }
+
+  .coverflow-property-slider::-webkit-scrollbar {
+    display: none;
   }
 
   .coverflow-track,
@@ -1785,8 +1814,8 @@ header li:hover > a {
     width: max-content;
     min-width: max-content;
     display: flex;
-    gap: 16px;
-    padding: 0 18px;
+    gap: 14px;
+    padding: 0 20px;
   }
 
   .coverflow-card,
@@ -1801,9 +1830,10 @@ header li:hover > a {
     position: relative;
     top: auto;
     left: auto;
-    flex: 0 0 clamp(300px, 82vw, 360px);
-    width: clamp(300px, 82vw, 360px);
-    min-width: clamp(300px, 82vw, 360px);
+    /* Más estrecha que la pantalla: la siguiente tarjeta asoma por la derecha */
+    flex: 0 0 min(calc(100vw - 112px), 340px);
+    width: min(calc(100vw - 112px), 340px);
+    min-width: min(calc(100vw - 112px), 340px);
     min-height: 0;
     display: flex;
     flex-direction: column;
@@ -1811,7 +1841,9 @@ header li:hover > a {
     pointer-events: auto;
     filter: none;
     transform: none !important;
-    scroll-snap-align: center;
+    translate: none;
+    scale: none;
+    scroll-snap-align: start;
     margin: 0;
   }
 
@@ -4371,7 +4403,10 @@ a.language-option {
   overflow: hidden;
   outline: none;
   cursor: grab;
+  /* Un dedo desplaza la página en vertical; los dos dedos los gestiona el mapa */
   touch-action: pan-y;
+  /* Mismo tono que el mar: es lo que se ve en los bordes mientras el mapa se mueve con los dedos */
+  background: #0b1a2d;
 }
 
 .coast-map__viewport.is-dragging {
@@ -6001,12 +6036,17 @@ html.arrive-soft main {
   animation: reveal-from-above .8s cubic-bezier(.2, .65, .2, 1) var(--reveal-delay, 0ms) both;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .motion-ready [data-reveal] {
-    opacity: 1 !important;
-    animation: none !important;
-  }
+/* "Reducir movimiento": solo un fundido corto, sin desplazamiento */
+@keyframes reveal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 
+.motion-soft [data-reveal="shown"][data-reveal-from] {
+  animation: reveal-fade .45s ease-out calc(var(--reveal-delay, 0ms) * .5) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
   .home-theme-block::before {
     translate: none !important;
   }
@@ -6103,7 +6143,7 @@ html.arrive-soft main {
   background: rgba(4, 10, 20, .62);
   opacity: 0;
   pointer-events: none;
-  transition: opacity .72s cubic-bezier(.22, .8, .24, 1);
+  transition: opacity .62s cubic-bezier(.22, .61, .36, 1);
 }
 
 .coverflow-card.is-prev,
@@ -6154,5 +6194,156 @@ html.arrive-soft main {
   .coverflow-card,
   .coverflow-card::after {
     transition-duration: .01s;
+  }
+}
+
+/* ---- Mixto 15: contador y flechas del carrusel en el móvil ---------------- */
+.coverflow-mobile-nav {
+  display: none;
+}
+
+@keyframes coverflow-nudge {
+  0%, 100% { translate: 0 0; }
+  45% { translate: -46px 0; }
+}
+
+@media (max-width: 850px) {
+  .coverflow-mobile-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+    color: #dfe6f2;
+    font-size: .92rem;
+    font-weight: 700;
+  }
+
+  .coverflow-mobile-nav__count {
+    min-width: 4.2em;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .coverflow-mobile-nav__count strong {
+    color: #ffffff;
+  }
+
+  .coverflow-mobile-nav__bar {
+    position: relative;
+    width: 88px;
+    height: 3px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, .16);
+    overflow: hidden;
+  }
+
+  .coverflow-mobile-nav__bar span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0;
+    border-radius: inherit;
+    background: #18d2d1;
+    transition: width .25s ease;
+  }
+
+  .coverflow-mobile-nav__btn {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .18);
+    background: rgba(255, 255, 255, .06);
+    color: #ffffff;
+    cursor: pointer;
+  }
+
+  .coverflow-mobile-nav__btn span {
+    width: 9px;
+    height: 9px;
+    border-left: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateX(2px) rotate(45deg);
+  }
+
+  .coverflow-mobile-nav__btn--next span {
+    transform: translateX(-2px) rotate(-135deg);
+  }
+
+  .coverflow-mobile-nav__btn:disabled {
+    opacity: .35;
+    cursor: default;
+  }
+
+  .coverflow-mobile-nav__btn:focus-visible {
+    outline: 2px solid #18d2d1;
+    outline-offset: 2px;
+  }
+
+  .coverflow-track.is-nudging {
+    animation: coverflow-nudge 1.1s cubic-bezier(.45, 0, .25, 1) .25s 1;
+  }
+}
+
+/* ---- Mixto 15: mapa en pantallas táctiles --------------------------------- */
+@media (pointer: coarse) {
+  /* Botones más grandes para el dedo y sin desenfoque del fondo (se recalculaba en cada fotograma del mapa) */
+  .coast-map__control-group {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(9, 18, 32, .94);
+  }
+
+  .coast-map__control-group button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .coast-map__controls {
+    top: 12px;
+    left: 12px;
+    gap: 8px;
+  }
+}
+
+/* ---- Mixto 15: portada, una sección por pantalla en escritorio ------------- */
+/* Paso suave entre fondos: cada sección se oscurece un poco arriba y abajo, sin cortes secos */
+body[data-page="home"] .home-theme-block::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    rgba(7, 13, 24, .88) 0,
+    rgba(7, 13, 24, 0) 84px,
+    rgba(7, 13, 24, 0) calc(100% - 84px),
+    rgba(7, 13, 24, .88) 100%);
+}
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  /* El imán (colocar la página al inicio de una sección al dejar de desplazarse) va en script.js:
+     el scroll-snap de CSS, incluso en modo "proximity", devolvía la página atrás en cada muesca de la rueda. */
+
+  /* Cada sección ocupa al menos la pantalla (sin la cabecera) con el contenido centrado */
+  body[data-page="home"] .home-theme-block {
+    min-height: calc(100svh - 80px);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: clamp(36px, 5.5vh, 72px);
+  }
+
+  /* Inmuebles destacados: algo más compacto para que quepa entero en una pantalla de 1080 px */
+  body[data-page="home"] .home-theme-block--featured .coverflow-property-slider {
+    margin-top: 26px;
+    padding-top: 30px;
+    padding-bottom: 34px;
+  }
+
+  body[data-page="home"] .home-theme-block--featured .coverflow-track {
+    min-height: 588px;
   }
 }

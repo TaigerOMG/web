@@ -4,7 +4,7 @@
   const SCROLL_RESTORE_KEY = "lacostahaus_restore_scroll";
   const scriptUrl = document.currentScript ? document.currentScript.src : window.location.href;
   const baseUrl = new URL(".", scriptUrl);
-  const DATA_VERSION = "20261222-mixto14";
+  const DATA_VERSION = "20261227-mixto15";
   const page = document.body.dataset.page || "home";
 
   // Direcciones de la web anterior con ?lang=xx (el idioma se cambiaba así): se llevan a la página
@@ -2214,7 +2214,7 @@
     return state;
   }
 
-  function attachWheelStepper(element, { step, canStep, intent = null, threshold = 40, interval = 70 }) {
+  function attachWheelStepper(element, { step, canStep, intent = null, accept = null, threshold = 40, interval = 70 }) {
     let accumulated = 0;
     let lastWheel = 0;
     let lastStep = 0;
@@ -2222,6 +2222,8 @@
     element.addEventListener("wheel", (event) => {
       if (event.ctrlKey || event.metaKey) return;
       if (intent && !intent.armed) return;
+      // Solo empieza donde se acepta (p. ej. encima de la tarjeta central); un gesto ya empezado sigue
+      if (accept && !accept(event) && !(handling && performance.now() - lastWheel < 260)) return;
       const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
       const raw = (Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX) * unit;
       if (!raw) return;
@@ -2246,12 +2248,85 @@
     }, { passive: false });
   }
 
+  const COVERFLOW_LABELS = {
+    es: { prev: "Anterior", next: "Siguiente" },
+    ca: { prev: "Anterior", next: "Següent" },
+    en: { prev: "Previous", next: "Next" },
+    fr: { prev: "Précédent", next: "Suivant" },
+    de: { prev: "Zurück", next: "Weiter" },
+    ru: { prev: "Назад", next: "Далее" }
+  };
+
+  // Móvil: el carrusel es una fila con desplazamiento lateral. Se añade un contador con flechas
+  // y, la primera vez que aparece, un pequeño amago para que se note que hay más inmuebles.
+  function setupMobileCoverflow(track, cards, labels) {
+    if (window.__LCH_PRERENDER__ || cards.length < 2) return;
+    const slider = track.closest(".coverflow-property-slider");
+    if (!slider) return;
+    let nav = slider.parentElement.querySelector(".coverflow-mobile-nav");
+    if (!nav) {
+      nav = document.createElement("div");
+      nav.className = "coverflow-mobile-nav";
+      nav.innerHTML = `<button type="button" class="coverflow-mobile-nav__btn" data-step="-1" aria-label="${labels.prev}"><span aria-hidden="true"></span></button>`
+        + `<span class="coverflow-mobile-nav__count"><strong>1</strong> / ${cards.length}</span>`
+        + `<span class="coverflow-mobile-nav__bar" aria-hidden="true"><span></span></span>`
+        + `<button type="button" class="coverflow-mobile-nav__btn coverflow-mobile-nav__btn--next" data-step="1" aria-label="${labels.next}"><span aria-hidden="true"></span></button>`;
+      slider.after(nav);
+    }
+    const count = nav.querySelector(".coverflow-mobile-nav__count strong");
+    const bar = nav.querySelector(".coverflow-mobile-nav__bar span");
+    const prev = nav.querySelector('[data-step="-1"]');
+    const next = nav.querySelector('[data-step="1"]');
+    const stepWidth = () => (cards[1].offsetLeft - cards[0].offsetLeft) || cards[0].offsetWidth || 1;
+    const indexNow = () => {
+      if (slider.scrollLeft >= slider.scrollWidth - slider.clientWidth - 4) return cards.length - 1;
+      return Math.max(0, Math.min(cards.length - 1, Math.round(slider.scrollLeft / stepWidth())));
+    };
+    const refresh = () => {
+      const index = indexNow();
+      count.textContent = String(index + 1);
+      bar.style.width = `${((index + 1) / cards.length) * 100}%`;
+      prev.disabled = index === 0;
+      next.disabled = index === cards.length - 1;
+    };
+    let frame = 0;
+    slider.addEventListener("scroll", () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        refresh();
+      });
+    }, { passive: true });
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    nav.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-step]");
+      if (!button) return;
+      const target = Math.max(0, Math.min(cards.length - 1, indexNow() + Number(button.dataset.step)));
+      slider.scrollTo({ left: target * stepWidth(), behavior: reduce ? "auto" : "smooth" });
+    });
+    refresh();
+
+    if (!reduce && "IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        if (slider.scrollLeft > 4) return;
+        track.classList.add("is-nudging");
+        track.addEventListener("animationend", () => track.classList.remove("is-nudging"), { once: true });
+      }, { threshold: 0.6 });
+      observer.observe(slider);
+    }
+  }
+
   function initCoverflow() {
     const track = document.querySelector(".coverflow-track");
     const cards = Array.from(document.querySelectorAll(".coverflow-card"));
     const prevBtn = document.getElementById("coverflowPrev");
     const nextBtn = document.getElementById("coverflowNext");
     if (!track || !cards.length || !prevBtn || !nextBtn) return;
+    const labels = COVERFLOW_LABELS[currentLanguage] || COVERFLOW_LABELS.es;
+    prevBtn.setAttribute("aria-label", labels.prev);
+    nextBtn.setAttribute("aria-label", labels.next);
     track.classList.toggle("is-single-card", cards.length === 1);
     track.classList.toggle("is-two-cards", cards.length === 2);
 
@@ -2284,6 +2359,7 @@
       clearCoverflowState();
       prevBtn.hidden = true;
       nextBtn.hidden = true;
+      setupMobileCoverflow(track, cards, labels);
       return;
     }
 
@@ -2291,10 +2367,17 @@
     nextBtn.hidden = false;
 
     let current = 0;
+    let movingTimer = 0;
     function updateCoverflow() {
       if (isMobileCoverflow()) {
         clearCoverflowState();
         return;
+      }
+      // Durante el movimiento se apaga el realce de hover para que no se mezcle con el desplazamiento
+      if (!window.__LCH_PRERENDER__) {
+        track.classList.add("is-moving");
+        clearTimeout(movingTimer);
+        movingTimer = setTimeout(() => track.classList.remove("is-moving"), 650);
       }
       clearCoverflowState();
       const total = cards.length;
@@ -2332,8 +2415,19 @@
         }
       });
     });
+    // La rueda solo pasa de inmueble con el cursor sobre la tarjeta central; en el resto, la página baja
+    const overActiveCard = (event) => {
+      const card = cards[current];
+      if (!card) return false;
+      const box = track.getBoundingClientRect();
+      const half = card.offsetWidth / 2;
+      const centerX = box.left + box.width / 2;
+      const top = box.top + card.offsetTop;
+      return Math.abs(event.clientX - centerX) <= half && event.clientY >= top && event.clientY <= top + card.offsetHeight;
+    };
     attachWheelStepper(track, {
       intent: pointerIntent(track),
+      accept: overActiveCard,
       interval: 340,
       canStep: (direction) => !isMobileCoverflow() && current + direction >= 0 && current + direction < cards.length,
       step: (direction) => {
@@ -4235,13 +4329,17 @@
         sky.innerHTML = field.map((d, i) => `<path class="map-sky__field map-sky__field--${i}" d="${d}"></path>`).join("") + constellations;
       }
 
+      // Solo se tocan los atributos data-* cuando cambian: cada cambio obliga a recalcular los estilos de todo el SVG
+      const setData = (key, value) => {
+        if (svg.dataset[key] !== value) svg.dataset[key] = value;
+      };
       function render() {
         world.setAttribute("transform", `translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${k.toFixed(5)})`);
         const z = k / kCosta();
-        svg.dataset.level = z < 0.09 ? "europe" : (z < 0.45 ? "region" : "local");
+        setData("level", z < 0.09 ? "europe" : (z < 0.45 ? "region" : "local"));
         // Vista del mundo entero: se ocultan los nombres de ciudades para que no se amontonen
-        svg.dataset.world = data.views.europe && k < fit(data.views.europe, 20).k * 0.5 ? "on" : "off";
-        svg.dataset.labels = z >= 0.58 ? "on" : "off";
+        setData("world", data.views.europe && k < fit(data.views.europe, 20).k * 0.5 ? "on" : "off");
+        setData("labels", z >= 0.58 ? "on" : "off");
         if (svg.dataset.level !== "local") tip.hidden = true;
         const [mx, my] = toScreen(data.marker);
         marker.setAttribute("transform", `translate(${mx.toFixed(1)} ${my.toFixed(1)})`);
@@ -4273,6 +4371,57 @@
         k = next.k;
         tx = next.tx;
         ty = next.ty;
+        if (fast) commitFast();
+        else render();
+      }
+
+      // Durante un gesto táctil el mapa se mueve como una imagen ya pintada (transform CSS en la GPU)
+      // y solo se vuelve a dibujar de verdad cada poco y al soltar. Es lo que hace fluido el pellizco en el móvil.
+      let fast = null;
+      let frameRequest = 0;
+      let lastCommit = 0;
+      function scheduleView(view) {
+        const next = clampView(view);
+        k = next.k;
+        tx = next.tx;
+        ty = next.ty;
+        if (!frameRequest) frameRequest = requestAnimationFrame(paint);
+      }
+      function paint(now) {
+        frameRequest = 0;
+        if (!fast) {
+          render();
+          return;
+        }
+        const s = k / fast.k;
+        const ox = tx - fast.tx * s;
+        const oy = ty - fast.ty * s;
+        if (now - lastCommit > 220 && (Math.abs(Math.log(s)) > 0.3 || Math.hypot(ox, oy) > Math.min(W, H) * 0.3)) {
+          commitFast(now);
+          return;
+        }
+        svg.style.transform = `translate(${ox.toFixed(1)}px, ${oy.toFixed(1)}px) scale(${s.toFixed(4)})`;
+      }
+      function commitFast(now = performance.now()) {
+        svg.style.transform = "";
+        render();
+        fast = { k, tx, ty };
+        lastCommit = now;
+      }
+      function beginFast() {
+        if (fast) return;
+        svg.style.transformOrigin = "0 0";
+        svg.style.willChange = "transform";
+        fast = { k, tx, ty };
+        lastCommit = performance.now();
+      }
+      function endFast() {
+        if (!fast) return;
+        if (frameRequest) cancelAnimationFrame(frameRequest);
+        frameRequest = 0;
+        fast = null;
+        svg.style.transform = "";
+        svg.style.willChange = "";
         render();
       }
 
@@ -4393,6 +4542,12 @@
       viewport.addEventListener("pointerdown", (event) => {
         if (event.target.closest(".coast-map__controls")) return;
         stopAnimation();
+        // Los dedos se gestionan con eventos táctiles (más abajo); aquí solo se vigila el gesto de un dedo para el aviso
+        if (event.pointerType === "touch") {
+          const p = point(event);
+          if (!touchPinch && !drag) drag = { x: p.x, y: p.y, tx, ty, moved: 0, id: event.pointerId, type: "touch" };
+          return;
+        }
         pointers.set(event.pointerId, { ...point(event), type: event.pointerType });
         if (event.pointerType !== "touch") active = true;
         if (pointers.size === 1) {
@@ -4417,7 +4572,7 @@
           const cy = (a.y + b.y) / 2;
           const nextK = Math.min(Math.max(pinch.k * dist / pinch.dist, kMin()), kMax());
           const ratio = nextK / pinch.k;
-          setView({ k: nextK, tx: cx - (pinch.cx - pinch.tx) * ratio, ty: cy - (pinch.cy - pinch.ty) * ratio });
+          scheduleView({ k: nextK, tx: cx - (pinch.cx - pinch.tx) * ratio, ty: cy - (pinch.cy - pinch.ty) * ratio });
           suppressClick = true;
           userMoved = true;
           event.preventDefault();
@@ -4428,7 +4583,7 @@
         const dx = p.x - drag.x;
         const dy = p.y - drag.y;
         if (drag.type === "touch") {
-          if (!touchHintShown && Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy)) {
+          if (!touchPinch && !touchHintShown && Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy)) {
             touchHintShown = true;
             showHint(ui.hintTouch);
           }
@@ -4443,7 +4598,7 @@
         suppressClick = true;
         userMoved = true;
         tip.hidden = true;
-        setView({ k, tx: drag.tx + dx, ty: drag.ty + dy });
+        scheduleView({ k, tx: drag.tx + dx, ty: drag.ty + dy });
       });
       const release = (event) => {
         pointers.delete(event.pointerId);
@@ -4453,6 +4608,48 @@
       };
       viewport.addEventListener("pointerup", release);
       viewport.addEventListener("pointercancel", release);
+
+      // Dos dedos: zoom y desplazamiento del mapa. Con eventos táctiles el gesto sigue aunque el navegador
+      // haya empezado a mover la página con el primer dedo (con eventos de puntero se cancelaba).
+      // Un dedo solo sigue desplazando la página, como en Google Maps.
+      let touchPinch = null;
+      const touchAt = (touch) => {
+        const box = viewport.getBoundingClientRect();
+        return { x: touch.clientX - box.left, y: touch.clientY - box.top };
+      };
+      const twoFingers = (touches) => {
+        const a = touchAt(touches[0]);
+        const b = touchAt(touches[1]);
+        return { dist: Math.hypot(a.x - b.x, a.y - b.y) || 1, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 };
+      };
+      viewport.addEventListener("touchstart", (event) => {
+        if (event.touches.length < 2 || event.target.closest(".coast-map__controls")) return;
+        if (event.cancelable) event.preventDefault();
+        stopAnimation();
+        drag = null;
+        pinch = null;
+        tip.hidden = true;
+        touchPinch = { ...twoFingers(event.touches), k, tx, ty };
+        beginFast();
+      }, { passive: false });
+      viewport.addEventListener("touchmove", (event) => {
+        if (!touchPinch || event.touches.length < 2) return;
+        if (event.cancelable) event.preventDefault();
+        const now = twoFingers(event.touches);
+        const nextK = Math.min(Math.max(touchPinch.k * now.dist / touchPinch.dist, kMin()), kMax());
+        const ratio = nextK / touchPinch.k;
+        scheduleView({ k: nextK, tx: now.cx - (touchPinch.cx - touchPinch.tx) * ratio, ty: now.cy - (touchPinch.cy - touchPinch.ty) * ratio });
+        suppressClick = true;
+        userMoved = true;
+      }, { passive: false });
+      const endTouches = (event) => {
+        if (event.touches.length === 0) drag = null;
+        if (!touchPinch || event.touches.length >= 2) return;
+        touchPinch = null;
+        endFast();
+      };
+      viewport.addEventListener("touchend", endTouches);
+      viewport.addEventListener("touchcancel", endTouches);
       viewport.addEventListener("click", (event) => {
         if (suppressClick) {
           event.preventDefault();
@@ -4661,9 +4858,67 @@
     { selector: ".footer-home-v2__grid > *", stagger: 90 }
   ];
 
+  // Portada en escritorio: imán suave por secciones. Cuando el desplazamiento se detiene cerca del
+  // inicio de la siguiente sección (en la dirección en que se iba), la página se coloca en ella.
+  // No captura la rueda ni frena: nunca devuelve la página hacia atrás y solo actúa al parar.
+  function initHomeSectionSettle() {
+    if (window.__LCH_PRERENDER__ || page !== "home") return;
+    const desktop = window.matchMedia("(min-width: 1024px) and (min-height: 700px)");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sections = Array.from(document.querySelectorAll("main .hero-home-v2, main .home-theme-block"));
+    if (sections.length < 2) return;
+    const header = document.querySelector(".site-header");
+    let lastY = window.scrollY;
+    let direction = 0;
+    let settling = false;
+    let pressed = false;
+    let timer = 0;
+    const settle = () => {
+      if (!desktop.matches || settling || pressed || !direction) return;
+      const y = window.scrollY;
+      const offset = header ? header.offsetHeight : 0;
+      const range = Math.min(240, window.innerHeight * 0.22);
+      let target = null;
+      sections.forEach((section) => {
+        const top = Math.round(section.getBoundingClientRect().top + y - (section.classList.contains("hero-home-v2") ? 0 : offset));
+        const distance = top - y;
+        if (direction > 0 && distance > 2 && distance <= range) target = target === null ? top : Math.min(target, top);
+        if (direction < 0 && distance < -2 && distance >= -range) target = target === null ? top : Math.max(target, top);
+      });
+      if (target === null) return;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (target > max) return;
+      settling = true;
+      window.scrollTo({ top: target, behavior: reduce.matches ? "auto" : "smooth" });
+      setTimeout(() => {
+        settling = false;
+        lastY = window.scrollY;
+        direction = 0;
+      }, reduce.matches ? 50 : 700);
+    };
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      if (!settling && Math.abs(y - lastY) > 1) direction = y > lastY ? 1 : -1;
+      lastY = y;
+      clearTimeout(timer);
+      timer = setTimeout(settle, "onscrollend" in window ? 400 : 160);
+    }, { passive: true });
+    if ("onscrollend" in window) {
+      window.addEventListener("scrollend", () => {
+        clearTimeout(timer);
+        settle();
+      });
+    }
+    // Arrastrando la barra de desplazamiento no se ajusta nada
+    window.addEventListener("pointerdown", () => { pressed = true; }, { passive: true });
+    window.addEventListener("pointerup", () => { pressed = false; }, { passive: true });
+  }
+
   function initScrollMotion() {
     if (window.__LCH_PRERENDER__ || !("IntersectionObserver" in window)) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Con "reducir movimiento" (p. ej. Windows con los efectos de animación apagados)
+    // se mantiene un fundido corto, sin desplazamientos ni parallax
+    const softMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const root = document.documentElement;
     const seen = new Set();
     const items = [];
@@ -4691,6 +4946,7 @@
       element.dataset.reveal = box.top < viewportHeight * 0.92 && box.bottom > 0 ? "shown" : "hidden";
     });
     root.classList.add("motion-ready");
+    if (softMotion) root.classList.add("motion-soft");
 
     let lastY = window.scrollY;
     let direction = "down";
@@ -4724,6 +4980,7 @@
     });
 
     // Fondos decorativos con un ligero desfase (parallax)
+    if (softMotion) return;
     const layers = Array.from(document.querySelectorAll("[data-parallax]"));
     if (!layers.length) return;
     let ticking = false;
@@ -4784,6 +5041,7 @@
         await renderHomeAgentSection();
         await enhanceLanguageStat();
         initCoverflow();
+        initHomeSectionSettle();
       }
 
       if (page === "catalog") renderCatalog();
