@@ -191,6 +191,10 @@
           "1"
         ],
         [
+          "Aparcamientos",
+          "1"
+        ],
+        [
           "Terraza",
           "Sí"
         ],
@@ -225,6 +229,10 @@
         [
           "Provincia",
           "Girona"
+        ],
+        [
+          "Certificado energético",
+          "E"
         ],
         [
           "Colaboración",
@@ -278,7 +286,7 @@
           "De segona mà"
         ],
         [
-          "Àrea",
+          "Superfície",
           "308 m²"
         ],
         [
@@ -298,23 +306,27 @@
           "1"
         ],
         [
+          "Places d'aparcament",
+          "1"
+        ],
+        [
           "Terrassa",
           "Sí"
         ],
         [
           "Piscina",
-          "Privat"
+          "Privada"
         ],
         [
           "Moblat",
           "Sí"
         ],
         [
-          "Vista de primera línia al canal",
+          "Primera línia de canal",
           "Sí"
         ],
         [
-          "Ubicació",
+          "Localitat",
           "Empuriabrava"
         ],
         [
@@ -326,12 +338,16 @@
           "Castelló d'Empúries"
         ],
         [
-          "Regió",
+          "Comarca",
           "Alt Empordà"
         ],
         [
           "Província",
           "Girona"
+        ],
+        [
+          "Certificat energètic",
+          "E"
         ],
         [
           "Col·laboració",
@@ -368,11 +384,11 @@
       "details": [
         [
           "Type",
-          "Single-family home"
+          "Detached house"
         ],
         [
           "Status",
-          "Pre-owned"
+          "Resale"
         ],
         [
           "Area",
@@ -392,6 +408,10 @@
         ],
         [
           "Storage Units",
+          "1"
+        ],
+        [
+          "Parking spaces",
           "1"
         ],
         [
@@ -429,6 +449,10 @@
         [
           "Province",
           "Girona"
+        ],
+        [
+          "Energy certificate",
+          "E"
         ],
         [
           "Collaboration",
@@ -492,6 +516,10 @@
           "1"
         ],
         [
+          "Places de parking",
+          "1"
+        ],
+        [
           "Terrasse",
           "Oui"
         ],
@@ -526,6 +554,10 @@
         [
           "Département",
           "Gérone"
+        ],
+        [
+          "Certificat énergétique",
+          "E"
         ],
         [
           "Collaboration",
@@ -589,12 +621,16 @@
           "1"
         ],
         [
+          "Stellplätze",
+          "1"
+        ],
+        [
           "Terrasse",
           "Ja"
         ],
         [
           "Swimmingpool",
-          "Privada"
+          "Privat"
         ],
         [
           "Möbliert",
@@ -623,6 +659,10 @@
         [
           "Provinz",
           "Girona"
+        ],
+        [
+          "Energieausweis",
+          "E"
         ],
         [
           "Zusammenarbeit",
@@ -686,12 +726,16 @@
           "1"
         ],
         [
+          "Парковочные места",
+          "1"
+        ],
+        [
           "Терраса",
           "Да"
         ],
         [
           "Бассейн",
-          "Привада"
+          "Частный"
         ],
         [
           "С мебелью",
@@ -702,7 +746,7 @@
           "Да"
         ],
         [
-          "Название населённого пункта",
+          "Населённый пункт",
           "Эмпуриабрава"
         ],
         [
@@ -720,6 +764,10 @@
         [
           "Провинция",
           "Жирона"
+        ],
+        [
+          "Энергетический сертификат",
+          "E"
         ],
         [
           "Сотрудничество",

@@ -59,6 +59,10 @@
           "2"
         ],
         [
+          "Aseos",
+          "1"
+        ],
+        [
           "Construidos",
           "189 m²"
         ],
@@ -159,7 +163,7 @@
           "Nova construcció"
         ],
         [
-          "Àrea",
+          "Zona",
           "Mas Moreu"
         ],
         [
@@ -175,11 +179,15 @@
           "2"
         ],
         [
-          "Construït",
+          "Lavabos",
+          "1"
+        ],
+        [
+          "Construïts",
           "189 m²"
         ],
         [
-          "Eines",
+          "Útils",
           "180 m²"
         ],
         [
@@ -187,11 +195,11 @@
           "405 m²"
         ],
         [
-          "Gara",
+          "Garatge",
           "Accés privat motoritzat"
         ],
         [
-          "Aire condicionat",
+          "Climatització",
           "Bombeta de calor Panasonic i conductes separats per a cada planta"
         ],
         [
@@ -215,7 +223,7 @@
           "Girona"
         ],
         [
-          "Certificat de rendiment energètic",
+          "Certificat energètic",
           "Consum:A|Eficiència:A"
         ],
         [
@@ -281,11 +289,15 @@
           "2"
         ],
         [
-          "Built",
+          "Guest toilets",
+          "1"
+        ],
+        [
+          "Built area",
           "189 m²"
         ],
         [
-          "Tools",
+          "Usable area",
           "180 m²"
         ],
         [
@@ -321,7 +333,7 @@
           "Girona"
         ],
         [
-          "Energy Performance Certificate",
+          "Energy certificate",
           "Consum:A|Eficiència:A"
         ],
         [
@@ -371,7 +383,7 @@
           "Programme immobilier neuf"
         ],
         [
-          "Région",
+          "Zone",
           "Mas Moreu"
         ],
         [
@@ -387,11 +399,15 @@
           "2"
         ],
         [
+          "Toilettes",
+          "1"
+        ],
+        [
           "Construits",
           "189 m²"
         ],
         [
-          "Outils",
+          "Surface habitable",
           "180 m²"
         ],
         [
@@ -427,7 +443,7 @@
           "Gérone"
         ],
         [
-          "Certificat de performance énergétique",
+          "Certificat énergétique",
           "Consum:A|Eficiència:A"
         ],
         [
@@ -481,7 +497,7 @@
           "Mas Moreu"
         ],
         [
-          "Aufrufe",
+          "Aussicht",
           "Meer und Burg von Montgrí"
         ],
         [
@@ -493,11 +509,15 @@
           "2"
         ],
         [
-          "Errichtet",
+          "Gäste-WC",
+          "1"
+        ],
+        [
+          "Bebaute Fläche",
           "189 m²"
         ],
         [
-          "Nützliche Informationen",
+          "Wohnfläche",
           "180 m²"
         ],
         [
@@ -599,11 +619,15 @@
           "2"
         ],
         [
-          "Построенные",
+          "Гостевые туалеты",
+          "1"
+        ],
+        [
+          "Общая площадь",
           "189 m²"
         ],
         [
-          "Полезные материалы",
+          "Полезная площадь",
           "180 m²"
         ],
         [

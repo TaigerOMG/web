@@ -149,10 +149,10 @@
       "plot_title": "Gráfico parcela",
       "description_title": "Descripción",
       "description": [
-        "Una Casa de Sueño en la Costa Brava: Modernidad y Confort en Calonge y Sant Antoni",
-        "Te presento una oportunidad excepcional en la deseada localidad de San Antonio de Calonge , concretamente en la tranquila zona de Mas Vilar, en Torre Valentina . Esta magnífica residencia independiente, construida en 2007, con una generosa superficie construida de 304 m² , es el lugar perfecto para disfrutar de la vida con estilo y comodidad.",
-        "Desde el primer momento, las imágenes te cautivarán: una casa moderna y luminosa , diseñada para maximizar la luz natural y ofrecer espacios abiertos y acogedores. El exterior es un verdadero oasis privado. Imagina relajante en tu espléndida piscina con su zona de madera, rodeada de un jardín impecablemente cuidado donde podrás disfrutar del sol mediterráneo. La terraza cubierta es ideal para comidas al aire libre y momentos inolvidables en familia y amigos.",
-        "Al entrar, descubrirás un amplio y elegante salón , con grandes ventanales que inundan el espacio de claridad y ofrecen vistas al jardín. La chimenea añade un toque de calidez y distinción. La cocina es de última generación , con un diseño funcional y acabados de calidad, equipada con una isla central y totalmente integrada para cocinar un placer. El comedor, adyacente a la cocina, sigue la misma línea de luminosidad y modernidad, perfecta para cualquier ocasión."
+        "<strong>Casa con piscina en venta en Torre Valentina, Calonge</strong>: casa independiente de 2007 con 304 m², 4 dormitorios y 3 baños en una parcela de 508 m², por <strong>895.000 €</strong>.",
+        "Está en Mas Vilar, una urbanización tranquila de Torre Valentina, en Sant Antoni de Calonge.",
+        "Fuera tiene piscina con zona de madera, jardín cuidado y terraza cubierta para comer al aire libre. Dentro, salón amplio con chimenea y grandes ventanales al jardín, cocina moderna con isla central y comedor junto a la cocina, todo muy luminoso.",
+        "Tiene certificado energético A, la mejor calificación, que se nota en el gasto de climatización. Inmueble en colaboración con ImmoGirona: para visitarla, contacta con Sergiu Crudu, de LacostaHaus."
       ],
       "location_title": "Ubicación",
       "location_text": "Torre Valentina · Calonge i Sant Antoni · Baix Empordà · Girona",
@@ -186,7 +186,7 @@
           "casa"
         ],
         [
-          "Àrea",
+          "Superfície",
           "304 m²"
         ],
         [
@@ -214,11 +214,11 @@
           "3"
         ],
         [
-          "Edat",
+          "Antiguitat",
           "2007 (19 anys)"
         ],
         [
-          "Certificat de rendiment energètic",
+          "Certificat energètic",
           "Consum:A-37|Eficiència:A-7"
         ],
         [
@@ -227,10 +227,10 @@
         ]
       ],
       "description": [
-        "Una casa de somni a la Costa Brava: modernitat i confort a Calonge i Sant Antoni",
-        "Estic encantat de presentar una oportunitat excepcional al molt sol·licitat municipi de Sant Antoni de Calonge, concretament a la tranquil·la zona de Mas Vilar, a Torre Valentina. Aquesta magnífica casa adossada, construïda el 2007, amb una generosa superfície de 304 m², és el lloc perfecte per gaudir de la vida amb estil i comoditat.",
-        "Des del primer cop d'ull, les imatges us capturaran: una llar moderna i plena de llum, dissenyada per maximitzar la llum natural i oferir espais oberts i acollidors. L'espai exterior és un veritable oasi privat. Imagineu-vos relaxant-vos a la vora de la vostra esplèndida piscina amb la seva coberta de fusta, envoltada d'un jardí impecablement mantingut on podeu gaudir del sol mediterrani. La terrassa coberta és ideal per sopar a l'aire lliure i per a moments inoblidables amb la família i els amics.",
-        "En entrar, descobriràs un ampli i elegant saló, amb grans finestrals que inunden l'espai de llum i ofereixen vistes al jardí. La llar de foc hi afegeix un toc de calidesa i distinció. La cuina d'última generació, amb un disseny funcional i acabats d'alta qualitat, està equipada amb una illa central i és totalment integrada, cosa que fa que cuinar sigui un plaer. El menjador, adjacent a la cuina, comparteix la mateixa sensació de llum i modernitat, perfecte per a qualsevol ocasió."
+        "<strong>Casa amb piscina en venda a Torre Valentina, Calonge</strong>: casa independent del 2007 amb 304 m², 4 habitacions i 3 banys en una parcel·la de 508 m², per <strong>895.000 €</strong>.",
+        "És a Mas Vilar, una urbanització tranquil·la de Torre Valentina, a Sant Antoni de Calonge.",
+        "A fora té piscina amb zona de fusta, jardí cuidat i terrassa coberta per menjar a l'aire lliure. A dins, sala àmplia amb llar de foc i grans finestrals al jardí, cuina moderna amb illa central i menjador al costat de la cuina, tot molt lluminós.",
+        "Té certificat energètic A, la millor qualificació, que es nota en la despesa de climatització. Immoble en col·laboració amb ImmoGirona: per visitar-la, contacta amb Sergiu Crudu, de LacostaHaus."
       ],
       "location_text": "Torre Valentina · Calonge i Sant Antoni · Baix Empordà · Girona"
     },
@@ -291,7 +291,7 @@
           "2007 (19 years)"
         ],
         [
-          "Energy Performance Certificate",
+          "Energy certificate",
           "Consum:A-37|Eficiència:A-7"
         ],
         [
@@ -300,10 +300,10 @@
         ]
       ],
       "description": [
-        "A Dream Home on the Costa Brava: Modernity and Comfort in Calonge and Sant Antoni",
-        "I’d like to present an exceptional opportunity in the sought-after town of San Antonio de Calonge, specifically in the quiet Mas Vilar neighborhood of Torre Valentina. This magnificent single-family home, built in 2007, with a generous floor area of 304 m², is the perfect place to enjoy life in style and comfort.",
-        "From the very first glance, the images will captivate you: a modern, bright home designed to maximize natural light and offer open, inviting spaces. The exterior is a true private oasis. Imagine relaxing by your splendid pool with its wooden deck, surrounded by an impeccably manicured garden where you can enjoy the Mediterranean sun. The covered terrace is ideal for al fresco dining and unforgettable moments with family and friends.",
-        "Upon entering, you’ll discover a spacious and elegant living room with large windows that flood the space with light and offer views of the garden. The fireplace adds a touch of warmth and sophistication. The state-of-the-art kitchen features a functional design and high-quality finishes, equipped with a central island and fully integrated appliances that make cooking a pleasure. The dining room, adjacent to the kitchen, shares the same bright and modern style, perfect for any occasion."
+        "<strong>House with pool for sale in Torre Valentina, Calonge</strong>: a 2007 detached house with 304 m², 4 bedrooms and 3 bathrooms on a 508 m² plot, for <strong>€895,000</strong>.",
+        "It is in Mas Vilar, a quiet residential area of Torre Valentina in Sant Antoni de Calonge.",
+        "Outside there is a pool with a wooden deck, a well-kept garden and a covered terrace for eating outdoors. Inside, a large living room with fireplace and big windows onto the garden, a modern kitchen with a central island and a dining room next to the kitchen, all very bright.",
+        "It has an A energy rating, the highest grade, which shows in heating and cooling costs. Listed in collaboration with ImmoGirona: to arrange a viewing, contact Sergiu Crudu at LacostaHaus."
       ],
       "location_text": "Torre Valentina · Calonge i Sant Antoni · Baix Empordà · Girona"
     },
@@ -364,7 +364,7 @@
           "2007 (19 ans)"
         ],
         [
-          "Certificat de performance énergétique",
+          "Certificat énergétique",
           "Consum:A-37|Eficiència:A-7"
         ],
         [
@@ -373,10 +373,10 @@
         ]
       ],
       "description": [
-        "Une maison de rêve sur la Costa Brava : modernité et confort à Calonge et Sant Antoni",
-        "Je vous présente une opportunité exceptionnelle dans la localité très prisée de San Antonio de Calonge, plus précisément dans le quartier paisible de Mas Vilar, à Torre Valentina. Cette magnifique maison individuelle, construite en 2007, d’une surface construite généreuse de 304 m², est l’endroit idéal pour profiter de la vie avec style et confort.",
-        "Dès le premier regard, les photos vous séduiront : une maison moderne et lumineuse, conçue pour tirer le meilleur parti de la lumière naturelle et offrir des espaces ouverts et accueillants. L’extérieur est une véritable oasis privée. Imaginez-vous en train de vous détendre au bord de votre splendide piscine avec son espace en bois, entourée d’un jardin impeccablement entretenu où vous pourrez profiter du soleil méditerranéen. La terrasse couverte est idéale pour les repas en plein air et les moments inoubliables en famille et entre amis.",
-        "Dès votre entrée, vous découvrirez un salon spacieux et élégant, doté de grandes baies vitrées qui inondent la pièce de lumière et offrent une vue sur le jardin. La cheminée apporte une touche de chaleur et de raffinement. La cuisine est ultramoderne, avec un agencement fonctionnel et des finitions de qualité ; elle est équipée d’un îlot central et entièrement intégrée pour faire de la cuisine un véritable plaisir. La salle à manger, adjacente à la cuisine, s’inscrit dans la même veine de luminosité et de modernité, idéale pour toutes les occasions."
+        "<strong>Maison avec piscine à vendre à Torre Valentina, Calonge</strong> : maison individuelle de 2007 de 304 m², 4 chambres et 3 salles de bains sur un terrain de 508 m², pour <strong>895 000 €</strong>.",
+        "Elle se trouve à Mas Vilar, un quartier résidentiel calme de Torre Valentina, à Sant Antoni de Calonge.",
+        "À l'extérieur : piscine avec terrasse en bois, jardin soigné et terrasse couverte pour manger en plein air. À l'intérieur : grand salon avec cheminée et larges baies vitrées sur le jardin, cuisine moderne avec îlot central et salle à manger attenante, le tout très lumineux.",
+        "Elle bénéficie d'un certificat énergétique A, la meilleure note, ce qui se ressent sur les frais de chauffage et de climatisation. Bien proposé en collaboration avec ImmoGirona : pour la visiter, contactez Sergiu Crudu, de LacostaHaus."
       ],
       "location_text": "Torre Valentina · Calonge i Sant Antoni · Baix Empordà · Girona"
     },
@@ -433,7 +433,7 @@
           "3"
         ],
         [
-          "Alter",
+          "Baujahr",
           "2007 (19 Jahre)"
         ],
         [
@@ -446,10 +446,10 @@
         ]
       ],
       "description": [
-        "Ein Traumhaus an der Costa Brava: Modernität und Komfort in Calonge und Sant Antoni",
-        "Ich präsentiere Ihnen eine außergewöhnliche Gelegenheit in der begehrten Ortschaft San Antonio de Calonge, genauer gesagt in der ruhigen Gegend von Mas Vilar in Torre Valentina. Dieses herrliche, 2007 erbaute Einfamilienhaus mit einer großzügigen Wohnfläche von 304 m² ist der perfekte Ort, um das Leben stilvoll und komfortabel zu genießen.",
-        "Die Bilder werden Sie vom ersten Moment an in ihren Bann ziehen: ein modernes, lichtdurchflutetes Haus, das darauf ausgelegt ist, das natürliche Licht optimal zu nutzen und offene, einladende Räume zu bieten. Der Außenbereich ist eine wahre private Oase. Stellen Sie sich vor, wie Sie sich in Ihrem herrlichen Pool mit Holzumrandung entspannen, umgeben von einem makellos gepflegten Garten, in dem Sie die mediterrane Sonne genießen können. Die überdachte Terrasse eignet sich ideal für Mahlzeiten im Freien und unvergessliche Momente mit Familie und Freunden.",
-        "Beim Betreten des Hauses erwartet Sie ein großzügiges und elegantes Wohnzimmer mit großen Fenstern, die den Raum mit Licht durchfluten und den Blick auf den Garten freigeben. Der Kamin verleiht dem Raum eine warme und edle Note. Die Küche entspricht dem neuesten Stand der Technik, besticht durch funktionales Design und hochwertige Ausstattung und ist mit einer zentralen Kochinsel ausgestattet, die das Kochen zu einem Vergnügen macht. Der an die Küche angrenzende Essbereich folgt dem gleichen Konzept von Helligkeit und Modernität und eignet sich perfekt für jeden Anlass."
+        "<strong>Haus mit Pool zu verkaufen in Torre Valentina, Calonge</strong>: freistehendes Haus von 2007 mit 304 m², 4 Schlafzimmern und 3 Bädern auf einem 508 m² großen Grundstück, für <strong>895.000 €</strong>.",
+        "Es liegt in Mas Vilar, einem ruhigen Wohngebiet in Torre Valentina, Sant Antoni de Calonge.",
+        "Draußen gibt es einen Pool mit Holzdeck, einen gepflegten Garten und eine überdachte Terrasse zum Essen im Freien. Innen ein großes Wohnzimmer mit Kamin und großen Fenstern zum Garten, eine moderne Küche mit Kochinsel und ein Essbereich neben der Küche, alles sehr hell.",
+        "Das Haus hat die Energieklasse A, die beste Einstufung, was sich bei den Heiz- und Kühlkosten bemerkbar macht. Objekt in Zusammenarbeit mit ImmoGirona: Für eine Besichtigung wenden Sie sich an Sergiu Crudu von LacostaHaus."
       ],
       "location_text": "Torre Valentina · Calonge i Sant Antoni · Baix Empordà · Girona"
     },
@@ -506,7 +506,7 @@
           "3"
         ],
         [
-          "История",
+          "Год постройки",
           "2007 г. (19 лет)"
         ],
         [
@@ -519,10 +519,10 @@
         ]
       ],
       "description": [
-        "Дом вашей мечты на побережье Коста-Брава: современность и комфорт в Калонге и Сан-Антони",
-        "Представляю Вашему вниманию исключительную возможность в популярном населённом пункте Сан-Антонио-де-Калонге, а именно в тихом районе Мас-Вилар, в Торре-Валентина. Эта великолепная отдельно стоящая резиденция, построенная в 2007 году, с просторной застроенной площадью 304 м² является идеальным местом для наслаждения жизнью в стиле и комфорте.",
-        "С самого первого взгляда вас поразят фотографии: современный и светлый дом, спроектированный так, чтобы максимально использовать естественное освещение и создать открытые и уютные пространства. Внешний вид дома представляет собой настоящий частный оазис. Представьте себе, как вы расслабляетесь у своего великолепного бассейна с деревянной зоной отдыха, окруженного безупречно ухоженным садом, где вы сможете насладиться средиземноморским солнцем. Крытая терраса идеально подходит для трапез на свежем воздухе и незабываемых моментов в кругу семьи и друзей.",
-        "Войдя в дом, вы обнаружите просторную и элегантную гостиную с большими окнами, которые наполняют помещение светом и открывают вид на сад. Камин придаёт интерьеру нотку уюта и изысканности. Кухня последнего поколения отличается функциональным дизайном и высококачественной отделкой; она оснащена центральным кухонным островом и полностью интегрирована, что делает приготовление пищи настоящим удовольствием. Столовая, примыкающая к кухне, выполнена в том же стиле, отличающемся светлостью и современностью, и идеально подходит для любого случая."
+        "<strong>Дом с бассейном на продажу в Торре-Валентина, Калонже</strong>: отдельный дом 2007 года, 304 м², 4 спальни и 3 санузла на участке 508 м². Цена <strong>895 000 €</strong>.",
+        "Дом находится в Мас-Вилар, тихом жилом районе Торре-Валентина в Сант-Антони-де-Калонже.",
+        "Снаружи бассейн с деревянным настилом, ухоженный сад и крытая терраса для обедов на свежем воздухе. Внутри просторная гостиная с камином и большими окнами в сад, современная кухня с островом и столовая рядом с кухней, всё очень светлое.",
+        "У дома энергетический класс A, лучший из возможных, что заметно по расходам на отопление и кондиционирование. Объект в сотрудничестве с ImmoGirona: чтобы договориться о просмотре, свяжитесь с Сергеем Круду из LacostaHaus."
       ],
       "location_text": "Torre Valentina · Calonge i Sant Antoni · Baix Empordà · Girona"
     }

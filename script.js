@@ -4,7 +4,7 @@
   const SCROLL_RESTORE_KEY = "lacostahaus_restore_scroll";
   const scriptUrl = document.currentScript ? document.currentScript.src : window.location.href;
   const baseUrl = new URL(".", scriptUrl);
-  const DATA_VERSION = "20261227-mixto16";
+  const DATA_VERSION = "20261227-mixto17";
   const page = document.body.dataset.page || "home";
 
   // Direcciones de la web anterior con ?lang=xx (el idioma se cambiaba así): se llevan a la página
@@ -306,72 +306,60 @@
       title: "Preguntas",
       items: [
         { label: "Vender sin malvender", route: "articulos/vender-casa-lujo-costa-brava/" },
-        { label: "Precio alto", route: "articulos/casa-sobrevalorada-antes-vender/" },
+        { label: "Precio alto", route: "articulos/tasacion-vivienda-costa-brava/" },
         { label: "Meses sin ofertas", route: "articulos/casa-meses-en-venta-sin-ofertas/" },
         { label: "Documentación", route: "articulos/documentacion-vender-casa-costa-brava/" },
-        { label: "Plazos de venta", route: "articulos/cuanto-tarda-vender-casa-lujo-costa-brava/" },
-        { label: "Inmobiliaria o particular", route: "articulos/vender-con-inmobiliaria-o-particular/" },
-        { label: "Preparar vivienda", route: "articulos/preparar-villa-antes-vender-costa-brava/" }
+        { label: "Inmobiliaria o particular", route: "articulos/vender-con-inmobiliaria-o-particular/" }
       ]
     },
     ca: {
       title: "Preguntes",
       items: [
         { label: "Vendre sense malvendre", route: "articulos/vender-casa-lujo-costa-brava/" },
-        { label: "Preu massa alt", route: "articulos/casa-sobrevalorada-antes-vender/" },
+        { label: "Preu massa alt", route: "articulos/tasacion-vivienda-costa-brava/" },
         { label: "Mesos sense ofertes", route: "articulos/casa-meses-en-venta-sin-ofertas/" },
         { label: "Documentacio", route: "articulos/documentacion-vender-casa-costa-brava/" },
-        { label: "Terminis de venda", route: "articulos/cuanto-tarda-vender-casa-lujo-costa-brava/" },
-        { label: "Immobiliaria o particular", route: "articulos/vender-con-inmobiliaria-o-particular/" },
-        { label: "Preparar l'habitatge", route: "articulos/preparar-villa-antes-vender-costa-brava/" }
+        { label: "Immobiliaria o particular", route: "articulos/vender-con-inmobiliaria-o-particular/" }
       ]
     },
     en: {
       title: "Seller FAQ",
       items: [
         { label: "Sell without losing value", route: "articulos/vender-casa-lujo-costa-brava/" },
-        { label: "Price too high", route: "articulos/casa-sobrevalorada-antes-vender/" },
+        { label: "Price too high", route: "articulos/tasacion-vivienda-costa-brava/" },
         { label: "Months without offers", route: "articulos/casa-meses-en-venta-sin-ofertas/" },
         { label: "Documents", route: "articulos/documentacion-vender-casa-costa-brava/" },
-        { label: "Sale timing", route: "articulos/cuanto-tarda-vender-casa-lujo-costa-brava/" },
-        { label: "Agency or private", route: "articulos/vender-con-inmobiliaria-o-particular/" },
-        { label: "Prepare home", route: "articulos/preparar-villa-antes-vender-costa-brava/" }
+        { label: "Agency or private", route: "articulos/vender-con-inmobiliaria-o-particular/" }
       ]
     },
     fr: {
       title: "Questions",
       items: [
         { label: "Vendre sans brader", route: "articulos/vender-casa-lujo-costa-brava/" },
-        { label: "Prix trop élevé", route: "articulos/casa-sobrevalorada-antes-vender/" },
+        { label: "Prix trop élevé", route: "articulos/tasacion-vivienda-costa-brava/" },
         { label: "Mois sans offres", route: "articulos/casa-meses-en-venta-sin-ofertas/" },
         { label: "Documents", route: "articulos/documentacion-vender-casa-costa-brava/" },
-        { label: "Délais de vente", route: "articulos/cuanto-tarda-vender-casa-lujo-costa-brava/" },
-        { label: "Agence ou seul", route: "articulos/vender-con-inmobiliaria-o-particular/" },
-        { label: "Préparer le bien", route: "articulos/preparar-villa-antes-vender-costa-brava/" }
+        { label: "Agence ou seul", route: "articulos/vender-con-inmobiliaria-o-particular/" }
       ]
     },
     de: {
       title: "Fragen",
       items: [
         { label: "Ohne Wertverlust verkaufen", route: "articulos/vender-casa-lujo-costa-brava/" },
-        { label: "Zu hoher Preis", route: "articulos/casa-sobrevalorada-antes-vender/" },
+        { label: "Zu hoher Preis", route: "articulos/tasacion-vivienda-costa-brava/" },
         { label: "Monate ohne Angebote", route: "articulos/casa-meses-en-venta-sin-ofertas/" },
         { label: "Unterlagen", route: "articulos/documentacion-vender-casa-costa-brava/" },
-        { label: "Verkaufsdauer", route: "articulos/cuanto-tarda-vender-casa-lujo-costa-brava/" },
-        { label: "Makler oder privat", route: "articulos/vender-con-inmobiliaria-o-particular/" },
-        { label: "Immobilie vorbereiten", route: "articulos/preparar-villa-antes-vender-costa-brava/" }
+        { label: "Makler oder privat", route: "articulos/vender-con-inmobiliaria-o-particular/" }
       ]
     },
     ru: {
       title: "Вопросы",
       items: [
         { label: "Продать без потери цены", route: "articulos/vender-casa-lujo-costa-brava/" },
-        { label: "Завышенная цена", route: "articulos/casa-sobrevalorada-antes-vender/" },
+        { label: "Завышенная цена", route: "articulos/tasacion-vivienda-costa-brava/" },
         { label: "Месяцы без оферт", route: "articulos/casa-meses-en-venta-sin-ofertas/" },
         { label: "Документы", route: "articulos/documentacion-vender-casa-costa-brava/" },
-        { label: "Срок продажи", route: "articulos/cuanto-tarda-vender-casa-lujo-costa-brava/" },
-        { label: "Агентство или самому", route: "articulos/vender-con-inmobiliaria-o-particular/" },
-        { label: "Подготовить объект", route: "articulos/preparar-villa-antes-vender-costa-brava/" }
+        { label: "Агентство или самому", route: "articulos/vender-con-inmobiliaria-o-particular/" }
       ]
     }
   };
@@ -395,13 +383,10 @@
     "vender-inmueble-clientes-internacionales": "assets/articulo-venta-internacional-hero.webp",
     "tasacion-vivienda-costa-brava": "assets/articulo-tasacion-costa-brava-hero.webp",
     "vender-casa-lujo-costa-brava": "assets/articulo-vender-casa-lujo-hero.webp",
-    "casa-sobrevalorada-antes-vender": "assets/articulo-casa-sobrevalorada-hero-v2.webp",
     "casa-meses-en-venta-sin-ofertas": "assets/articulo-casa-meses-venta-hero-v2.webp",
     "documentacion-vender-casa-costa-brava": "assets/articulo-documentacion-vender-casa-hero.webp",
     "gastos-impuestos-comprar-casa-costa-brava": "assets/articulo-gastos-comprar-casa-hero.webp",
-    "cuanto-tarda-vender-casa-lujo-costa-brava": "assets/articulo-tiempo-vender-casa-lujo-hero.webp",
-    "vender-con-inmobiliaria-o-particular": "assets/articulo-inmobiliaria-o-particular-hero.webp",
-    "preparar-villa-antes-vender-costa-brava": "assets/articulo-preparar-villa-hero.webp"
+    "vender-con-inmobiliaria-o-particular": "assets/articulo-inmobiliaria-o-particular-hero.webp"
   };
 
   const serviceSectionImages = {
@@ -483,13 +468,22 @@
         src: "assets/articulo-tasacion-precio-no-aislado.webp",
         alt: "Valoración de vivienda premium con datos de mercado y Costa Brava al fondo"
       },
+      null,
       {
-        src: "assets/articulo-tasacion-valoracion-estrategica.webp",
-        alt: "Presentación de estrategia de venta con análisis, precio y negociación"
+        src: "assets/articulo-casa-sobrevalorada-estrategia-v2.webp",
+        alt: "Valoración estratégica para ajustar el precio antes de publicar"
       },
       {
         src: "assets/articulo-tasacion-datos-preparar.webp",
         alt: "Documentación, planos, llaves y fotografías para preparar una tasación"
+      },
+      {
+        src: "assets/articulo-casa-sobrevalorada-senales-v2.webp",
+        alt: "Señales de sobrevaloración en el precio de una vivienda premium"
+      },
+      {
+        src: "assets/articulo-casa-sobrevalorada-presentacion-v2.webp",
+        alt: "Presentación premium para defender el valor real de una propiedad"
       }
     ],
     "vender-casa-lujo-costa-brava": [
@@ -498,30 +492,32 @@
         alt: "Análisis de precio y posicionamiento para vender una vivienda de lujo"
       },
       {
-        src: "assets/articulo-vender-casa-lujo-estrategia.webp",
-        alt: "Estrategia comercial y valoración para evitar quemar una propiedad premium"
+        src: "assets/articulo-preparar-no-reformar-todo.webp",
+        alt: "Preparacion selectiva de una villa premium sin necesidad de reformarlo todo"
+      },
+      {
+        src: "assets/articulo-preparar-sesion-fotos.webp",
+        alt: "Villa mediterranea preparada para una sesion de fotografia inmobiliaria"
       },
       {
         src: "assets/articulo-vender-casa-lujo-presentacion.webp",
         alt: "Dossier premium para presentar una villa o masía antes de vender"
       },
       {
+        src: "assets/articulo-vender-casa-lujo-estrategia.webp",
+        alt: "Estrategia comercial y valoración para evitar quemar una propiedad premium"
+      },
+      {
+        src: "assets/articulo-tiempo-factores.webp",
+        alt: "Factores de precio, ubicacion, presentacion y demanda que aceleran o frenan una venta premium"
+      },
+      {
+        src: "assets/articulo-tiempo-revisar-estrategia.webp",
+        alt: "Revision de estrategia inmobiliaria con calendario, analitica y dossier LacostaHaus"
+      },
+      {
         src: "assets/articulo-vender-casa-lujo-inmobiliaria.webp",
         alt: "Estrategia inmobiliaria para compradores cualificados en Costa Brava"
-      }
-    ],
-    "casa-sobrevalorada-antes-vender": [
-      {
-        src: "assets/articulo-casa-sobrevalorada-senales-v2.webp",
-        alt: "Señales de sobrevaloración en el precio de una vivienda premium"
-      },
-      {
-        src: "assets/articulo-casa-sobrevalorada-estrategia-v2.webp",
-        alt: "Valoración estratégica para ajustar el precio antes de publicar"
-      },
-      {
-        src: "assets/articulo-casa-sobrevalorada-presentacion-v2.webp",
-        alt: "Presentación premium para defender el valor real de una propiedad"
       }
     ],
     "casa-meses-en-venta-sin-ofertas": [
@@ -552,20 +548,6 @@
         alt: "Dossier LacostaHaus, tablet con galeria y llaves para una venta inmobiliaria ordenada"
       }
     ],
-    "cuanto-tarda-vender-casa-lujo-costa-brava": [
-      {
-        src: "assets/articulo-tiempo-no-solo-mercado.webp",
-        alt: "Reloj, calendario y datos de mercado para analizar el tiempo de venta de una casa de lujo"
-      },
-      {
-        src: "assets/articulo-tiempo-factores.webp",
-        alt: "Factores de precio, ubicacion, presentacion y demanda que aceleran o frenan una venta premium"
-      },
-      {
-        src: "assets/articulo-tiempo-revisar-estrategia.webp",
-        alt: "Revision de estrategia inmobiliaria con calendario, analitica y dossier LacostaHaus"
-      }
-    ],
     "vender-con-inmobiliaria-o-particular": [
       {
         src: "assets/articulo-inmobiliaria-comision.webp",
@@ -578,20 +560,6 @@
       {
         src: "assets/articulo-inmobiliaria-vender-solo-caro.webp",
         alt: "Comparativa entre gestion desordenada y venta inmobiliaria profesional"
-      }
-    ],
-    "preparar-villa-antes-vender-costa-brava": [
-      {
-        src: "assets/articulo-preparar-no-reformar-todo.webp",
-        alt: "Preparacion selectiva de una villa premium sin necesidad de reformarlo todo"
-      },
-      {
-        src: "assets/articulo-preparar-sesion-fotos.webp",
-        alt: "Villa mediterranea preparada para una sesion de fotografia inmobiliaria"
-      },
-      {
-        src: "assets/articulo-preparar-comercial-documental.webp",
-        alt: "Dossier comercial, fotos y analisis para preparar la venta de una villa"
       }
     ]
   };

@@ -285,11 +285,11 @@
           "Completament renovat"
         ],
         [
-          "Àrea",
+          "Superfície",
           "87 m²"
         ],
         [
-          "Eines",
+          "Útils",
           "71 m²"
         ],
         [
@@ -341,7 +341,7 @@
           "17310"
         ],
         [
-          "Regió",
+          "Comarca",
           "Selva"
         ],
         [
@@ -349,7 +349,7 @@
           "Girona"
         ],
         [
-          "Certificat de rendiment energètic",
+          "Certificat energètic",
           "Consum:F-238|Eficiència:E-44"
         ],
         [
@@ -389,7 +389,7 @@
       "details": [
         [
           "Views",
-          "Mar"
+          "Sea"
         ],
         [
           "Status",
@@ -400,7 +400,7 @@
           "87 m²"
         ],
         [
-          "Tools",
+          "Usable area",
           "71 m²"
         ],
         [
@@ -432,7 +432,7 @@
           "Apartment"
         ],
         [
-          "Floor Plan",
+          "Floor",
           "3"
         ],
         [
@@ -460,7 +460,7 @@
           "Girona"
         ],
         [
-          "Energy Performance Certificate",
+          "Energy certificate",
           "Consum:F-238|Eficiència:E-44"
         ],
         [
@@ -500,7 +500,7 @@
       "details": [
         [
           "Vues",
-          "Mar"
+          "Mer"
         ],
         [
           "État",
@@ -511,7 +511,7 @@
           "87 m²"
         ],
         [
-          "Outils",
+          "Surface habitable",
           "71 m²"
         ],
         [
@@ -543,11 +543,11 @@
           "Appartement"
         ],
         [
-          "Plan",
+          "Étage",
           "3"
         ],
         [
-          "Résidence",
+          "Résidentiel",
           "Oui"
         ],
         [
@@ -571,7 +571,7 @@
           "Gérone"
         ],
         [
-          "Certificat de performance énergétique",
+          "Certificat énergétique",
           "Consum:F-238|Eficiència:E-44"
         ],
         [
@@ -611,8 +611,8 @@
       "seo_title": "Renovierte Wohnung mit Pool und Meerblick in Lloret de Mar zu verkaufen",
       "details": [
         [
-          "Aufrufe",
-          "Mar"
+          "Aussicht",
+          "Meer"
         ],
         [
           "Zustand",
@@ -623,7 +623,7 @@
           "87 m²"
         ],
         [
-          "Nützliche Informationen",
+          "Wohnfläche",
           "71 m²"
         ],
         [
@@ -655,11 +655,11 @@
           "Wohnung"
         ],
         [
-          "Grundriss",
+          "Etage",
           "3"
         ],
         [
-          "Wohnanlage",
+          "Wohnimmobilie",
           "Ja"
         ],
         [
@@ -724,7 +724,7 @@
       "details": [
         [
           "Виды",
-          "Мар"
+          "Море"
         ],
         [
           "Состояние",
@@ -735,7 +735,7 @@
           "87 m²"
         ],
         [
-          "Полезные материалы",
+          "Полезная площадь",
           "71 m²"
         ],
         [
@@ -767,11 +767,11 @@
           "Квартира"
         ],
         [
-          "План этажа",
+          "Этаж",
           "3"
         ],
         [
-          "Жилой комплекс",
+          "Жилая недвижимость",
           "Да"
         ],
         [

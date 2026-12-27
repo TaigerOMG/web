@@ -193,11 +193,11 @@
           "2.700.000 €"
         ],
         [
-          "Ubicació",
+          "Localitat",
           "Lloret de Mar"
         ],
         [
-          "Regió",
+          "Comarca",
           "Selva"
         ],
         [
@@ -229,8 +229,8 @@
           "Propietat hotelera amb potencial de reposicionament"
         ],
         [
-          "Adquisició",
-          "Interna LacostaHaus"
+          "Captació",
+          "LacostaHaus (pròpia)"
         ]
       ],
       "description": [
@@ -265,7 +265,7 @@
           "Hotel"
         ],
         [
-          "Operation",
+          "Transaction",
           "For Sale / Hotel Investment"
         ],
         [
@@ -290,7 +290,7 @@
         ],
         [
           "Views",
-          "Mar"
+          "Sea"
         ],
         [
           "Common Areas",
@@ -309,8 +309,8 @@
           "Hotel property with potential for repositioning"
         ],
         [
-          "Acquisition",
-          "Interna LacostaHaus"
+          "Listing",
+          "LacostaHaus (own listing)"
         ]
       ],
       "description": [
@@ -345,7 +345,7 @@
           "Hôtel"
         ],
         [
-          "Opération",
+          "Transaction",
           "Vente / investissement hôtelier"
         ],
         [
@@ -370,7 +370,7 @@
         ],
         [
           "Vues",
-          "Mar"
+          "Mer"
         ],
         [
           "Parties communes",
@@ -389,8 +389,8 @@
           "Actif hôtelier présentant un potentiel de repositionnement"
         ],
         [
-          "Acquisition",
-          "Interna LacostaHaus"
+          "Mandat",
+          "LacostaHaus (mandat propre)"
         ]
       ],
       "description": [
@@ -425,7 +425,7 @@
           "Hotel"
         ],
         [
-          "Auftrag",
+          "Angebotsart",
           "Verkauf / Hotelinvestition"
         ],
         [
@@ -449,8 +449,8 @@
           "Ja"
         ],
         [
-          "Aufrufe",
-          "Mar"
+          "Aussicht",
+          "Meer"
         ],
         [
           "Gemeinschaftsbereiche",
@@ -469,8 +469,8 @@
           "Hotelobjekt mit Potenzial zur Neupositionierung"
         ],
         [
-          "Akquise",
-          "Interna LacostaHaus"
+          "Objektquelle",
+          "LacostaHaus (eigenes Objekt)"
         ]
       ],
       "description": [
@@ -505,7 +505,7 @@
           "Отель"
         ],
         [
-          "Задание",
+          "Тип сделки",
           "Продажа / инвестиции в гостиничный бизнес"
         ],
         [
@@ -513,7 +513,7 @@
           "2.700.000 €"
         ],
         [
-          "Название населённого пункта",
+          "Населённый пункт",
           "Льорет-де-Мар"
         ],
         [
@@ -530,7 +530,7 @@
         ],
         [
           "Виды",
-          "Мар"
+          "Море"
         ],
         [
           "Общие зоны",
@@ -549,8 +549,8 @@
           "Гостиничный объект с потенциалом репозиционирования"
         ],
         [
-          "Привлечение клиентов",
-          "Interna LacostaHaus"
+          "Источник объекта",
+          "LacostaHaus (собственный объект)"
         ]
       ],
       "description": [

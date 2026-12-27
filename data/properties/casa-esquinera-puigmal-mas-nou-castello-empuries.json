@@ -272,7 +272,7 @@
       "seo_title": "Casa esquinera con garaje en venta en Castelló d'Empúries | LacostaHaus",
       "seo_description": "Casa esquinera en el sector Puigmal-Mas Nou, con garaje privado, terraza, barbacoa, zona ajardinada y buena orientación.",
       "details_title": "Detalles de la Propiedad",
-      "price": "240.000 €",
+      "price": "220.000 €",
       "details": [
         [
           "Tipo",
@@ -394,7 +394,7 @@
       "video_fallback": "Tu navegador no puede reproducir este vídeo."
     },
     "ca": {
-      "price": "240.000 €",
+      "price": "220.000 €",
       "email_label": "Gmail",
       "nav_home": "Inici",
       "nav_properties": "Propietats",
@@ -419,18 +419,18 @@
         ],
         [
           "Estat",
-          "Bona condició"
+          "Bon estat"
         ],
         [
-          "Àrea",
+          "Zona",
           "Puigmal - Mas Nou"
         ],
         [
-          "Construït",
+          "Construïts",
           "98 m²"
         ],
         [
-          "Eines",
+          "Útils",
           "59 m²"
         ],
         [
@@ -451,14 +451,14 @@
         ],
         [
           "Jardí",
-          "Àrea paisatgística"
+          "Zona enjardinada"
         ],
         [
           "Barbacoa",
           "Sí"
         ],
         [
-          "Gara",
+          "Garatge",
           "Privat"
         ],
         [
@@ -478,7 +478,7 @@
           "Sí"
         ],
         [
-          "Edat",
+          "Antiguitat",
           "1988 (38 anys)"
         ],
         [
@@ -490,7 +490,7 @@
           "Castelló d'Empúries"
         ],
         [
-          "Regió",
+          "Comarca",
           "Alt Empordà"
         ],
         [
@@ -498,11 +498,11 @@
           "Girona"
         ],
         [
-          "Certificat d'ocupació",
+          "Cèdula d'habitabilitat",
           "890717047006954"
         ],
         [
-          "Certificat de rendiment energètic",
+          "Certificat energètic",
           "Consum:F-217|Eficiència:E-37"
         ],
         [
@@ -523,7 +523,7 @@
       "location_text": "Puigmal - Mas Nou · Castelló d'Empúries · Alt Empordà · Girona"
     },
     "en": {
-      "price": "240.000 €",
+      "price": "220.000 €",
       "email_label": "Gmail",
       "nav_home": "Home",
       "nav_properties": "Real Estate",
@@ -555,11 +555,11 @@
           "Puigmal - Mas Nou"
         ],
         [
-          "Built",
+          "Built area",
           "98 m²"
         ],
         [
-          "Tools",
+          "Usable area",
           "59 m²"
         ],
         [
@@ -627,11 +627,11 @@
           "Girona"
         ],
         [
-          "Certificate of Occupancy",
+          "Certificate of habitability",
           "890717047006954"
         ],
         [
-          "Energy Performance Certificate",
+          "Energy certificate",
           "Consum:F-217|Eficiència:E-37"
         ],
         [
@@ -652,7 +652,7 @@
       "location_text": "Puigmal - Mas Nou · Castelló d'Empúries · Alt Empordà · Girona"
     },
     "fr": {
-      "price": "240.000 €",
+      "price": "220.000 €",
       "email_label": "Gmail",
       "nav_home": "Accueil",
       "nav_properties": "Biens immobiliers",
@@ -680,7 +680,7 @@
           "Bon état"
         ],
         [
-          "Région",
+          "Zone",
           "Puigmal - Mas Nou"
         ],
         [
@@ -688,7 +688,7 @@
           "98 m²"
         ],
         [
-          "Outils",
+          "Surface habitable",
           "59 m²"
         ],
         [
@@ -760,7 +760,7 @@
           "890717047006954"
         ],
         [
-          "Certificat de performance énergétique",
+          "Certificat énergétique",
           "Consum:F-217|Eficiència:E-37"
         ],
         [
@@ -781,7 +781,7 @@
       "location_text": "Puigmal - Mas Nou · Castelló d'Empúries · Alt Empordà · Girona"
     },
     "de": {
-      "price": "240.000 €",
+      "price": "220.000 €",
       "email_label": "Gmail",
       "nav_home": "Startseite",
       "nav_properties": "Immobilien",
@@ -813,11 +813,11 @@
           "Puigmal – Mas Nou"
         ],
         [
-          "Errichtet",
+          "Bebaute Fläche",
           "98 m²"
         ],
         [
-          "Nützliche Informationen",
+          "Wohnfläche",
           "59 m²"
         ],
         [
@@ -865,7 +865,7 @@
           "Ja"
         ],
         [
-          "Alter",
+          "Baujahr",
           "1988 (vor 38 Jahren)"
         ],
         [
@@ -910,7 +910,7 @@
       "location_text": "Puigmal - Mas Nou · Castelló d'Empúries · Alt Empordà · Girona"
     },
     "ru": {
-      "price": "240.000 €",
+      "price": "220.000 €",
       "email_label": "Gmail",
       "nav_home": "Главная",
       "nav_properties": "Недвижимость",
@@ -942,11 +942,11 @@
           "Пуигмаль — Мас-Ноу"
         ],
         [
-          "Построенные",
+          "Общая площадь",
           "98 m²"
         ],
         [
-          "Полезные материалы",
+          "Полезная площадь",
           "59 m²"
         ],
         [
@@ -975,11 +975,11 @@
         ],
         [
           "Гараж",
-          "Конфиденциально"
+          "Частный"
         ],
         [
           "Парковка",
-          "Конфиденциально"
+          "Частное"
         ],
         [
           "Кондиционер",
@@ -994,7 +994,7 @@
           "Да"
         ],
         [
-          "История",
+          "Год постройки",
           "1988 (38 лет)"
         ],
         [
